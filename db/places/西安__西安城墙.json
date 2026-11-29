@@ -1,0 +1,19 @@
+{
+    "name":  "西安城墙",
+    "city":  "西安",
+    "country":  "",
+    "local":  "",
+    "en":  "",
+    "address":  "",
+    "translated":  false,
+    "desc":  "",
+    "img":  "db/img/西安__西安城墙.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "xiquinhosilva",
+                   "license":  "CC BY 2.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:City_wall_of_Xi%27an_51550-Xian_(27959363326).jpg",
+                   "title":  "西安城墙"
+               },
+    "updated":  "2026-11-30"
+}

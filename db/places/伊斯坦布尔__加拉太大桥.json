@@ -1,0 +1,19 @@
+{
+    "name":  "加拉太大桥",
+    "city":  "伊斯坦布尔",
+    "country":  "土耳其",
+    "local":  "Galata Köprüsü",
+    "en":  "Galata Bridge",
+    "address":  "Galata",
+    "translated":  false,
+    "desc":  "",
+    "img":  "db/img/伊斯坦布尔__加拉太大桥.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Rrburke",
+                   "license":  "CC BY-SA 3.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Galata_Bridge_from_Galata_Tower.JPG",
+                   "title":  "Galata Bridge"
+               },
+    "updated":  "2026-11-30"
+}

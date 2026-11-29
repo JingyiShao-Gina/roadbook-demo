@@ -1,0 +1,19 @@
+{
+    "name":  "大巴扎",
+    "city":  "伊斯坦布尔",
+    "country":  "土耳其",
+    "local":  "Kapalıçarşı",
+    "en":  "Grand Bazaar",
+    "address":  "Kapalıçarşı",
+    "translated":  false,
+    "desc":  "",
+    "img":  "db/img/伊斯坦布尔__大巴扎.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Brunobuisson",
+                   "license":  "CC BY-SA 4.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Grand_Bazaar,_Tehran_bb.jpg",
+                   "title":  "Grand Bazaar, Tehran"
+               },
+    "updated":  "2026-11-30"
+}

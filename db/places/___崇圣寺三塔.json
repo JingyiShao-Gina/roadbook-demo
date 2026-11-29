@@ -1,0 +1,19 @@
+{
+    "name":  "崇圣寺三塔",
+    "city":  "",
+    "country":  "",
+    "local":  "",
+    "en":  "",
+    "address":  "",
+    "translated":  false,
+    "desc":  "崇圣寺三塔是丽江的标志性建筑，建议参观，了解其历史和文化。",
+    "img":  "db/img/___崇圣寺三塔.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "原上传者为中文維基百科的TIY",
+                   "license":  "Public domain",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Dalisanta.jpg",
+                   "title":  "崇圣寺三塔"
+               },
+    "updated":  "2026-11-30"
+}

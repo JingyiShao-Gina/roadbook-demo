@@ -1,0 +1,19 @@
+{
+    "name":  "洱海",
+    "city":  "",
+    "country":  "",
+    "local":  "",
+    "en":  "",
+    "address":  "",
+    "translated":  false,
+    "desc":  "",
+    "img":  "db/img/___洱海.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Kcx36",
+                   "license":  "CC BY-SA 4.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:%E6%B4%B1%E6%B5%B7%E4%B8%8B%E5%92%8C%E6%B9%BE%E6%B9%BF%E5%9C%B0%E5%85%AC%E5%9B%AD_2025-07-24_01.jpg",
+                   "title":  "洱海"
+               },
+    "updated":  "2026-11-30"
+}

@@ -1,0 +1,19 @@
+{
+    "name":  "华清宫",
+    "city":  "西安",
+    "country":  "",
+    "local":  "",
+    "en":  "",
+    "address":  "",
+    "translated":  false,
+    "desc":  "",
+    "img":  "db/img/西安__华清宫.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Gisling",
+                   "license":  "CC BY-SA 3.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:%E5%8D%8E%E6%B8%85%E5%AE%AB.jpg",
+                   "title":  "华清宫遗址"
+               },
+    "updated":  "2026-11-30"
+}

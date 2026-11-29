@@ -1,0 +1,19 @@
+{
+    "name":  "喜洲古镇",
+    "city":  "",
+    "country":  "",
+    "local":  "",
+    "en":  "",
+    "address":  "",
+    "translated":  false,
+    "desc":  "喜洲古镇是白族文化的代表，有许多保存完好的白族民居，建议参观喜洲粑粑制作。",
+    "img":  "db/img/___喜洲古镇.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Brücke-Osteuropa",
+                   "license":  "Public domain",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Xizhou_03.JPG",
+                   "title":  "喜洲镇"
+               },
+    "updated":  "2026-11-30"
+}

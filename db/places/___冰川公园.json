@@ -1,0 +1,19 @@
+{
+    "name":  "冰川公园",
+    "city":  "",
+    "country":  "",
+    "local":  "",
+    "en":  "",
+    "address":  "",
+    "translated":  false,
+    "desc":  "冰川公园是玉龙雪山的一部分，建议乘坐索道，欣赏冰川风光。",
+    "img":  "db/img/___冰川公园.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Caihm",
+                   "license":  "CC BY 3.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:%E8%93%9D%E5%A4%A9%E3%80%81%E7%99%BD%E4%BA%91%E3%80%81%E5%86%B0%E5%B7%9D%E3%80%81%E9%9B%AA%E5%B1%B1_-_panoramio.jpg",
+                   "title":  "蓝天、白云、冰川、雪山 - panoramio.jpg"
+               },
+    "updated":  "2026-11-30"
+}

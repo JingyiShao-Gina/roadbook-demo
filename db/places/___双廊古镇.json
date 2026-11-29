@@ -1,0 +1,19 @@
+{
+    "name":  "双廊古镇",
+    "city":  "",
+    "country":  "",
+    "local":  "",
+    "en":  "",
+    "address":  "",
+    "translated":  false,
+    "desc":  "双廊古镇以其独特的建筑和美丽的洱海风光著称，建议漫步古镇，欣赏湖景。",
+    "img":  "db/img/___双廊古镇.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Zhouqiyang",
+                   "license":  "CC0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E7%90%86%E5%8F%8C%E5%BB%8A-2489796.jpg",
+                   "title":  "大理双廊-2489796.jpg"
+               },
+    "updated":  "2026-11-30"
+}

@@ -1,0 +1,19 @@
+{
+    "name":  "大理古城",
+    "city":  "",
+    "country":  "",
+    "local":  "",
+    "en":  "",
+    "address":  "",
+    "translated":  false,
+    "desc":  "大理古城是白族文化的发源地，有丰富的历史遗迹和民族风情，建议漫步感受古城氛围。",
+    "img":  "db/img/___大理古城.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "https://pixabay.com/users/4537668-453766…",
+                   "license":  "CC0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E7%90%86%E5%8F%A4%E5%9F%8E%E5%8D%97%E9%97%A8-2064560.jpg",
+                   "title":  "大理古城"
+               },
+    "updated":  "2026-11-30"
+}

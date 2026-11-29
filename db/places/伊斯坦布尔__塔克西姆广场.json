@@ -1,0 +1,19 @@
+{
+    "name":  "塔克西姆广场",
+    "city":  "伊斯坦布尔",
+    "country":  "土耳其",
+    "local":  "Taksim Meydanı",
+    "en":  "Taksim Square",
+    "address":  "Taksim",
+    "translated":  false,
+    "desc":  "",
+    "img":  "db/img/伊斯坦布尔__塔克西姆广场.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Jorge Franganillo",
+                   "license":  "CC BY 2.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Istanbul_Taksim_Square_(54515155507).jpg",
+                   "title":  "Taksim Square"
+               },
+    "updated":  "2026-11-30"
+}

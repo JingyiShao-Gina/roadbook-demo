@@ -1,0 +1,19 @@
+{
+    "name":  "独立大街",
+    "city":  "伊斯坦布尔",
+    "country":  "土耳其",
+    "local":  "İstiklal Caddesi",
+    "en":  "İstiklal Avenue",
+    "address":  "İstiklal",
+    "translated":  false,
+    "desc":  "",
+    "img":  "db/img/伊斯坦布尔__独立大街.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Mark Ahsmann",
+                   "license":  "CC BY-SA 4.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Istiklal_Avenue_in_Istanbul_-_Turkey.jpg",
+                   "title":  "İstiklal Avenue"
+               },
+    "updated":  "2026-11-30"
+}

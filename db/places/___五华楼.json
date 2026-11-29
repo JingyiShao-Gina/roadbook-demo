@@ -1,0 +1,19 @@
+{
+    "name":  "五华楼",
+    "city":  "",
+    "country":  "",
+    "local":  "",
+    "en":  "",
+    "address":  "",
+    "translated":  false,
+    "desc":  "五华楼是大理古城的标志性建筑，建议登楼远眺，欣赏古城全景。",
+    "img":  "db/img/___五华楼.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Daniel",
+                   "license":  "CC BY-SA 2.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E7%90%86%E5%8F%A4%E5%9F%8E-%E4%BA%94%E5%8D%8E%E6%A5%BC.jpg",
+                   "title":  "五华楼"
+               },
+    "updated":  "2026-11-30"
+}

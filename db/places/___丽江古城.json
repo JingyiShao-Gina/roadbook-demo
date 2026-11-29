@@ -1,0 +1,19 @@
+{
+    "name":  "丽江古城",
+    "city":  "",
+    "country":  "",
+    "local":  "",
+    "en":  "",
+    "address":  "",
+    "translated":  false,
+    "desc":  "丽江古城是纳西族文化的发源地，有丰富的历史遗迹和民族风情，建议漫步感受古城氛围。",
+    "img":  "db/img/___丽江古城.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "chensiyuan",
+                   "license":  "CC BY-SA 4.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:1_lijiang_old_town_2012a.jpg",
+                   "title":  "丽江古城"
+               },
+    "updated":  "2026-11-30"
+}

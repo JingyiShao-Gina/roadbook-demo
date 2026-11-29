@@ -345,6 +345,7 @@ function srcNote(v) {
   if (!v) return '<small>还没有图片</small>';
   if (v.from === 'upload') return '<small>自己上传的图片</small>';
   if (v.from === 'pdf') return '<small class="chk">从上传的文件里拾取的图片，请核对是不是这个地方</small>';
+  if (v.from === 'db') return '<small>景点库里的图片（以前发布的路书用过' + (v.dbFrom === 'upload' ? '，是业务员上传的' : '') + '）</small>';
   const c = v.credit || {};
   return '<small>网上找的：' + esc(c.title || '') + ' · ' + esc(c.artist || '') + ' · ' + esc(c.license || '') + '（维基共享资源，可免费使用）</small>';
 }
@@ -438,9 +439,50 @@ async function webImages() {
   got = (data.cover && data.cover.from === 'web' ? 1 : 0) + data.days.reduce((n, d) => n + Object.values(d.placeInfo || {}).filter(f => f.img && f.img.from === 'web').length, 0);
   imgSay(got ? '已从网上配好 ' + got + ' 张图（维基共享资源的自由许可图片，路书里会注明作者）。不合适的可以点「换成自己的图」。' : '');
 }
+/* ---------- 景点库：发布过的路书里核对过的地点信息和图片，下次直接复用 ---------- */
+const placeCity = (d, p) => { const f = (d.placeInfo || {})[p] || {}; return f.city || data.city || ''; };
+const dbName = (city, name) => ((city || '_') + '__' + name).replace(/[\\/:*?"<>|#%\s]/g, '_');
+async function dbGet(city, name) {
+  try {
+    const r = await fetch('db/places/' + encodeURIComponent(dbName(city, name)) + '.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
+    if (!r.ok) return null;
+    const e = await r.json(); return e && e.name === name ? e : null;
+  } catch (e) { return null; }
+}
+async function applyDb() {
+  const cur = data, jobs = [];
+  data.days.forEach(d => d.places.forEach(p => jobs.push([d, p])));
+  let n = 0;
+  await Promise.all(jobs.map(async ([d, p]) => {
+    const e = await dbGet(placeCity(d, p), p) || (placeCity(d, p) ? await dbGet('', p) : null);
+    if (!e || data !== cur) return;
+    const f = pinfo(d, p); let used = false;
+    ['local', 'en', 'address', 'country'].forEach(k => { if (!f[k] && e[k]) { f[k] = e[k]; used = true; if (k === 'local') f.translated = !!e.translated; } });
+    d.placeDesc = d.placeDesc || {};
+    if (!d.placeDesc[p] && e.desc) { d.placeDesc[p] = e.desc; used = true; }
+    if (!f.img && !f.noImg && e.img && wantsImg(p)) {
+      try { const im = await loadImg(e.img + '?t=' + (e.updated || '')); f.img = { src: toJpeg(im, 1000), from: 'db', dbFrom: e.imgFrom, credit: e.credit || null }; used = true; } catch (err) {}
+    }
+    if (used) n++;
+  }));
+  if (n && data === cur) { buildForm(); refresh(); }
+  return n;
+}
+function placesForDb() {
+  const out = [];
+  data.days.forEach(d => d.places.forEach(p => {
+    const f = (d.placeInfo || {})[p] || {};
+    const img = f.img && f.img.from !== 'db' && wantsImg(p) ? { src: f.img.src, from: f.img.from, credit: f.img.credit || null } : null;
+    if (!(f.local || f.en || f.address || img || (d.placeDesc || {})[p])) return;
+    out.push({ name: p, city: placeCity(d, p), country: f.country || data.country || '', local: f.local || '', en: f.en || '', address: f.address || '', translated: !!f.translated, desc: (d.placeDesc || {})[p] || '', img });
+  }));
+  return out;
+}
+
 function afterData() {
   const n = assignPool();
-  buildForm(); refresh(); checkAI().then(() => webImages());
+  buildForm(); refresh();
+  applyDb().then(k => { if (k) imgSay('景点库里已有 ' + k + ' 个地点的资料（图片、外文名、地址），已经自动填上。'); return checkAI(); }).then(() => webImages());
   imgSay(n ? '从上传的文件里拾取了 ' + n + ' 张照片，放在了封面和对应那天的「当天照片」里，请核对。想把某张用作景点图，可以在景点下面点「从文件里的图选」。' : '');
 }
 function dayPhotos(d, i) {
@@ -607,7 +649,7 @@ $('publish').addEventListener('click', async () => {
   const btn = $('publish'); btn.disabled = true;
   say(again ? '正在更新已发布的路书…' : '正在发布到网上…', false, true);
   try {
-    const r = await fetch(AI.url + '/publish', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ html, slug: again ? pubSlug : '', title: data.title || '' }) });
+    const r = await fetch(AI.url + '/publish', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ html, slug: again ? pubSlug : '', title: data.title || '', places: placesForDb() }) });
     const j = await r.json();
     if (!r.ok || !j.ok) throw new Error((j.error && j.error.message) || ('HTTP ' + r.status));
     pubSlug = j.slug; pubFor = data;
@@ -631,7 +673,7 @@ $('pubCopy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('pubUrl').value); $('pubCopy').textContent = '已复制'; setTimeout(() => $('pubCopy').textContent = '复制网址', 1500); }
   catch (e) { $('pubUrl').select(); say('请按 Ctrl+C 复制网址。'); }
 });
-window.__roadbook = { get html() { return html; }, get data() { return data; }, use(d) { media.pool = []; data = d; afterData(); }, file(n, b, ai) { return load(n, b, ai); }, get pool() { return media.pool; } };
+window.__roadbook = { get html() { return html; }, get data() { return data; }, use(d) { media.pool = []; data = d; afterData(); }, file(n, b, ai) { return load(n, b, ai); }, get pool() { return media.pool; }, places() { return placesForDb(); } };
 checkAI();
 sample('samples/dali-lijiang-5d.docx', '大理丽江5日行程.docx', false);
 }

@@ -1,0 +1,19 @@
+{
+    "name":  "玉龙雪山景区",
+    "city":  "",
+    "country":  "",
+    "local":  "",
+    "en":  "",
+    "address":  "",
+    "translated":  false,
+    "desc":  "玉龙雪山是丽江的著名景点，建议提前做好准备，注意保暖和高海拔反应。",
+    "img":  "db/img/___玉龙雪山景区.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Munford",
+                   "license":  "CC BY-SA 3.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Yulong_mount.jpg",
+                   "title":  "玉龙雪山"
+               },
+    "updated":  "2026-11-30"
+}

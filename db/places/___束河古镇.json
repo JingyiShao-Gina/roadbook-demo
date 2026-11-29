@@ -1,0 +1,19 @@
+{
+    "name":  "束河古镇",
+    "city":  "",
+    "country":  "",
+    "local":  "",
+    "en":  "",
+    "address":  "",
+    "translated":  false,
+    "desc":  "束河古镇是丽江的一个古镇，比丽江古城更安静，适合漫步和感受宁静的氛围。",
+    "img":  "db/img/___束河古镇.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Gisling",
+                   "license":  "CC BY 3.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:%E4%B8%BD%E6%B1%9F%E6%9D%9F%E6%B2%B3%E5%8F%A4%E9%95%87.JPG",
+                   "title":  "束河古镇"
+               },
+    "updated":  "2026-11-30"
+}

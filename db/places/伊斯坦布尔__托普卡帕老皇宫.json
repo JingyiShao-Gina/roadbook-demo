@@ -1,0 +1,19 @@
+{
+    "name":  "托普卡帕老皇宫",
+    "city":  "伊斯坦布尔",
+    "country":  "土耳其",
+    "local":  "Topkapi Sarayı",
+    "en":  "Topkapi Palace",
+    "address":  "Topkapi",
+    "translated":  false,
+    "desc":  "",
+    "img":  "db/img/伊斯坦布尔__托普卡帕老皇宫.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Carlos Delgado",
+                   "license":  "CC BY-SA 3.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Topkap%C4%B1_-_01.jpg",
+                   "title":  "Topkapı Palace"
+               },
+    "updated":  "2026-11-30"
+}

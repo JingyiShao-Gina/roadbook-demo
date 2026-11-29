@@ -1,0 +1,19 @@
+{
+    "name":  "陕西历史博物馆",
+    "city":  "西安",
+    "country":  "",
+    "local":  "",
+    "en":  "",
+    "address":  "",
+    "translated":  false,
+    "desc":  "",
+    "img":  "db/img/西安__陕西历史博物馆.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Nishino Asuka",
+                   "license":  "CC BY-SA 4.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:%E9%99%95%E5%8E%86%E5%8D%9A%E6%AD%A3%E9%97%A8.jpg",
+                   "title":  "陕西历史博物馆"
+               },
+    "updated":  "2026-11-30"
+}

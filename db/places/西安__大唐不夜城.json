@@ -1,0 +1,19 @@
+{
+    "name":  "大唐不夜城",
+    "city":  "西安",
+    "country":  "",
+    "local":  "",
+    "en":  "",
+    "address":  "",
+    "translated":  false,
+    "desc":  "",
+    "img":  "db/img/西安__大唐不夜城.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Liuxingy",
+                   "license":  "CC BY-SA 4.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:%E9%9B%81%E5%A1%94_%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E%E5%92%8C%E5%A4%A7%E9%9B%81%E5%A1%94.jpg",
+                   "title":  "大唐不夜城"
+               },
+    "updated":  "2026-11-30"
+}

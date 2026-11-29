@@ -1,0 +1,19 @@
+{
+    "name":  "四方街",
+    "city":  "",
+    "country":  "",
+    "local":  "",
+    "en":  "",
+    "address":  "",
+    "translated":  false,
+    "desc":  "四方街是丽江古城的中心，有许多特色店铺，适合购物和品尝小吃。",
+    "img":  "db/img/___四方街.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Gisling",
+                   "license":  "CC BY 3.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:%E4%B8%BD%E6%B1%9F%E5%9B%9B%E6%96%B9%E8%A1%97.JPG",
+                   "title":  "丽江四方街.JPG"
+               },
+    "updated":  "2026-11-30"
+}

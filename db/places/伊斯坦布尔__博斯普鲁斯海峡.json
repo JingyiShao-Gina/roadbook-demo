@@ -1,0 +1,19 @@
+{
+    "name":  "博斯普鲁斯海峡",
+    "city":  "伊斯坦布尔",
+    "country":  "土耳其",
+    "local":  "Bosphorus",
+    "en":  "Bosphorus Strait",
+    "address":  "Bosphorus",
+    "translated":  false,
+    "desc":  "",
+    "img":  "db/img/伊斯坦布尔__博斯普鲁斯海峡.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "NASA",
+                   "license":  "Public domain",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Kerch_Strait,_Ukraine,_Russia,_near_natural_colors_satellite_image,_LandSat-5,_2011-08-30.jpg",
+                   "title":  "Kerch Strait"
+               },
+    "updated":  "2026-11-30"
+}

@@ -1,0 +1,19 @@
+{
+    "name":  "人民路",
+    "city":  "",
+    "country":  "",
+    "local":  "",
+    "en":  "",
+    "address":  "",
+    "translated":  false,
+    "desc":  "人民路是古城的主要街道，两旁有许多特色店铺，适合购物和品尝小吃。",
+    "img":  "db/img/___人民路.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "瑞丽江的河水",
+                   "license":  "CC BY-SA 4.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E7%90%86%E5%8F%A4%E5%9F%8E%E4%BA%BA%E6%B0%91%E8%B7%AF03.jpg",
+                   "title":  "大理古城人民路03.jpg"
+               },
+    "updated":  "2026-11-30"
+}
