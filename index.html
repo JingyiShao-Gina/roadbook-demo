@@ -388,9 +388,11 @@ function placeTries(d, p) {
   // “人民路”“中心广场”这类常见短地名，加上城市名再搜
   const city = f.city || data.city || '', generic = p.length <= 3 || /路$|街$|广场$/.test(p);
   const zh = generic && city && p.indexOf(city) < 0 ? city + p : p;
-  const t = abroad ? [['en', f.en], ['zh', zh, p], ['en', f.local]] : [['zh', zh, p], ['en', f.en], ['zh', f.local]];
+  const t = abroad ? [['en', f.en], ['zh', zh, p], ['en', f.local]] : [['zh', zh, p], ['zh', f.local]];
+  // 国内地点：维基词条里必须提到所在城市（中文简介能判断），英文词条判断不了就不用
+  const ctx = abroad ? '' : (city || coverQuery());
   const seen = new Set();
-  return t.filter(x => x[1] && !seen.has(x[0] + '|' + x[1]) && seen.add(x[0] + '|' + x[1])).map(x => ({ lang: x[0], q: x[1], must: x[2] || x[1] }));
+  return t.filter(x => x[1] && !seen.has(x[0] + '|' + x[1]) && seen.add(x[0] + '|' + x[1])).map(x => ({ lang: x[0], q: x[1], must: x[2] || x[1], ctx: x[0] === 'zh' ? ctx : '' }));
 }
 async function findWeb(tries, w) {
   if (!tries.length) return null;
@@ -415,6 +417,12 @@ async function webImages() {
     if (run !== webRun || data !== cur) return;
     imgSay('正在从网上给没有图片的地方配图（' + (i + 1) + ' / ' + todo.length + '）…业务员自己上传的图片会优先使用。');
     const s = slot(todo[i]); if (s.get()) continue;
+    // 同一个地方在别的天已经有图，直接复用
+    if (todo[i] !== 'cover') {
+      const name = todo[i].split(':').slice(2).join(':');
+      const same = data.days.map(d => (d.placeInfo || {})[name]).find(f => f && f.img);
+      if (same) { s.set(Object.assign({}, same.img)); redrawLine(todo[i]); continue; }
+    }
     try { const v = await findWeb(webJob(todo[i]), s.w); if (v && data === cur && !s.get()) { s.set(v); got++; redrawLine(todo[i]); } } catch (e) {}
     await new Promise(z => setTimeout(z, 600));   // 别太快，维基有访问频率限制
   }
