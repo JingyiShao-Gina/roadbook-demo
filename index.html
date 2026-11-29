@@ -144,14 +144,18 @@ if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const say = (msg, err, busy) => { const s = $('status'); s.textContent = msg; s.className = 'status' + (err ? ' err' : '') + (busy ? ' busy' : ''); };
 
-const AI = { url: 'http://localhost:8787', ok: false, models: ['glm-4-flash-250414', 'glm-4.5-flash'], prompt: '' };
+const AI = { url: 'http://localhost:18787', ok: false, models: ['glm-4-flash-250414', 'glm-4.5-flash'], prompt: '' };
 async function checkAI() {
   const box = $('aiBox');
-  try {
-    const r = await fetch(AI.url + '/health', { cache: 'no-store' });
-    const j = r.ok ? await r.json() : {};
-    AI.ok = j.ok === true; AI.image = j.image === true;
-  } catch (e) { AI.ok = false; AI.image = false; }
+  // AI 助手可能在 18787 / 28787 / 8787 任一端口（被别的程序占用时会自动换），依次找
+  AI.ok = false; AI.image = false;
+  for (const url of [AI.url].concat(['http://localhost:18787', 'http://localhost:28787', 'http://localhost:8787'].filter(u => u !== AI.url))) {
+    try {
+      const r = await fetch(url + '/health', { cache: 'no-store', signal: AbortSignal.timeout ? AbortSignal.timeout(2500) : undefined });
+      const j = r.ok ? await r.json() : {};
+      if (j.ok === true) { AI.url = url; AI.ok = true; AI.image = j.image === true; break; }
+    } catch (e) {}
+  }
   box.className = 'ai ' + (AI.ok ? 'on' : 'off');
   $('aiTitle').textContent = AI.ok ? 'AI 已连接（智谱 GLM-4-Flash，免费）' : 'AI 未连接，当前使用规则识别';
   $('aiHint').textContent = AI.ok ? (AI.image ? '上传的资料会由 AI 整理，补充景点介绍和每日提示，并自动从网上配图。' : 'AI 助手是旧版本，不能网上找图：请关掉 AI 助手窗口，重新双击启动后点「重新检查」。') : '在电脑上双击「文档 › AI路书MVP › AI助手 › 启动AI助手.bat」，然后点「重新检查」。没有 AI 助手时，仍可以自己上传图片。';
