@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>景点库 · AI 路书</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#14201b,#e8efe9);--muted:light-dark(#5b6b63,#9fb0a7);--green:light-dark(#1f4d3a,#143528);--leaf:light-dark(#eef4ef,#17241e);--chili:light-dark(#c8322a,#ff6f61);--line:light-dark(#d6e0d9,#2a3a31);--field:light-dark(#ffffff,#0c1310)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.top{background:var(--green);color:#fff;padding:16px max(4vw,16px)}
+.top .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.top h1{font:700 24px/1.2 "Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;margin:0}
+.top p{margin:0;font-size:14px;opacity:.85}.top a{color:#fff}
+main{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 48px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+input,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:7px 10px;width:100%}
+.bar input{max-width:320px}
+button{font:inherit;font-size:14px;min-height:34px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.primary{background:var(--chili);border-color:var(--chili);color:#fff;font-weight:600}
+.cities{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.cities button.on{background:var(--green);border-color:var(--green);color:#fff}
+.stat{font-size:14px;color:var(--muted)}
+.ai{font-size:13px;color:var(--muted)}.ai.on{color:#2e9d5b}
+h2{font:700 20px "Songti SC","STSong",serif;margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:16/10;background:var(--leaf);display:grid;place-items:center;color:var(--muted);font-size:13px}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .bd{padding:10px 12px 12px;display:grid;gap:3px}
+.card b{font-size:16px}
+.card .loc{font-size:13px;color:var(--muted)}
+.card .ds{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:0 8px;margin-right:4px;background:var(--leaf)}
+.tag.warn{color:var(--chili)}
+.card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;color:var(--muted)}
+.edit{display:grid;gap:6px;padding:10px 12px 12px;border-top:1px dashed var(--line)}
+.edit label{font-size:12px;color:var(--muted)}
+.edit .row{display:flex;gap:6px;flex-wrap:wrap}
+.msg{font-size:13px;min-height:1.2em}.msg.err{color:var(--chili)}
+.empty{color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><h1>景点库</h1><p>发布过的路书里核对过的地点会自动存进来，下次生成路书时直接复用 · <a href="./">返回生成工具</a></p></div></header>
+<main>
+  <div class="bar"><input id="q" type="search" placeholder="搜索地名、城市或外文名" aria-label="搜索景点"><span class="stat" id="stat"></span><span class="ai" id="ai">正在检查 AI 助手…</span></div>
+  <div class="cities" id="cities"></div>
+  <div id="list"><p class="empty">正在读取景点库…</p></div>
+</main>
+<input type="file" id="imgFile" accept="image/*" hidden>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let all = [], city = '', helper = '', editing = null, newImg = null;
+const FROM = { upload: '业务员上传', pdf: '行程单里拾取', web: '网上找的' };
+
+async function findHelper() {
+  for (const u of ['http://localhost:18787', 'http://localhost:28787', 'http://localhost:8787']) {
+    try { const r = await fetch(u + '/health', { cache: 'no-store' }); const j = await r.json(); if (j.ok) { helper = u; break; } } catch (e) {}
+  }
+  $('ai').textContent = helper ? 'AI 助手已连接，可以修改' : '只能查看：要修改请先启动 AI 助手';
+  $('ai').className = 'ai' + (helper ? ' on' : '');
+}
+async function load() {
+  try { const r = await fetch('db/index.json?t=' + Date.now(), { cache: 'no-store' }); all = r.ok ? await r.json() : []; } catch (e) { all = []; }
+  render();
+}
+function render() {
+  const q = $('q').value.trim().toLowerCase();
+  const cities = [...new Set(all.map(e => e.city || '未填城市'))].sort();
+  $('cities').innerHTML = '<button type="button" data-c="" class="' + (city ? '' : 'on') + '">全部</button>' + cities.map(c => '<button type="button" data-c="' + esc(c) + '" class="' + (c === city ? 'on' : '') + '">' + esc(c) + '</button>').join('');
+  const list = all.filter(e => (!city || (e.city || '未填城市') === city) && (!q || [e.name, e.city, e.local, e.en, e.address].join(' ').toLowerCase().includes(q)));
+  $('stat').textContent = '共 ' + all.length + ' 个地点，' + all.filter(e => e.img).length + ' 张图' + (list.length !== all.length ? '，显示 ' + list.length + ' 个' : '');
+  if (!list.length) { $('list').innerHTML = '<p class="empty">' + (all.length ? '没有找到。' : '景点库还是空的：一键发布路书后，里面的地点会自动存进来。') + '</p>'; return; }
+  const groups = {};
+  list.forEach(e => (groups[e.city || '未填城市'] = groups[e.city || '未填城市'] || []).push(e));
+  $('list').innerHTML = Object.keys(groups).sort().map(c => '<h2>' + esc(c) + '</h2><div class="grid">' + groups[c].map(card).join('') + '</div>').join('');
+}
+function card(e) {
+  const c = e.credit || {};
+  return '<div class="card" data-f="' + esc(e.file) + '"><div class="ph">' + (e.img ? '<img src="' + esc(e.img) + '?t=' + esc(e.updated) + '" alt="' + esc(e.name) + '" loading="lazy">' : '还没有图片') + '</div>' +
+    '<div class="bd"><b>' + esc(e.name) + '</b>' +
+    ((e.local || e.en) ? '<div class="loc" dir="auto">' + esc([e.local, e.en].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(' · ')) + '</div>' : '') +
+    (e.address ? '<div class="loc" dir="auto">' + esc(e.address) + '</div>' : '') +
+    (e.desc ? '<div class="ds">' + esc(e.desc) + '</div>' : '') +
+    '<div>' + (e.img ? '<span class="tag">' + (FROM[e.imgFrom] || '图片') + '</span>' : '') + (e.translated ? '<span class="tag warn">外文名是 AI 翻译的，待核对</span>' : '') + '</div>' +
+    (e.img && c.license ? '<div class="loc" style="font-size:11px">图：' + esc(c.artist || '佚名') + ' · ' + esc(c.license) + '</div>' : '') +
+    '<div class="ft"><span>更新于 ' + esc(e.updated || '') + '</span><button type="button" data-act="edit">修改</button></div></div></div>';
+}
+function editForm(e) {
+  return '<div class="edit"><label>当地语言名称</label><input data-k="local" value="' + esc(e.local) + '"><label>英文名称</label><input data-k="en" value="' + esc(e.en) + '">' +
+    '<label>地址</label><input data-k="address" value="' + esc(e.address) + '"><label>介绍</label><textarea data-k="desc" rows="3">' + esc(e.desc) + '</textarea>' +
+    '<div class="row"><button type="button" data-act="img">换一张图片</button><button type="button" class="primary" data-act="save">保存</button><button type="button" data-act="cancel">取消</button></div><div class="msg"></div></div>';
+}
+$('q').addEventListener('input', render);
+$('cities').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { city = b.dataset.c; render(); } });
+$('list').addEventListener('click', async ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  const el = b.closest('.card'), e = all.find(x => x.file === el.dataset.f);
+  if (b.dataset.act === 'edit') {
+    if (!helper) { await findHelper(); if (!helper) { alert('要修改景点库，请先在电脑上启动 AI 助手（双击「启动AI助手.bat」）。'); return; } }
+    if (el.querySelector('.edit')) return;
+    newImg = null; editing = e; el.insertAdjacentHTML('beforeend', editForm(e));
+  } else if (b.dataset.act === 'cancel') { el.querySelector('.edit').remove(); newImg = null; }
+  else if (b.dataset.act === 'img') { editing = e; $('imgFile').click(); }
+  else if (b.dataset.act === 'save') {
+    const f = el.querySelector('.edit'), msg = f.querySelector('.msg'), v = k => f.querySelector('[data-k="' + k + '"]').value.trim();
+    const place = { name: e.name, city: e.city, country: e.country, local: v('local'), en: v('en'), address: v('address'), desc: v('desc'), translated: false, manual: true, img: newImg ? { src: newImg, from: 'upload', credit: null } : null };
+    b.disabled = true; msg.className = 'msg'; msg.textContent = '正在保存并上传…';
+    try {
+      const r = await fetch(helper + '/dbsave', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ places: [place] }) });
+      const j = await r.json(); if (!r.ok || !j.ok) throw new Error((j.error && j.error.message) || ('HTTP ' + r.status));
+      Object.assign(e, { local: place.local, en: place.en, address: place.address, desc: place.desc, translated: false });
+      if (newImg) { e.img = newImg; e.imgFrom = 'upload'; e.credit = null; }
+      e.updated = new Date().toISOString().slice(0, 10); newImg = null; render();
+    } catch (err) { msg.className = 'msg err'; msg.textContent = '保存失败：' + err.message; b.disabled = false; }
+  }
+});
+$('imgFile').addEventListener('change', async ev => {
+  const file = ev.target.files[0]; ev.target.value = ''; if (!file || !editing) return;
+  const url = URL.createObjectURL(file), im = new Image();
+  await new Promise((ok, bad) => { im.onload = ok; im.onerror = bad; im.src = url; }).catch(() => {});
+  URL.revokeObjectURL(url); if (!im.naturalWidth) { alert('这张图片打不开，请换一张 JPG 或 PNG。'); return; }
+  const s = Math.min(1, 1000 / im.naturalWidth), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s);
+  c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); newImg = c.toDataURL('image/jpeg', 0.8);
+  const el = document.querySelector('.card[data-f="' + CSS.escape(editing.file) + '"]'); if (el) el.querySelector('.ph').innerHTML = '<img src="' + newImg + '" alt="">';
+});
+findHelper(); load();
+}
+</script>
+</body>
+</html>

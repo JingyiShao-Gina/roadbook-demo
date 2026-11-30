@@ -143,13 +143,18 @@
     var arr = function (v) { return Array.isArray(v) ? v.map(str).filter(Boolean) : []; };
     var data = {
       title: str(obj.title) || rule.title, org: rule.org,
-      startDate: /^\d{4}-\d{2}-\d{2}$/.test(str(obj.startDate)) ? str(obj.startDate) : rule.startDate,
+      startDate: (function (v) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v); if (!m) return rule.startDate;
+        var mo = +m[2], da = +m[3], t = String(rawText || '');
+        return new RegExp('(^|\\D)0?' + mo + '\\s*[月./-]\\s*0?' + da + '(\\D|$)').test(t) ? v : rule.startDate;
+      })(str(obj.startDate)),
       pax: str(obj.pax).replace(/\D/g, '') || rule.pax, city: str(obj.city),
       contacts: (Array.isArray(obj.contacts) ? obj.contacts : []).filter(function (c) { return c && c.tel; }).slice(0, 2)
         .map(function (c) { return { role: /司机/.test(c.role) ? '司机' : '导游', name: str(c.name), tel: str(c.tel) }; }),
       include: arr(obj.include).length ? arr(obj.include) : rule.include,
       exclude: arr(obj.exclude).length ? arr(obj.exclude) : rule.exclude,
-      notes: arr(obj.notes).length ? arr(obj.notes) : rule.notes, days: [], ai: true
+      notes: arr(obj.notes).length ? arr(obj.notes) : rule.notes, days: [], ai: true,
+      guide: (Array.isArray(obj.guide) ? obj.guide : []).map(function (g) { var v = str(g && g.v).replace(/\s+/g, ' ').split(/[。；;]/)[0]; return { k: str(g && g.k).slice(0, 6), v: v.length > 40 ? v.slice(0, 39) + '…' : v }; }).filter(function (g) { return g.k && g.v; }).slice(0, 6)
     };
     if (!data.contacts.length) data.contacts = rule.contacts;
     (Array.isArray(obj.days) ? obj.days : []).forEach(function (d, i) {
@@ -163,17 +168,25 @@
         if (str(p.desc)) desc[n] = str(p.desc);
         var first = function (v) { return str(v).split(/\s+\/\s+/)[0]; };
         info[n] = { local: first(p.local), en: first(p.en), address: str(p.address), city: str(p.city), country: str(p.country),
-          translated: p.translated === true || p.translated === 'true' };
+          translated: p.translated === true || p.translated === 'true', visit: str(p.visit) };
       });
       items.forEach(function (it) {
         it.p = it.p.filter(function (n) { return !GENERIC.test(n); });
         it.p.forEach(function (n) { if (places.indexOf(n) < 0) places.push(n); });
       });
       var text = items.map(function (it) { return (it.t ? it.t + ' ' : '') + it.w; }).join('\n');
-      data.days.push({
+      var m = d.meals || {}, meals = { b: str(m.b), l: str(m.l), d: str(m.d) };
+      var flights = (Array.isArray(d.flights) ? d.flights : []).map(function (f) {
+        var pt = function (x) { x = x || {}; return { time: str(x.time), code: str(x.code).toUpperCase(), city: str(x.city), terminal: str(x.terminal) }; };
+        return { no: str(f && f.no).replace(/\s+/g, '').toUpperCase(), airline: str(f && f.airline), dep: pt(f && f.dep), arr: pt(f && f.arr), duration: str(f && f.duration), aircraft: str(f && f.aircraft) };
+      }).filter(function (f) { return /^[A-Z0-9]{2}\d{1,4}$/.test(f.no); });
+      var chipsAI = [];
+      if (meals.b || meals.l || meals.d) ['b', 'l', 'd'].forEach(function (k, j) { if (meals[k]) chipsAI.push(['早餐', '午餐', '晚餐'][j] + '：' + meals[k]); });
+      if (str(d.hotel)) chipsAI.push('住：' + str(d.hotel));
+      data.days.push({ meals: meals, hotel: str(d.hotel), flights: flights,
         title: str(d.title) || (rule.days[i] && rule.days[i].title) || '第' + (i + 1) + '天',
         text: text, items: items, places: places, placeDesc: desc, placeInfo: info, placesEdited: true,
-        ai: true, aiChips: arr(d.chips), chips: mergeChips(arr(d.chips), ruleChips(text)), tip: str(d.tip)
+        ai: true, aiChips: chipsAI, chips: chipsAI.length ? chipsAI : ruleChips(text), tip: str(d.tip)
       });
     });
     var counts = {};
@@ -228,7 +241,7 @@
     '.ov .d{font-family:"Songti SC","STSong",serif;font-size:24px;color:var(--chili);font-weight:700}.ov .t{font-weight:600}.ov .s{font-size:14px;color:var(--muted)}.ov .go{font-size:14px;color:var(--muted)}' +
     '.day{border-top:8px solid var(--leaf);padding-top:28px}.dhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.dhead .k{font-size:13px;letter-spacing:.2em;color:var(--chili)}.dhead .no{font-family:"Songti SC","STSong",serif;font-size:44px;line-height:1;color:var(--chili);font-weight:700}.dhead .date{font-size:14px;color:var(--muted)}.day h2{margin:8px 0 10px}' +
     '.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.chips span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px}' +
-    '.sched{list-style:none;margin:0;padding:0}.sched li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.sched li:last-child{border-bottom:0}' +
+    '.sched{list-style:none;margin:0;padding:0}.sched li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.sched li:last-child{border-bottom:0}' +
     '.time{font-variant-numeric:tabular-nums;font-size:17px;font-weight:700;white-space:nowrap}.what{font-weight:600}' +
     '.place{margin-top:8px;background:var(--leaf);border-radius:12px;padding:10px 12px}.ph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.place .pn{font-weight:600}.addr{font-size:13px;color:var(--muted);margin-top:2px}.pd{margin:6px 0 0;font-size:14px;color:var(--muted)}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}' +
     '.notice{background:var(--leaf);border-radius:14px;padding:14px 16px}.notice h3{font-size:18px;margin-bottom:6px}.notice ul{margin:0;padding-left:1.1em}.notice li{margin:4px 0;font-size:15px}' +
@@ -246,6 +259,17 @@
     '.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.mate{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px}' +
     '.mate img{width:72px;height:72px;border-radius:50%;object-fit:cover}.mate .r{font-size:13px;color:var(--chili)}.mate b{display:block;font-size:17px}.mate .btn{margin-top:6px}' +
     '.call.pic{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}.call img{width:36px;height:36px;border-radius:50%;object-fit:cover;grid-row:span 2;margin-right:10px;border:2px solid rgba(255,255,255,.6)}' +
+    '.place.has{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:start}.pth{display:block;width:88px;height:88px;border-radius:10px;object-fit:cover}' +
+    '.vt{display:inline-block;font-size:12px;font-weight:500;color:var(--chili);border:1px solid currentColor;border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:1px;white-space:nowrap}' +
+    '.pd2{margin:4px 0 0;font-size:13px;color:var(--muted)}.pd2 summary{list-style:none;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pd2 summary::-webkit-details-marker{display:none}.pd2[open] summary{display:block}' +
+    '.place .acts{gap:6px;margin-top:8px}.place .btn{min-height:32px;padding:0 10px;font-size:13px}.place .cap{margin-top:2px;font-size:10px}' +
+    '.flight{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px;background:var(--card)}' +
+    '.fl-top{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)}.fl-top b{color:var(--ink);font-size:16px;margin-right:6px}.fl-top .go{color:var(--chili);white-space:nowrap;font-weight:600}' +
+    '.fl-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;margin:8px 0 6px}.fl-row .t{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}.fl-row .c{font-size:13px;font-weight:600}.fl-row .s{font-size:12px;color:var(--muted)}.fl-row .r{text-align:right}' +
+    '.fl-mid{text-align:center;font-size:12px;color:var(--muted);border-bottom:1.5px dashed var(--line);padding-bottom:3px}.fl-tip{font-size:12px;color:var(--muted)}' +
+    '.meals{display:grid;gap:3px;font-size:14px;margin:0 0 10px;padding:10px 12px;background:var(--leaf);border-radius:12px}.meals div{display:grid;grid-template-columns:1.5em minmax(0,1fr);gap:6px}.meals b{color:var(--chili);font-weight:600}' +
+    '.guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.guide div{background:var(--leaf);border-radius:12px;padding:10px 12px}.guide b{display:block;font-size:13px;color:var(--chili)}.guide span{font-size:14px;line-height:1.5}' +
+    '.terms{border:1px solid var(--line);border-radius:14px;padding:12px 16px}.terms summary{cursor:pointer;font-weight:600}.terms h4{font-size:14px;margin:14px 0 4px}.terms p{font-size:13px;color:var(--muted);margin:4px 0;line-height:1.6}' +
     'footer{padding:28px 20px 36px;font-size:13px;color:var(--muted)}' +
     '.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}.bar .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px}' +
     '.call{display:flex;flex-direction:column;justify-content:center;min-height:52px;border-radius:14px;padding:6px 12px;text-decoration:none;background:var(--green);color:#fff}.call.alt{background:var(--leaf);color:var(--ink)}.call b{font-size:15px}.call small{font-size:13px;opacity:.85}' +
@@ -351,6 +375,19 @@
     var th = pickTheme(data);
     var themeCss = ':root{--green:' + th.main + ';--chili:light-dark(' + th.accent + ',' + th.accentD + ');--leaf:light-dark(' + th.soft + ',' + th.softD + ')}';
     var drivers = [], abroadAny = false;
+    var flightCard = function (f, i) {
+      var dt = dayDate(data.startDate, i) && data.startDate ? (function () { var x = new Date(data.startDate + 'T00:00:00'); x.setDate(x.getDate() + i); return '' + x.getFullYear() + ('0' + (x.getMonth() + 1)).slice(-2) + ('0' + x.getDate()).slice(-2); })() : '';
+      var url = 'https://flights.ctrip.com/actualtime/detail?flightNo=' + encodeURIComponent(f.no) + (dt ? '&date=' + dt : '');
+      var end = function (x, r) { return '<div' + (r ? ' class="r"' : '') + '><div class="t">' + esc(x.time || '--:--') + '</div><div class="c">' + esc(uniqJoin([x.code, x.terminal]).replace(', ', ' ')) + '</div><div class="s">' + esc(x.city) + '</div></div>'; };
+      return '<a class="flight" href="' + esc(url) + '" target="_blank" rel="noopener"><div class="fl-top"><span><b>' + esc(f.no) + '</b>' + esc(uniqJoin([f.airline, f.aircraft]).replace(', ', ' · ')) + '</span><span class="go">查航班动态 ›</span></div>' +
+        '<div class="fl-row">' + end(f.dep) + '<div class="fl-mid">' + esc(f.duration || '飞行') + '</div>' + end(f.arr, true) + '</div>' +
+        '<div class="fl-tip">时间均为当地时间 · 建议提前 3 小时到机场 · 也可以在航旅纵横 App 搜 ' + esc(f.no) + '</div></a>';
+    };
+    var mealsBox = function (d) {
+      var m = d.meals || {}, rows = [['早', m.b], ['午', m.l], ['晚', m.d], ['住', d.hotel]].filter(function (r) { return r[1]; });
+      if (!rows.length) return d.chips && d.chips.length ? '<div class="chips">' + d.chips.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>' : '';
+      return '<div class="meals">' + rows.map(function (r) { return '<div><b>' + r[0] + '</b><span>' + esc(r[1]) + '</span></div>'; }).join('') + '</div>';
+    };
     var dayHtml = days.map(function (d, i) {
       var places = (d.places || []).slice();
       var used = [];
@@ -380,11 +417,13 @@
       var card = function (p, phone) {
         var f = info[p] || {};
         var sub = uniqJoin([f.local && f.local !== p ? f.local : '', f.address]);
-        return '<div class="place">' + (okImg(f.img) ? '<figure class="pimg"><img src="' + esc(f.img.src) + '" alt="' + esc(p) + '" loading="lazy">' + credit(f.img) + '</figure>' : '') +
-          '<div class="ph"><span class="pn">' + esc(p) + '</span></div>' +
+        var pic = okImg(f.img);
+        return '<div class="place' + (pic ? ' has' : '') + '">' + (pic ? '<img class="pth" src="' + esc(f.img.src) + '" alt="' + esc(p) + '" loading="lazy">' : '') + '<div>' +
+          '<div class="ph"><span class="pn">' + esc(p) + (f.visit ? '<span class="vt">' + esc(f.visit) + '</span>' : '') + '</span></div>' +
           (sub ? '<div class="addr" dir="auto">' + esc(sub) + '</div>' : '') +
-          (desc[p] ? '<p class="pd">' + esc(desc[p]) + '</p>' : '') +
-          '<div class="acts">' + mapBtns(p) + (phone ? telBtn(phone) : '') + '</div></div>';
+          (desc[p] ? '<details class="pd2"><summary>' + esc(desc[p]) + '</summary></details>' : '') +
+          (pic ? credit(f.img) : '') +
+          '<div class="acts">' + mapBtns(p) + (phone ? telBtn(phone) : '') + '</div></div></div>';
       };
       var items = (d.items || []).map(function (it) {
         var inItem = it.p && it.p.length ? places.filter(function (p) { return it.p.indexOf(p) >= 0 && used.indexOf(p) < 0; })
@@ -400,7 +439,7 @@
         items += '<li><span class="time">地点</span><div>' + extra.map(function (p) { return card(p, ''); }).join('') + '</div></li>';
       }
       return '<section class="day" id="day' + (i + 1) + '"><div class="dhead"><span class="k">DAY</span><span class="no">' + (i < 9 ? '0' : '') + (i + 1) + '</span><span class="date">' + esc(dayDate(data.startDate, i)) + '</span></div>' +
-        '<h2>' + esc(d.title) + '</h2>' + ((d.photos || []).filter(okImg).length ? '<div class="dph">' + d.photos.filter(okImg).map(function (x) { return '<img src="' + esc(x.src) + '" alt="' + esc(d.title) + '" loading="lazy">'; }).join('') + '</div>' : '') + (d.chips && d.chips.length ? '<div class="chips">' + d.chips.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>' : '') +
+        '<h2>' + esc(d.title) + '</h2>' + ((d.photos || []).filter(okImg).length ? '<div class="dph">' + d.photos.filter(okImg).map(function (x) { return '<img src="' + esc(x.src) + '" alt="' + esc(d.title) + '" loading="lazy">'; }).join('') + '</div>' : '') + (d.flights || []).map(function (f) { return flightCard(f, i); }).join('') + mealsBox(d) +
         '<ol class="sched">' + items + '</ol>' + (d.tip ? '<div class="tip"><b>' + (isAbroad(data.country) ? '当地贴士' : '贴士') + '</b>' + esc(d.tip) + '</div>' : '') + '</section>';
     }).join('');
 
@@ -418,6 +457,11 @@
       return '<div class="mate">' + (okImg(c.photo) ? '<img src="' + esc(c.photo.src) + '" alt="' + esc(c.role + ' ' + c.name) + '" loading="lazy">' : '<span></span>') +
         '<div><div class="r">' + esc(c.role) + '</div><b>' + esc(c.name) + '</b>' + (c.tel ? telBtn(c.tel) : '') + '</div></div>';
     }).join('') + '</div></section>' : '';
+    var guide = (data.guide || []).slice();
+    if (abroadAny) guide.push({ k: '上网', v: '建议买当地电话卡；用国内卡漫游时 Google 地图可能打不开，可改用苹果地图' }, { k: '打车', v: '点地点旁的「给司机看」，把屏幕给司机，上面是当地语言的地名和地址' });
+    var guideHtml = guide.length ? '<section><h2>' + (isAbroad(data.country) ? '目的地须知' : '出行须知') + '</h2><div class="guide">' + guide.map(function (g) { return '<div><b>' + esc(g.k) + '</b><span>' + esc(g.v) + '</span></div>'; }).join('') + '</div></section>' : '';
+    var termsHtml = (data.terms || '').trim() ? '<section id="terms"><details class="terms"><summary>条款说明（退改、免责等，点开查看）</summary>' +
+      data.terms.trim().split(/\n+/).map(function (ln) { ln = ln.trim(); return /^[^\s，。]{2,16}[：:]$/.test(ln) || /^《.*》$/.test(ln) ? '<h4>' + esc(ln.replace(/[：:]$/, '')) + '</h4>' : '<p>' + esc(ln) + '</p>'; }).join('') + '</details></section>' : '';
     var notes = data.notes.length ? '<section><h2>出行提示</h2><ol class="notes">' + data.notes.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></section>' : '';
     var contacts = (data.contacts || []).filter(function (c) { return c && c.tel; });
     var bar = contacts.length ? '<nav class="bar" aria-label="联系方式"><div class="in">' + contacts.map(function (c, i) {
@@ -429,8 +473,8 @@
       '<div class="stops">' + stops.slice(0, 8).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div></div></header>' + motifBand(th) +
       (days.length > 1 ? '<nav class="dnav" aria-label="按天跳转"><div class="wrap">' + days.map(function (d, i) { return '<a href="#day' + (i + 1) + '">D' + (i + 1) + '</a>'; }).join('') + '<a href="#fees">费用</a></div></nav>' : '') +
       '<main class="wrap">' + (days.length ? '<section><h2>行程一览</h2><div class="overview">' + overview + '</div></section>' : '') +
-      (abroadAny ? '<section><div class="notice"><h3>出境导航小贴士</h3><ul><li>出境后建议在当地购买电话卡或开通国际流量。用国内手机卡漫游时，Google 地图可能打不开，可以改用苹果地图。</li><li>打车或问路时，点地点旁边的「给司机看」，把屏幕给司机看，上面是当地语言的地名和地址。</li></ul></div></section>' : '') +
-      team + dayHtml + fees + notes + '</main>' +
+      guideHtml +
+      team + dayHtml + fees + notes + termsHtml + '</main>' +
       '<footer class="wrap">' + esc(data.org || '') + ' · 本路书由 AI 路书工具生成。地名和地址由 AI 整理，出发前请以导游通知为准。</footer>' + bar + drivers.map(driverPage).join('') + '</body></html>';
   }
 
