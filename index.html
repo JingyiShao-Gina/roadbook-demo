@@ -148,12 +148,12 @@ const AI = { url: 'http://localhost:18787', ok: false, models: ['glm-4-flash-250
 async function checkAI() {
   const box = $('aiBox');
   // AI 助手可能在 18787 / 28787 / 8787 任一端口（被别的程序占用时会自动换），依次找
-  AI.ok = false; AI.image = false;
+  AI.ok = false; AI.image = false; AI.parallel = 0;
   for (const url of [AI.url].concat(['http://localhost:18787', 'http://localhost:28787', 'http://localhost:8787'].filter(u => u !== AI.url))) {
     try {
-      const r = await fetch(url + '/health', { cache: 'no-store', signal: AbortSignal.timeout ? AbortSignal.timeout(2500) : undefined });
+      const r = await fetch(url + '/health', { cache: 'no-store', signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined });
       const j = r.ok ? await r.json() : {};
-      if (j.ok === true) { AI.url = url; AI.ok = true; AI.image = j.image === true; break; }
+      if (j.ok === true) { AI.url = url; AI.ok = true; AI.image = j.image === true; AI.parallel = +j.parallel || 0; break; }
     } catch (e) {}
   }
   box.className = 'ai ' + (AI.ok ? 'on' : 'off');
@@ -162,25 +162,88 @@ async function checkAI() {
   $('aiRedo').hidden = !(AI.ok && data);
   return AI.ok;
 }
-async function aiParse(text) {
-  if (!AI.prompt) AI.prompt = await (await fetch('assets/prompt.txt', { cache: 'no-store' })).text();
+const sleep = ms => new Promise(z => setTimeout(z, ms));
+// 调用一次 AI，返回 JSON 对象；check 返回错误说明时重试
+async function aiCall(userText, check) {
   let lastErr = '';
   for (const model of AI.models) {
-    for (let attempt = 0; attempt < 2; attempt++) {
+    for (let attempt = 0; attempt < 3; attempt++) {
       try {
         const r = await fetch(AI.url + '/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ model, temperature: 0.3, max_tokens: 8000, response_format: { type: 'json_object' }, thinking: { type: 'disabled' },
-            messages: [{ role: 'system', content: AI.prompt }, { role: 'user', content: text.slice(0, 20000) }] }) });
+            messages: [{ role: 'system', content: AI.prompt }, { role: 'user', content: userText }] }) });
         const j = await r.json();
-        if (!r.ok || !j.choices) { lastErr = (j.error && j.error.message) || ('HTTP ' + r.status); await new Promise(z => setTimeout(z, 3000)); continue; }
+        if (!r.ok || !j.choices) { lastErr = (j.error && j.error.message) || ('HTTP ' + r.status); await sleep(3000 * (attempt + 1)); continue; }
         const content = j.choices[0].message.content.replace(/^\s*```(?:json)?/i, '').replace(/```\s*$/, '');
         const obj = JSON.parse(content.slice(content.indexOf('{'), content.lastIndexOf('}') + 1));
-        if (!Array.isArray(obj.days) || !obj.days.length) { lastErr = 'AI 没有返回每日行程'; continue; }
-        return Roadbook.fromAI(obj, text);
+        const bad = check(obj); if (bad) { lastErr = bad; continue; }
+        return obj;
       } catch (e) { lastErr = e.message || String(e); }
     }
   }
   throw new Error(lastErr || 'AI 整理失败');
+}
+// 按“第 N 天 / D1 / Day 1”把行程切成每天一段；行程总览表里的 D1…D7 不算（每天取最后出现的那一处）
+function daySplit(text) {
+  const lines = String(text).split('\n'), marks = [];
+  const re = /^\s*(?:第\s*([一二三四五六七八九十\d]{1,3})\s*天|D\s*0?(\d{1,2})(?![\d:：])|Day\s*0?(\d{1,2}))/i;
+  lines.forEach((ln, i) => { const m = re.exec(ln); if (m) { const n = cnNum(m[1] || m[2] || m[3]); if (n) marks.push({ i, n }); } });
+  if (!marks.length) return null;
+  const max = Math.max(...marks.map(m => m.n)); if (max < 2 || max > 30) return null;
+  const at = {}; let limit = Infinity;
+  for (let n = max; n >= 1; n--) { const c = marks.filter(m => m.n === n && m.i < limit).pop(); if (!c) return null; at[n] = c.i; limit = c.i; }
+  // 最后一天之后的“费用包含、须知”等是总体信息
+  const TAIL = /^\s*(?:费用包含|费用不含|费用说明|参考酒店|温馨提示|出行提示|注意事项|[^\s：:]{0,8}须知)/;
+  let end = lines.length;
+  for (let i = at[max] + 1; i < lines.length; i++) if (lines[i].trim().length <= 16 && TAIL.test(lines[i])) { end = i; break; }
+  const days = []; for (let n = 1; n <= max; n++) days.push(lines.slice(at[n], n < max ? at[n + 1] : end).join('\n').trim());
+  return { head: (lines.slice(0, at[1]).join('\n') + '\n' + lines.slice(end).join('\n')).trim(), days };
+}
+// 每天一段同时交给 AI（AI 助手支持同时处理多个请求），总体信息（线路名、须知、费用）单独一段
+async function aiParse(text) {
+  if (!AI.prompt) AI.prompt = await (await fetch('assets/prompt.txt', { cache: 'no-store' })).text();
+  const parts = AI.parallel ? daySplit(text) : null;
+  if (!parts) {
+    const obj = await aiCall(text.slice(0, 20000), o => (!Array.isArray(o.days) || !o.days.length) ? 'AI 没有返回每日行程' : '');
+    return Roadbook.fromAI(obj, text);
+  }
+  const n = parts.days.length, firstLines = parts.days.map((d, i) => 'D' + (i + 1) + ' ' + d.split('\n')[0].slice(0, 60)).join('\n');
+  const route = parts.head.split('\n').filter(l => l.trim()).slice(0, 3).join(' ').slice(0, 200);
+  let done = 0; const tick = () => say('AI 正在同时整理 ' + (n + 1) + ' 段（每天一段 + 总体信息），已完成 ' + (++done) + ' / ' + (n + 1) + ' …', false, true);
+  const jobs = [() => aiCall('【任务：下面是行程资料里除每日行程以外的部分。只填写 title、startDate、pax、city、contacts、guide、include、exclude、notes、cover，days 输出空数组 []。cover 从下面的每日行程里选。】\n每日行程（只供参考）：\n' + firstLines + '\n\n' + parts.head.slice(0, 12000), () => '')];
+  parts.days.forEach((dt, i) => jobs.push(() => aiCall('【任务：下面只是整份行程中的第 ' + (i + 1) + ' 天（共 ' + n + ' 天）。days 数组里只输出这 1 天；title、contacts、guide、include、exclude、notes、cover 一律留空。境外的每个地点，local（当地语言名称）和 en（英文名称）都必须填写，不能留空。】\n线路：' + route + '\n\n' + dt.slice(0, 8000),
+    o => (!Array.isArray(o.days) || !o.days.length) ? 'AI 没有返回这一天' : '').then(o => { prewarm(o.days); return o; })));
+  const out = new Array(jobs.length); let next = 0, failed = 0;
+  async function worker() { while (next < jobs.length) { const k = next++; try { out[k] = await jobs[k](); } catch (e) { out[k] = null; failed++; } tick(); } }
+  await Promise.all(Array.from({ length: Math.min(5, AI.parallel) }, worker));
+  if (failed > Math.max(1, n / 3)) throw new Error('AI 有 ' + failed + ' 段没有整理成功');
+  const head = out[0] || {};
+  const days = parts.days.map((dt, i) => {
+    const o = out[i + 1]; if (!o) return { title: '', items: dt.split('\n').filter(l => l.trim()).slice(1).map(w => ({ t: '', w, p: [] })), places: [] };
+    const d = o.days[0];
+    o.days.slice(1).forEach(x => { d.items = (d.items || []).concat(x.items || []); d.places = (d.places || []).concat(x.places || []); });
+    return d;
+  });
+  return Roadbook.fromAI(Object.assign({}, head, { days }), text);
+}
+// AI 每整理完一天，就先替这天的景点去网上找图（结果存在 AI 助手的缓存里，后面配图时直接用）
+const warmQ = []; let warming = false, warmDone = null, warmEnd = () => {};
+function prewarm(days) {
+  if (!AI.image || !Array.isArray(days)) return;
+  try {
+    const tmp = Roadbook.fromAI({ days }, ''), saved = data;
+    data = tmp;
+    try { tmp.days.forEach(d => d.places.forEach(p => { if (wantsImg(p)) warmQ.push(placeTries(d, p)); })); } finally { data = saved; }
+  } catch (e) { return; }
+  runWarm();
+}
+async function runWarm() {
+  if (warming) return; warming = true; warmDone = new Promise(z => { warmEnd = z; });
+  while (warmQ.length) {
+    const tries = warmQ.shift(); if (!tries.length) continue;
+    try { const r = await fetch(AI.url + '/image', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tries, width: 960 }) }); const j = await r.json(); if (!j.cached) await sleep(600); } catch (e) { await sleep(1500); }
+  }
+  warming = false; warmEnd();
 }
 
 /* ---------- 图片：压缩、从 PDF / Word 里拾取、按天对应 ---------- */
@@ -328,7 +391,7 @@ async function useText(text, label, useAI) {
   const parts = splitTerms(text); text = parts.main;
   if (useAI !== false && await checkAI()) {
     if (busy) return; busy = true;
-    say(label + '，AI 正在整理行程、补充景点介绍（大约 30–60 秒）…', false, true);
+    say(label + '，AI 正在整理行程、补充景点介绍' + (AI.parallel ? '（每天一段同时整理，大约 1 分钟）' : '（大约 1–5 分钟）') + '…', false, true);
     try {
       data = await aiParse(text);
       say(label + '：AI 整理出 ' + data.days.length + ' 天行程、' + data.days.reduce((n, d) => n + d.places.length, 0) + ' 个地点，并补充了景点介绍。请在第 2 步核对。');
@@ -417,11 +480,13 @@ function placeTries(d, p) {
   const seen = new Set();
   return t.filter(x => x[1] && !seen.has(x[0] + '|' + x[1]) && seen.add(x[0] + '|' + x[1])).map(x => ({ lang: x[0], q: x[1], must: x[2] || x[1], ctx: x[0] === 'zh' || abroad ? ctx : '' }));
 }
+let lastCached = false;
 async function findWeb(tries, w) {
   if (!tries.length) return null;
   const r = await fetch(AI.url + '/image', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tries, width: w > 1000 ? 1280 : 960 }) });
   if (!r.ok) throw new Error('HTTP ' + r.status);   // 被限流等临时问题，交给后面重试
   const j = await r.json();
+  lastCached = !!j.cached;
   if (!j.ok) return null;
   const im = await loadImg('data:' + j.mime + ';base64,' + j.b64);
   return { src: toJpeg(im, w), from: 'web', credit: { artist: j.artist, license: j.license, page: j.page, title: j.title } };
@@ -433,6 +498,8 @@ function webJob(key) {
 let webRun = 0;
 async function webImages() {
   if (!AI.image) return;
+  // AI 整理时已经在提前找图，等它找完，后面全部从缓存里取，避免同一个地方同时搜两遍
+  if (warming && warmDone) { imgSay('正在给景点配图（AI 整理时已经开始找了，还剩 ' + warmQ.length + ' 个）…'); await warmDone; }
   const run = ++webRun, cur = data, keys = [];
   data.days.forEach((d, i) => d.places.forEach(p => { const f = pinfo(d, p); if (wantsImg(p) && !f.img && !f.noImg) keys.push('p:' + i + ':' + p); }));
   const todo = keys.slice(0, 30), failed = []; let got = 0;
@@ -446,8 +513,9 @@ async function webImages() {
       const same = data.days.map(d => (d.placeInfo || {})[name]).find(f => f && f.img);
       if (same) { s.set(Object.assign({}, same.img)); redrawLine(todo[i]); continue; }
     }
+    lastCached = false;
     try { const v = await findWeb(webJob(todo[i]), s.w); if (v && data === cur && !s.get()) { s.set(v); got++; redrawLine(todo[i]); } } catch (e) { failed.push(todo[i]); }
-    await new Promise(z => setTimeout(z, 600));   // 别太快，维基有访问频率限制
+    if (!lastCached) await sleep(600);   // 别太快，维基有访问频率限制（本机缓存里的不用等）
   }
   // 被维基限流而失败的，歇一会儿再试一次
   for (let i = 0; i < failed.length; i++) {
@@ -513,7 +581,8 @@ function placesForDb() {
 function afterData() {
   const n = assignPool();
   buildForm(); refresh();
-  applyDb().then(k => { if (k) imgSay('景点库里已有 ' + k + ' 个地点的资料（图片、外文名、地址），已经自动填上。'); return checkAI(); }).then(() => webImages());
+  // 刚连上过就不再检查（AI 助手正在找图时，检查可能超时）
+  applyDb().then(k => { if (k) imgSay('景点库里已有 ' + k + ' 个地点的资料（图片、外文名、地址），已经自动填上。'); return AI.ok && AI.image ? true : checkAI(); }).then(() => webImages());
   imgSay(media.pool.length ? '上传的文件里有 ' + media.pool.length + ' 张照片。哪张是哪个景点电脑判断不准，所以没有自动放进路书；想用的话，在景点下面点「从文件里的图选」。' : '');
 }
 function dayPhotos(d, i) {
