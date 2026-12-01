@@ -101,7 +101,7 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none}
       <div class="ai" id="aiBox"><i id="aiDot"></i><div><b id="aiTitle">正在检查 AI 助手…</b><small id="aiHint"></small></div><button type="button" id="aiRecheck">重新检查</button></div>
       <label class="drop" id="drop" for="file"><b>点击上传，或把文件拖到这里</b><small>支持 Word（.docx）、PDF、TXT。同一份行程有 Word 版就优先传 Word 版，识别更准</small></label>
       <input type="file" id="file" accept=".docx,.pdf,.txt">
-      <div class="row"><span class="empty">没有资料？试试示例：</span><button type="button" id="sWord">大理丽江 5 日（Word）</button><button type="button" id="sPdf">西安 3 日（PDF）</button></div>
+      <div class="row"><span class="empty">没有资料？试试示例：</span><button type="button" id="sUae">阿联酋 5 晚 7 日（Word · 真实行程）</button><button type="button" id="sWord">大理丽江 5 日（Word）</button><button type="button" id="sPdf">西安 3 日（PDF）</button></div>
       <div class="row"><button type="button" class="primary" id="aiRedo" hidden>用 AI 重新整理当前资料</button></div>
       <details id="pasteBox"><summary>或者直接粘贴行程文字</summary><textarea id="paste" rows="8" placeholder="第一天 抵达成都&#10;14:00 机场接机，入住春熙路示例酒店&#10;……"></textarea><div class="row"><button type="button" id="parseBtn">解析这段文字</button></div></details>
       <div class="status" id="status" role="status"></div>
@@ -123,7 +123,7 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none}
         <small id="pubHint"></small>
       </div>
       <p class="hint">一键发布需要先启动 AI 助手。发布后的网址<b>任何人都能打开</b>，不要发布含客户个人信息或公司敏感内容的路书。也可以下载 .html 文件直接用微信发送。</p>
-      <p class="hint">已生成的示例路书：<a href="istanbul-3d-ai/">伊斯坦布尔 3 日 · 出境 AI 版</a> · <a href="dali-lijiang-5d-ai/">大理丽江 5 日 · AI 版</a> · <a href="dali-lijiang-5d/">大理丽江 5 日 · 规则版（来自 Word）</a> · <a href="xian-3d/">西安 3 日（来自 PDF）</a> · <a href="chengdu-4d/">成都 4 日（设计样稿）</a></p>
+      <p class="hint">已生成的示例路书：<a href="uae-7d-ai/"><b>北京EK悦享阿联酋 5 晚 7 日 · 真实行程 AI 版</b></a> · <a href="istanbul-3d-ai/">伊斯坦布尔 3 日 · 出境 AI 版</a> · <a href="dali-lijiang-5d-ai/">大理丽江 5 日 · AI 版</a> · <a href="dali-lijiang-5d/">大理丽江 5 日 · 规则版（来自 Word）</a> · <a href="xian-3d/">西安 3 日（来自 PDF）</a> · <a href="chengdu-4d/">成都 4 日（设计样稿）</a></p>
     </div>
   </main>
 
@@ -756,6 +756,18 @@ async function sample(path, name, useAI) {
 $('aiRecheck').addEventListener('click', checkAI);
 $('aiRedo').addEventListener('click', () => { const t = $('paste').value; if (t.trim()) useText(t, '已重新整理', true); });
 $('sWord').addEventListener('click', () => sample('samples/dali-lijiang-5d.docx', '大理丽江5日行程.docx'));
+$('sUae').addEventListener('click', () => sample('samples/uae-7d.docx', '北京EK悦享阿联酋5晚7日（卢浮宫+冲沙+游船+5餐）-7.27版.docx'));
+// 默认示例：打开页面就显示一份用真实行程单（Word 版）生成好的路书，不用等 AI
+async function demo() {
+  try {
+    const r = await fetch('samples/uae-7d.json', { cache: 'no-store' }); if (!r.ok) throw new Error('no demo');
+    const d = await r.json();
+    const abs = x => { if (Array.isArray(x)) x.forEach(abs); else if (x && typeof x === 'object') for (const k in x) { const v = x[k]; if (typeof v === 'string' && v.startsWith('samples/uae-7d/img/')) x[k] = new URL(v, location.href).href; else abs(v); } };
+    abs(d);
+    window.__roadbook.use(d);
+    say('默认示例：「北京EK悦享阿联酋5晚7日」真实行程单（Word 版），由 AI 整理生成，右边就是客人手机上看到的路书。点上面的示例按钮可以看 AI 现场整理的过程，也可以上传你自己的行程单。');
+  } catch (e) { sample('samples/dali-lijiang-5d.docx', '大理丽江5日行程.docx', false); }
+}
 $('sPdf').addEventListener('click', () => sample('samples/xian-3d.pdf', '西安3日行程.pdf'));
 $('parseBtn').addEventListener('click', () => { const t = $('paste').value; media.pool = []; if (t.trim()) useText(t, '已解析粘贴的文字'); });
 $('download').addEventListener('click', () => {
@@ -809,7 +821,7 @@ $('pubCopy').addEventListener('click', async () => {
 });
 window.__roadbook = { get html() { return html; }, get data() { return data; }, use(d) { media.pool = []; data = d; afterData(); }, file(n, b, ai) { return load(n, b, ai); }, get pool() { return media.pool; }, places() { return placesForDb(); } };
 checkAI();
-sample('samples/dali-lijiang-5d.docx', '大理丽江5日行程.docx', false);
+demo();
 }
 </script>
 </body>

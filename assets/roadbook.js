@@ -137,6 +137,17 @@
   }
 
   /* 把 AI 返回的 JSON 整理成和规则识别一样的数据结构，并用规则结果补齐遗漏 */
+  // 目的地须知每条：保留完整的句子（约 70 字以内），不在半句话、时间、数字中间截断
+  function shortGuide(v) {
+    v = String(v || '').replace(/\s+/g, ' ').trim();
+    var parts = v.match(/[^。；;]+[。；;]?/g) || [], out = '';
+    for (var i = 0; i < parts.length; i++) { if ((out + parts[i]).length > 70) break; out += parts[i]; }
+    if (!out && parts.length) {   // 第一句就很长：在 70 字以内最后一个逗号处断开
+      var first = parts[0], cut = Math.max(first.lastIndexOf('，', 70), first.lastIndexOf(',', 70));
+      out = cut > 10 ? first.slice(0, cut) : first;
+    }
+    return out.replace(/[。；;，,\s]+$/, '');
+  }
   function fromAI(obj, rawText) {
     var rule = parseItinerary(rawText);
     var str = function (v) { return v == null ? '' : String(v).trim(); };
@@ -154,7 +165,7 @@
       include: arr(obj.include).length ? arr(obj.include) : rule.include,
       exclude: arr(obj.exclude).length ? arr(obj.exclude) : rule.exclude,
       notes: arr(obj.notes).length ? arr(obj.notes) : rule.notes, days: [], ai: true,
-      guide: (Array.isArray(obj.guide) ? obj.guide : []).map(function (g) { var v = str(g && g.v).replace(/\s+/g, ' ').split(/[。；;]/)[0]; return { k: str(g && g.k).slice(0, 6), v: v.length > 40 ? v.slice(0, 39) + '…' : v }; }).filter(function (g) { return g.k && g.v; }).slice(0, 6)
+      guide: (Array.isArray(obj.guide) ? obj.guide : []).map(function (g) { return { k: str(g && g.k).slice(0, 6), v: shortGuide(str(g && g.v)) }; }).filter(function (g) { return g.k && g.v; }).slice(0, 6)
     };
     if (!data.contacts.length) data.contacts = rule.contacts;
     (Array.isArray(obj.days) ? obj.days : []).forEach(function (d, i) {
@@ -370,7 +381,7 @@
     if (!c || !c.license) return '';
     return '<p class="cap">图：' + esc(c.artist || '佚名') + ' · ' + esc(c.license) + (c.page ? ' · <a href="' + esc(c.page) + '" target="_blank" rel="noopener">维基共享资源</a>' : '') + '</p>';
   }
-  function okImg(v) { return v && typeof v.src === 'string' && /^(data:image\/(jpeg|png|webp);base64,|img\/|https:\/\/)/.test(v.src); }
+  function okImg(v) { return v && typeof v.src === 'string' && /^(data:image\/(jpeg|png|webp);base64,|img\/|https?:\/\/)/.test(v.src); }
 
   function renderRoadbook(data) {
     var city = (data.city || '').trim();
@@ -382,7 +393,10 @@
     var days = data.days || [];
     var stops = [];
     days.forEach(function (d) { (d.places || []).forEach(function (p) { if (!NOT_STOP.test(p) && stops.indexOf(p) < 0) stops.push(p); }); });
-    var nights = days.length > 1 ? days.length - 1 : 0;
+    // 几晚：线路名里写了（“5晚7日”“7天6晚”）就用它；否则数有酒店的晚上（飞机上过夜不算）；都没有才用天数减一
+    var tm = /(\d+)\s*晚\s*(\d+)\s*[日天]/.exec(data.title || '') || /(\d+)\s*[日天]\s*(\d+)\s*晚/.exec(data.title || '');
+    var withHotel = days.filter(function (d) { return d.hotel && !/^(无|飞机上|机上|温暖的家)/.test(d.hotel); }).length;
+    var nights = tm ? +(/晚\s*\d+\s*[日天]/.test(tm[0]) ? tm[1] : tm[2]) : (withHotel || (days.length > 1 ? days.length - 1 : 0));
     var meta = [rangeText(data.startDate, days.length) && '<span><b>' + esc(rangeText(data.startDate, days.length)) + '</b></span>',
       days.length && '<span>' + days.length + '天' + (nights ? nights + '晚' : '') + '</span>',
       data.pax && '<span>' + esc(data.pax) + '人</span>'].filter(Boolean).join('');
