@@ -1,0 +1,20 @@
+{
+    "name":  "水上的士",
+    "city":  "迪拜",
+    "country":  "阿联酋",
+    "local":  "القارب",
+    "en":  "Water Taxi",
+    "address":  "Burj Al Arab, Dubai, United Arab Emirates",
+    "translated":  false,
+    "desc":  "是当地传统的交通工具。穿越咸水湾，欣赏两岸风景，感受老城区的风土人情。",
+    "img":  "db/img/迪拜__水上的士.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "giggel",
+                   "license":  "CC BY 3.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Dubai_-_Abra_water_taxi_station_-_%D8%A7%D9%84%D8%B9%D8%A8%D8%B1%D8%A9_%D9%85%D8%AD%D8%B7%D8%A9_%D8%A7%D9%84%D8%AA%D8%A7%D9%83%D8%B3%D9%8A_%D8%A7%D9%84%D9%85%D8%A7%D8%A6%D9%8A_-_panoramio.jpg",
+                   "title":  "Dubai - Abra water taxi station - العبرة محطة التاكسي المائي - panoramio.jpg"
+               },
+    "updated":  "2026-12-01",
+    "status":  "pending"
+}
