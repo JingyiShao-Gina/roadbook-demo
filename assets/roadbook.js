@@ -164,6 +164,8 @@
       var desc = {}, info = {}, places = [];
       (Array.isArray(d.places) ? d.places : []).forEach(function (p) {
         var n = str(p && p.name); if (!n || GENERIC.test(n)) return;
+        var key = function (x) { return x.replace(/[（(][^）)]*[）)]/g, '').replace(/\s+/g, '').toLowerCase(); };
+        if (places.some(function (q) { return key(q) === key(n); })) return;
         if (places.indexOf(n) < 0) places.push(n);
         if (str(p.desc)) desc[n] = str(p.desc);
         var first = function (v) { return str(v).split(/\s+\/\s+/)[0]; };
@@ -173,12 +175,14 @@
       });
       items.forEach(function (it) {
         it.p = it.p.filter(function (n) { return !GENERIC.test(n); });
+        var k2 = function (x) { return x.replace(/[（(][^）)]*[）)]/g, '').replace(/\s+/g, '').toLowerCase(); };
+        it.p = it.p.map(function (n) { var same = places.filter(function (q) { return k2(q) === k2(n); })[0]; return same || n; });
         it.p.forEach(function (n) { if (places.indexOf(n) < 0) places.push(n); });
       });
       var text = items.map(function (it) { return (it.t ? it.t + ' ' : '') + it.w; }).join('\n');
       var m = d.meals || {}, meals = { b: str(m.b), l: str(m.l), d: str(m.d) };
       var flights = (Array.isArray(d.flights) ? d.flights : []).map(function (f) {
-        var pt = function (x) { x = x || {}; return { time: str(x.time), code: str(x.code).toUpperCase(), city: str(x.city), terminal: str(x.terminal) }; };
+        var pt = function (x) { x = x || {}; return { time: str(x.time).replace(/^(\d{1,2})(\d{2})$/, function (m, h, mi) { return ("0" + h).slice(-2) + ":" + mi; }), code: str(x.code).toUpperCase(), city: str(x.city), terminal: str(x.terminal) }; };
         return { no: str(f && f.no).replace(/\s+/g, '').toUpperCase(), airline: str(f && f.airline), dep: pt(f && f.dep), arr: pt(f && f.arr), duration: str(f && f.duration), aircraft: str(f && f.aircraft) };
       }).filter(function (f) { return /^[A-Z0-9]{2}\d{1,4}$/.test(f.no); });
       var chipsAI = [];
@@ -190,10 +194,20 @@
         ai: true, aiChips: chipsAI, chips: chipsAI.length ? chipsAI : ruleChips(text), tip: str(d.tip)
       });
     });
+    var seenFlight = {};
+    data.days.forEach(function (d) { d.flights = d.flights.filter(function (f) { if (seenFlight[f.no]) return false; seenFlight[f.no] = 1; return true; }); });
     var counts = {};
     data.days.forEach(function (d) { Object.keys(d.placeInfo).forEach(function (n) { var c = d.placeInfo[n].country; if (c) counts[c] = (counts[c] || 0) + 1; }); });
     var main = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0] || '';
     if (isAbroad(main)) data.country = main;
+    // AI 有时会把地点放到行程里根本没去的城市（如把沙迦的“古兰经广场”写成麦加）：资料里没出现过的城市和国家不采用
+    var raw = String(rawText || '');
+    if (main) data.days.forEach(function (d) {
+      Object.keys(d.placeInfo).forEach(function (n) {
+        var f = d.placeInfo[n];
+        if (f.country && f.country !== main && raw.indexOf(f.country) < 0 && (!f.city || raw.indexOf(f.city) < 0)) { f.country = main; f.city = ''; }
+      });
+    });
     if (isAbroad(main)) data.days.forEach(function (d) {
       d.places.forEach(function (n) {
         var f = d.placeInfo[n] || (d.placeInfo[n] = { local: '', en: '', address: '', city: '', country: '' });
