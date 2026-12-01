@@ -1,0 +1,20 @@
+{
+    "name":  "阿布扎比清真寺",
+    "city":  "阿布扎比",
+    "country":  "阿联酋",
+    "local":  "المسجد الجامع في أبو ظبي",
+    "en":  "Grand Mosque",
+    "address":  "Erbil Street, Abu Dhabi, United Arab Emirates",
+    "translated":  false,
+    "desc":  "阿布扎比清真寺是阿联酋的璀璨瑰宝，以其宏大壮观与精致华丽震撼世人。建筑主体洁白如玉，内饰金碧辉煌，共耗资 55 亿美元，是世界上最豪华和最美的清真寺，历时十三年建成。它是信仰与艺术的完美融合，就像走进一千零一夜的阿拉伯。是为数不多的对非穆斯林开放的清真寺。这里有世界上最大的地毯、最大的水晶吊灯等，可同时容纳五万名朝拜者。",
+    "img":  "db/img/阿布扎比__阿布扎比清真寺.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Wikiemirati",
+                   "license":  "CC-BY-SA-4.0",
+                   "page":  "https://en.wikipedia.org/wiki/File:Sheikh_Zayed_Mosque_view.jpg",
+                   "title":  "Sheikh Zayed Grand Mosque"
+               },
+    "updated":  "2026-12-01",
+    "status":  "pending"
+}

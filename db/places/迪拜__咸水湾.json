@@ -1,0 +1,20 @@
+{
+    "name":  "咸水湾",
+    "city":  "迪拜",
+    "country":  "阿联酋",
+    "local":  "خليج السيل",
+    "en":  "Khor Dubai",
+    "address":  "Old Dubai, Dubai, United Arab Emirates",
+    "translated":  false,
+    "desc":  "咸水湾是迪拜的一条天然水道，连接着波斯湾和迪拜湾，是迪拜老城区的重要水域。",
+    "img":  "db/img/迪拜__咸水湾.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "GMarcury",
+                   "license":  "CC BY-SA 4.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Ras_Al_Khor_Dubai_Creek_11.05.25.jpg",
+                   "title":  "Ras Al Khor Dubai Creek 11.05.25.jpg"
+               },
+    "updated":  "2026-12-01",
+    "status":  "pending"
+}

@@ -2,11 +2,11 @@
     "name":  "沙漠狂欢大本营",
     "city":  "迪拜",
     "country":  "阿联酋",
-    "local":  "مركز مراهقات الصحراء",
-    "en":  "Desert Safari Camp",
-    "address":  "迪拜",
+    "local":  "مقر الاحتفالات بالصحراء",
+    "en":  "Desert Celebration Camp",
+    "address":  "Desert, Dubai, United Arab Emirates",
     "translated":  false,
-    "desc":  "沙漠狂欢大本营是迪拜著名的沙漠探险活动地点，游客可以在这里体验沙漠文化、观赏沙漠日落等。",
+    "desc":  "沙漠狂欢大本营是迪拜著名的沙漠娱乐场所，提供各种沙漠活动和表演。",
     "img":  "db/img/迪拜__沙漠狂欢大本营.jpg",
     "imgFrom":  "web",
     "credit":  {
@@ -15,5 +15,6 @@
                    "page":  "https://commons.wikimedia.org/wiki/File:Desert_Safari_Camp,_Dubai_(16613688372).jpg",
                    "title":  "Desert Safari Camp, Dubai (16613688372).jpg"
                },
-    "updated":  "2026-12-01"
+    "updated":  "2026-12-01",
+    "status":  "pending"
 }

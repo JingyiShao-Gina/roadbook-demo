@@ -4,9 +4,9 @@
     "country":  "阿联酋",
     "local":  "خليج دبي",
     "en":  "Dubai Bay",
-    "address":  "Dubai Bay, Dubai, United Arab Emirates",
+    "address":  "迪拜, 布尔迪拜区",
     "translated":  false,
-    "desc":  "迪拜湾是迪拜的一个天然海湾，是观赏迪拜现代化天际线和古老建筑的绝佳地点。",
+    "desc":  "乘坐传统的木船游迪拜湾，放眼望去，尽管一座座高楼大厦拔地而起，但是古老的迪拜城被作为一道独特的风景线被保留下来。",
     "img":  "db/img/迪拜__迪拜湾.jpg",
     "imgFrom":  "web",
     "credit":  {
@@ -15,5 +15,6 @@
                    "page":  "https://commons.wikimedia.org/wiki/File:The_view_of_Dubai_Creek.jpg",
                    "title":  "Dubai Creek"
                },
-    "updated":  "2026-12-01"
+    "updated":  "2026-12-01",
+    "status":  "pending"
 }

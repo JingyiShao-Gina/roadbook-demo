@@ -1,0 +1,20 @@
+{
+    "name":  "阿布扎比酋长皇宫",
+    "city":  "阿布扎比",
+    "country":  "阿联酋",
+    "local":  "قصر حكام أبو ظبي",
+    "en":  "Emirates Palace",
+    "address":  "Al Bandar Street, Abu Dhabi, United Arab Emirates",
+    "translated":  false,
+    "desc":  "阿布扎比酋长皇宫不仅仅是一座皇宫，它还是阿联酋领导人最高权力中心，也是文化与艺术的殿堂。占地 150 公顷，耗时 63 个月精心打造，彰显阿拉伯传统艺术的魅力。",
+    "img":  "db/img/阿布扎比__阿布扎比酋长皇宫.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Chris Down",
+                   "license":  "CC BY 4.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Emirates_Palace.jpg",
+                   "title":  "Emirates Palace Mandarin Oriental, Abu Dhabi"
+               },
+    "updated":  "2026-12-01",
+    "status":  "pending"
+}

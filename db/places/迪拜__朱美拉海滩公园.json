@@ -1,0 +1,20 @@
+{
+    "name":  "朱美拉海滩公园",
+    "city":  "迪拜",
+    "country":  "阿联酋",
+    "local":  "Jumeirah Beach Park",
+    "en":  "Jumeirah Beach Park",
+    "address":  "迪拜, 朱美拉海滩",
+    "translated":  false,
+    "desc":  "迪拜新晋的网红打卡景点之一，青绿的海水，洁白的细沙，潮酷的壁画，为朱美拉街区泼洒了一抹生动的色彩。",
+    "img":  "db/img/迪拜__朱美拉海滩公园.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Guilhem Vellut",
+                   "license":  "CC BY 2.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Beach_@_Jumeirah_Beach_Residence_@_Dubai_Marina_(15852332215).jpg",
+                   "title":  "Jumeirah Beach"
+               },
+    "updated":  "2026-12-01",
+    "status":  "pending"
+}

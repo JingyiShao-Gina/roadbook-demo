@@ -1,0 +1,20 @@
+{
+    "name":  "沙漠地带",
+    "city":  "迪拜",
+    "country":  "阿联酋",
+    "local":  "صحراء",
+    "en":  "Desert",
+    "address":  "Desert, Dubai, United Arab Emirates",
+    "translated":  false,
+    "desc":  "迪拜的沙漠地带以其壮观的沙丘和独特的沙漠景观而闻名，是体验沙漠冒险的绝佳地点。",
+    "img":  "db/img/迪拜__沙漠地带.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "iMahesh",
+                   "license":  "CC BY-SA 4.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Long_Expo_of_a_man_dancing_in_Dubai_Desert_shows_(2).jpg",
+                   "title":  "Long Expo of a man dancing in Dubai Desert shows (2).jpg"
+               },
+    "updated":  "2026-12-01",
+    "status":  "pending"
+}

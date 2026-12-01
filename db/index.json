@@ -17,7 +17,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:1_lijiang_old_town_2012a.jpg",
                        "title":  "丽江古城"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "___五华楼",
@@ -37,7 +38,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E7%90%86%E5%8F%A4%E5%9F%8E-%E4%BA%94%E5%8D%8E%E6%A5%BC.jpg",
                        "title":  "五华楼"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "___人民路",
@@ -57,7 +59,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E7%90%86%E5%8F%A4%E5%9F%8E%E4%BA%BA%E6%B0%91%E8%B7%AF03.jpg",
                        "title":  "大理古城人民路03.jpg"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "___冰川公园",
@@ -77,7 +80,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:%E8%93%9D%E5%A4%A9%E3%80%81%E7%99%BD%E4%BA%91%E3%80%81%E5%86%B0%E5%B7%9D%E3%80%81%E9%9B%AA%E5%B1%B1_-_panoramio.jpg",
                        "title":  "蓝天、白云、冰川、雪山 - panoramio.jpg"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "___双廊古镇",
@@ -97,7 +101,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E7%90%86%E5%8F%8C%E5%BB%8A-2489796.jpg",
                        "title":  "大理双廊-2489796.jpg"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "___喜洲古镇",
@@ -117,7 +122,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:Xizhou_03.JPG",
                        "title":  "喜洲镇"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "___四方街",
@@ -137,7 +143,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:%E4%B8%BD%E6%B1%9F%E5%9B%9B%E6%96%B9%E8%A1%97.JPG",
                        "title":  "丽江四方街.JPG"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "___大理古城",
@@ -157,7 +164,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E7%90%86%E5%8F%A4%E5%9F%8E%E5%8D%97%E9%97%A8-2064560.jpg",
                        "title":  "大理古城"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "___崇圣寺三塔",
@@ -177,7 +185,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:Dalisanta.jpg",
                        "title":  "崇圣寺三塔"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "___木府",
@@ -197,7 +206,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:Mu_Mansion_entrance.JPG",
                        "title":  "木府"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "___束河古镇",
@@ -217,7 +227,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:%E4%B8%BD%E6%B1%9F%E6%9D%9F%E6%B2%B3%E5%8F%A4%E9%95%87.JPG",
                        "title":  "束河古镇"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "___洱海",
@@ -237,7 +248,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:%E6%B4%B1%E6%B5%B7%E4%B8%8B%E5%92%8C%E6%B9%BE%E6%B9%BF%E5%9C%B0%E5%85%AC%E5%9B%AD_2025-07-24_01.jpg",
                        "title":  "洱海"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "___洱海生态廊道",
@@ -252,7 +264,8 @@
         "img":  "",
         "imgFrom":  "",
         "credit":  null,
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "___海舌公园",
@@ -267,7 +280,8 @@
         "img":  "",
         "imgFrom":  "",
         "credit":  null,
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "___玉龙雪山景区",
@@ -287,7 +301,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:Yulong_mount.jpg",
                        "title":  "玉龙雪山"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "___甘海子",
@@ -302,7 +317,8 @@
         "img":  "",
         "imgFrom":  "",
         "credit":  null,
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "___蓝月谷",
@@ -322,7 +338,24 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:%E4%B8%BD%E6%B1%9F%E7%8E%89%E9%BE%99%E8%93%9D%E6%9C%88%E8%B0%B7_02.jpg",
                        "title":  "丽江玉龙蓝月谷 02.jpg"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
+    },
+    {
+        "file":  "___阿联酋航空国际航班",
+        "name":  "阿联酋航空国际航班",
+        "city":  "",
+        "country":  "阿联酋",
+        "local":  "阿联酋航空国际航班",
+        "en":  "Emirates International Flight",
+        "address":  "",
+        "translated":  false,
+        "desc":  "",
+        "img":  "",
+        "imgFrom":  "",
+        "credit":  null,
+        "updated":  "2026-12-01",
+        "status":  "pending"
     },
     {
         "file":  "伊斯坦布尔__伊斯坦布尔新机场",
@@ -337,7 +370,8 @@
         "img":  "",
         "imgFrom":  "",
         "credit":  null,
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "伊斯坦布尔__加拉太大桥",
@@ -357,7 +391,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:Galata_Bridge_from_Galata_Tower.JPG",
                        "title":  "Galata Bridge"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "伊斯坦布尔__博斯普鲁斯海峡",
@@ -377,7 +412,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:Kerch_Strait,_Ukraine,_Russia,_near_natural_colors_satellite_image,_LandSat-5,_2011-08-30.jpg",
                        "title":  "Kerch Strait"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "伊斯坦布尔__圣索菲亚大教堂",
@@ -397,7 +433,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_(228968325).jpeg",
                        "title":  "Hagia Sophia"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "伊斯坦布尔__塔克西姆广场",
@@ -417,7 +454,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:Istanbul_Taksim_Square_(54515155507).jpg",
                        "title":  "Taksim Square"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "伊斯坦布尔__大巴扎",
@@ -437,7 +475,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:Grand_Bazaar,_Tehran_bb.jpg",
                        "title":  "Grand Bazaar, Tehran"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "伊斯坦布尔__托普卡帕老皇宫",
@@ -457,7 +496,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:Topkap%C4%B1_-_01.jpg",
                        "title":  "Topkapı Palace"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "伊斯坦布尔__独立大街",
@@ -477,7 +517,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:Istiklal_Avenue_in_Istanbul_-_Turkey.jpg",
                        "title":  "İstiklal Avenue"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "伊斯坦布尔__苏丹艾哈迈德区示例酒店",
@@ -492,7 +533,8 @@
         "img":  "",
         "imgFrom":  "",
         "credit":  null,
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "伊斯坦布尔__蓝色清真寺",
@@ -512,7 +554,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:Istanbul_(34223582516)_(cropped).jpg",
                        "title":  "Blue Mosque, Istanbul"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "北京__北京首都国际机场",
@@ -521,13 +564,14 @@
         "country":  "中国",
         "local":  "北京首都国际机场",
         "en":  "Beijing Capital International Airport",
-        "address":  "北京市朝阳区东郊机场路1号",
+        "address":  "北京市朝阳区东坝北路",
         "translated":  false,
         "desc":  "",
         "img":  "",
         "imgFrom":  "",
         "credit":  null,
-        "updated":  "2026-12-01"
+        "updated":  "2026-12-01",
+        "status":  "pending"
     },
     {
         "file":  "西安__华清宫",
@@ -547,7 +591,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:%E5%8D%8E%E6%B8%85%E5%AE%AB.jpg",
                        "title":  "华清宫遗址"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "西安__回民街",
@@ -567,7 +612,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E5%AE%89%E5%9B%9E%E6%B0%91%E8%A1%97.jpg",
                        "title":  "西安回民街.jpg"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "西安__大唐不夜城",
@@ -587,7 +633,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:%E9%9B%81%E5%A1%94_%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E%E5%92%8C%E5%A4%A7%E9%9B%81%E5%A1%94.jpg",
                        "title":  "大唐不夜城"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "西安__秦始皇帝陵博物院",
@@ -607,7 +654,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:%E7%A7%A6%E5%A7%8B%E7%9A%87%E5%B8%9D%E9%99%B5%C2%B7%E7%A7%A6%E5%A7%8B%E7%9A%87%E9%99%B5%C2%B7%E8%A5%BF%E5%AE%89%E8%87%A8%E6%BD%BC%C2%B7%EF%BC%88%E5%B0%81%E5%9C%9F%E6%AD%A3%E5%8C%97%E5%81%B4%EF%BC%89.jpg",
                        "title":  "秦始皇陵"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "西安__西安城墙",
@@ -627,7 +675,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:City_wall_of_Xi%27an_51550-Xian_(27959363326).jpg",
                        "title":  "西安城墙"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "西安__陕西历史博物馆",
@@ -647,7 +696,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:%E9%99%95%E5%8E%86%E5%8D%9A%E6%AD%A3%E9%97%A8.jpg",
                        "title":  "陕西历史博物馆"
                    },
-        "updated":  "2026-11-30"
+        "updated":  "2026-11-30",
+        "status":  "pending"
     },
     {
         "file":  "迪拜__亚特兰蒂斯酒店",
@@ -662,7 +712,29 @@
         "img":  "",
         "imgFrom":  "",
         "credit":  null,
-        "updated":  "2026-12-01"
+        "updated":  "2026-12-01",
+        "status":  "pending"
+    },
+    {
+        "file":  "迪拜__咸水湾",
+        "name":  "咸水湾",
+        "city":  "迪拜",
+        "country":  "阿联酋",
+        "local":  "خليج السيل",
+        "en":  "Khor Dubai",
+        "address":  "Old Dubai, Dubai, United Arab Emirates",
+        "translated":  false,
+        "desc":  "咸水湾是迪拜的一条天然水道，连接着波斯湾和迪拜湾，是迪拜老城区的重要水域。",
+        "img":  "db/img/迪拜__咸水湾.jpg",
+        "imgFrom":  "web",
+        "credit":  {
+                       "artist":  "GMarcury",
+                       "license":  "CC BY-SA 4.0",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Ras_Al_Khor_Dubai_Creek_11.05.25.jpg",
+                       "title":  "Ras Al Khor Dubai Creek 11.05.25.jpg"
+                   },
+        "updated":  "2026-12-01",
+        "status":  "pending"
     },
     {
         "file":  "迪拜__哈利法塔",
@@ -682,7 +754,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_(worlds_tallest_building)_and_the_Dubai_skyline_(25781049892).jpg",
                        "title":  "Burj Khalifa"
                    },
-        "updated":  "2026-12-01"
+        "updated":  "2026-12-01",
+        "status":  "pending"
     },
     {
         "file":  "迪拜__朱美拉公共海滩",
@@ -702,18 +775,19 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:Beach_@_Jumeirah_Beach_Residence_@_Dubai_Marina_(15852332215).jpg",
                        "title":  "Jumeirah Beach"
                    },
-        "updated":  "2026-12-01"
+        "updated":  "2026-12-01",
+        "status":  "pending"
     },
     {
         "file":  "迪拜__朱美拉海滩",
         "name":  "朱美拉海滩",
         "city":  "迪拜",
         "country":  "阿联酋",
-        "local":  "الشاطئ الجامرة",
+        "local":  "الجميرا البحرية",
         "en":  "Jumeirah Beach",
         "address":  "Jumeirah, Dubai, United Arab Emirates",
         "translated":  false,
-        "desc":  "朱美拉海滩是迪拜最著名的海滩之一，以其美丽的沙滩和清澈的海水而闻名。",
+        "desc":  "朱美拉海滩是迪拜最著名的海滩之一，以其金色的沙滩和豪华的度假村而闻名。",
         "img":  "db/img/迪拜__朱美拉海滩.jpg",
         "imgFrom":  "web",
         "credit":  {
@@ -722,18 +796,61 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:Beach_@_Jumeirah_Beach_Residence_@_Dubai_Marina_(15852332215).jpg",
                        "title":  "Jumeirah Beach"
                    },
-        "updated":  "2026-12-01"
+        "updated":  "2026-12-01",
+        "status":  "pending"
+    },
+    {
+        "file":  "迪拜__朱美拉海滩公园",
+        "name":  "朱美拉海滩公园",
+        "city":  "迪拜",
+        "country":  "阿联酋",
+        "local":  "Jumeirah Beach Park",
+        "en":  "Jumeirah Beach Park",
+        "address":  "迪拜, 朱美拉海滩",
+        "translated":  false,
+        "desc":  "迪拜新晋的网红打卡景点之一，青绿的海水，洁白的细沙，潮酷的壁画，为朱美拉街区泼洒了一抹生动的色彩。",
+        "img":  "db/img/迪拜__朱美拉海滩公园.jpg",
+        "imgFrom":  "web",
+        "credit":  {
+                       "artist":  "Guilhem Vellut",
+                       "license":  "CC BY 2.0",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Beach_@_Jumeirah_Beach_Residence_@_Dubai_Marina_(15852332215).jpg",
+                       "title":  "Jumeirah Beach"
+                   },
+        "updated":  "2026-12-01",
+        "status":  "pending"
+    },
+    {
+        "file":  "迪拜__沙漠地带",
+        "name":  "沙漠地带",
+        "city":  "迪拜",
+        "country":  "阿联酋",
+        "local":  "صحراء",
+        "en":  "Desert",
+        "address":  "Desert, Dubai, United Arab Emirates",
+        "translated":  false,
+        "desc":  "迪拜的沙漠地带以其壮观的沙丘和独特的沙漠景观而闻名，是体验沙漠冒险的绝佳地点。",
+        "img":  "db/img/迪拜__沙漠地带.jpg",
+        "imgFrom":  "web",
+        "credit":  {
+                       "artist":  "iMahesh",
+                       "license":  "CC BY-SA 4.0",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Long_Expo_of_a_man_dancing_in_Dubai_Desert_shows_(2).jpg",
+                       "title":  "Long Expo of a man dancing in Dubai Desert shows (2).jpg"
+                   },
+        "updated":  "2026-12-01",
+        "status":  "pending"
     },
     {
         "file":  "迪拜__沙漠狂欢大本营",
         "name":  "沙漠狂欢大本营",
         "city":  "迪拜",
         "country":  "阿联酋",
-        "local":  "مركز مراهقات الصحراء",
-        "en":  "Desert Safari Camp",
-        "address":  "迪拜",
+        "local":  "مقر الاحتفالات بالصحراء",
+        "en":  "Desert Celebration Camp",
+        "address":  "Desert, Dubai, United Arab Emirates",
         "translated":  false,
-        "desc":  "沙漠狂欢大本营是迪拜著名的沙漠探险活动地点，游客可以在这里体验沙漠文化、观赏沙漠日落等。",
+        "desc":  "沙漠狂欢大本营是迪拜著名的沙漠娱乐场所，提供各种沙漠活动和表演。",
         "img":  "db/img/迪拜__沙漠狂欢大本营.jpg",
         "imgFrom":  "web",
         "credit":  {
@@ -742,7 +859,24 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:Desert_Safari_Camp,_Dubai_(16613688372).jpg",
                        "title":  "Desert Safari Camp, Dubai (16613688372).jpg"
                    },
-        "updated":  "2026-12-01"
+        "updated":  "2026-12-01",
+        "status":  "pending"
+    },
+    {
+        "file":  "迪拜__迪拜",
+        "name":  "迪拜",
+        "city":  "迪拜",
+        "country":  "阿联酋",
+        "local":  "دبي",
+        "en":  "Dubai",
+        "address":  "",
+        "translated":  false,
+        "desc":  "",
+        "img":  "",
+        "imgFrom":  "",
+        "credit":  null,
+        "updated":  "2026-12-01",
+        "status":  "pending"
     },
     {
         "file":  "迪拜__迪拜国际机场",
@@ -757,7 +891,8 @@
         "img":  "",
         "imgFrom":  "",
         "credit":  null,
-        "updated":  "2026-12-01"
+        "updated":  "2026-12-01",
+        "status":  "pending"
     },
     {
         "file":  "迪拜__迪拜湾",
@@ -766,9 +901,9 @@
         "country":  "阿联酋",
         "local":  "خليج دبي",
         "en":  "Dubai Bay",
-        "address":  "Dubai Bay, Dubai, United Arab Emirates",
+        "address":  "迪拜, 布尔迪拜区",
         "translated":  false,
-        "desc":  "迪拜湾是迪拜的一个天然海湾，是观赏迪拜现代化天际线和古老建筑的绝佳地点。",
+        "desc":  "乘坐传统的木船游迪拜湾，放眼望去，尽管一座座高楼大厦拔地而起，但是古老的迪拜城被作为一道独特的风景线被保留下来。",
         "img":  "db/img/迪拜__迪拜湾.jpg",
         "imgFrom":  "web",
         "credit":  {
@@ -777,7 +912,8 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:The_view_of_Dubai_Creek.jpg",
                        "title":  "Dubai Creek"
                    },
-        "updated":  "2026-12-01"
+        "updated":  "2026-12-01",
+        "status":  "pending"
     },
     {
         "file":  "迪拜__迪拜购物中心",
@@ -797,7 +933,8 @@
                        "page":  "https://en.wikipedia.org/wiki/File:Dubai_Mall_10.jpg",
                        "title":  "Dubai Mall"
                    },
-        "updated":  "2026-12-01"
+        "updated":  "2026-12-01",
+        "status":  "pending"
     },
     {
         "file":  "迪拜__黄金市场",
@@ -806,9 +943,9 @@
         "country":  "阿联酋",
         "local":  "سوق الذهب",
         "en":  "Gold Souk",
-        "address":  "老城区",
+        "address":  "Old Dubai, Dubai, United Arab Emirates",
         "translated":  false,
-        "desc":  "黄金市场是迪拜最大的黄金交易市场之一，这里有大量的黄金饰品店，是购买黄金饰品的理想之地。",
+        "desc":  "黄金市场是迪拜最古老的市集之一，以其琳琅满目的黄金饰品而闻名。",
         "img":  "db/img/迪拜__黄金市场.jpg",
         "imgFrom":  "web",
         "credit":  {
@@ -817,7 +954,45 @@
                        "page":  "https://commons.wikimedia.org/wiki/File:Dubai_Gold_Souk_on_31_May_2007_Pict_1.jpg",
                        "title":  "Dubai Gold Souk"
                    },
-        "updated":  "2026-12-01"
+        "updated":  "2026-12-01",
+        "status":  "pending"
+    },
+    {
+        "file":  "阿布扎比__阿布扎比",
+        "name":  "阿布扎比",
+        "city":  "阿布扎比",
+        "country":  "阿联酋",
+        "local":  "Abu Dhabi",
+        "en":  "Abu Dhabi",
+        "address":  "Abu Dhabi, United Arab Emirates",
+        "translated":  false,
+        "desc":  "阿布扎比是阿联酋的首都，一个融合了现代与传统的大都市。",
+        "img":  "",
+        "imgFrom":  "",
+        "credit":  null,
+        "updated":  "2026-12-01",
+        "status":  "pending"
+    },
+    {
+        "file":  "阿布扎比__阿布扎比卢浮宫博物馆",
+        "name":  "阿布扎比卢浮宫博物馆",
+        "city":  "阿布扎比",
+        "country":  "阿联酋",
+        "local":  "متحف اللوفر في أبو ظبي",
+        "en":  "Louvre Abu Dhabi",
+        "address":  "Erbil Street, Abu Dhabi, United Arab Emirates",
+        "translated":  false,
+        "desc":  "阿布扎比卢浮宫博物馆是世界最美的海上博物馆，不必去法国，在阿联酋也可以感受卢浮宫的艺术气息。这里不仅可以看到各个国家的文物展品，整个博物馆本身也是一件艺术品，每个角落都很美。",
+        "img":  "db/img/阿布扎比__阿布扎比卢浮宫博物馆.jpg",
+        "imgFrom":  "web",
+        "credit":  {
+                       "artist":  "Boubloub",
+                       "license":  "CC-BY-SA-4.0",
+                       "page":  "https://en.wikipedia.org/wiki/File:LouvreAD_exterior.jpg",
+                       "title":  "Louvre Abu Dhabi"
+                   },
+        "updated":  "2026-12-01",
+        "status":  "pending"
     },
     {
         "file":  "阿布扎比__阿布扎比卢浮宫艺术博物馆",
@@ -837,6 +1012,65 @@
                        "page":  "https://en.wikipedia.org/wiki/File:LouvreAD_exterior.jpg",
                        "title":  "Louvre Abu Dhabi"
                    },
-        "updated":  "2026-12-01"
+        "updated":  "2026-12-01",
+        "status":  "pending"
+    },
+    {
+        "file":  "阿布扎比__阿布扎比清真寺",
+        "name":  "阿布扎比清真寺",
+        "city":  "阿布扎比",
+        "country":  "阿联酋",
+        "local":  "المسجد الجامع في أبو ظبي",
+        "en":  "Grand Mosque",
+        "address":  "Erbil Street, Abu Dhabi, United Arab Emirates",
+        "translated":  false,
+        "desc":  "阿布扎比清真寺是阿联酋的璀璨瑰宝，以其宏大壮观与精致华丽震撼世人。建筑主体洁白如玉，内饰金碧辉煌，共耗资 55 亿美元，是世界上最豪华和最美的清真寺，历时十三年建成。它是信仰与艺术的完美融合，就像走进一千零一夜的阿拉伯。是为数不多的对非穆斯林开放的清真寺。这里有世界上最大的地毯、最大的水晶吊灯等，可同时容纳五万名朝拜者。",
+        "img":  "db/img/阿布扎比__阿布扎比清真寺.jpg",
+        "imgFrom":  "web",
+        "credit":  {
+                       "artist":  "Wikiemirati",
+                       "license":  "CC-BY-SA-4.0",
+                       "page":  "https://en.wikipedia.org/wiki/File:Sheikh_Zayed_Mosque_view.jpg",
+                       "title":  "Sheikh Zayed Grand Mosque"
+                   },
+        "updated":  "2026-12-01",
+        "status":  "pending"
+    },
+    {
+        "file":  "阿布扎比__阿布扎比联邦酒店",
+        "name":  "阿布扎比联邦酒店",
+        "city":  "阿布扎比",
+        "country":  "阿联酋",
+        "local":  "فندق الاتحاد",
+        "en":  "The Emirates Palace",
+        "address":  "Al Bandar Street, Abu Dhabi, United Arab Emirates",
+        "translated":  false,
+        "desc":  "阿布扎比联邦酒店被誉为全世界造价最贵的酒店，斥资 30 亿美元修建，极具“皇者气派”。占地广阔，金碧辉煌。",
+        "img":  "",
+        "imgFrom":  "",
+        "credit":  null,
+        "updated":  "2026-12-01",
+        "status":  "pending"
+    },
+    {
+        "file":  "阿布扎比__阿布扎比酋长皇宫",
+        "name":  "阿布扎比酋长皇宫",
+        "city":  "阿布扎比",
+        "country":  "阿联酋",
+        "local":  "قصر حكام أبو ظبي",
+        "en":  "Emirates Palace",
+        "address":  "Al Bandar Street, Abu Dhabi, United Arab Emirates",
+        "translated":  false,
+        "desc":  "阿布扎比酋长皇宫不仅仅是一座皇宫，它还是阿联酋领导人最高权力中心，也是文化与艺术的殿堂。占地 150 公顷，耗时 63 个月精心打造，彰显阿拉伯传统艺术的魅力。",
+        "img":  "db/img/阿布扎比__阿布扎比酋长皇宫.jpg",
+        "imgFrom":  "web",
+        "credit":  {
+                       "artist":  "Chris Down",
+                       "license":  "CC BY 4.0",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Emirates_Palace.jpg",
+                       "title":  "Emirates Palace Mandarin Oriental, Abu Dhabi"
+                   },
+        "updated":  "2026-12-01",
+        "status":  "pending"
     }
 ]
