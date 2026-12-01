@@ -1,0 +1,20 @@
+{
+    "name":  "迪拜河游船",
+    "city":  "迪拜",
+    "country":  "阿联酋",
+    "local":  "Dubai Creek Cruise",
+    "en":  "Dubai Creek Cruise",
+    "address":  "Dubai Creek, Dubai, United Arab Emirates",
+    "translated":  false,
+    "desc":  "游船是迪拜必游的项目之一，乘坐传统的木船游迪拜湾，放眼望去，尽管一座座高楼大厦拔地而起，但是古老的迪拜城被作为一道独特的风景线被保留下来。",
+    "img":  "db/img/迪拜__迪拜河游船.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Muhammad Tahir Bhatti",
+                   "license":  "CC BY-SA 4.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Dubai_Abra_(Creek).jpg",
+                   "title":  "Dubai Abra (Creek).jpg"
+               },
+    "updated":  "2026-12-01",
+    "status":  "pending"
+}

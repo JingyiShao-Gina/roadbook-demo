@@ -700,6 +700,27 @@
         "status":  "checked"
     },
     {
+        "file":  "迪拜__Dubai_Mall",
+        "name":  "Dubai Mall",
+        "city":  "迪拜",
+        "country":  "阿联酋",
+        "local":  "Dubai Mall",
+        "en":  "Dubai Mall",
+        "address":  "Al Barsha, Dubai, United Arab Emirates",
+        "translated":  false,
+        "desc":  "世界上最大的购物中心，拥有1300多家商店，世界各国名牌应有尽有；此外，它还有世界最大的水族馆，奥运比赛规模的滑冰场，6层楼高的巨幅屏幕影院，探险公园，沙漠喷泉等。",
+        "img":  "db/img/迪拜__Dubai_Mall.jpg",
+        "imgFrom":  "web",
+        "credit":  {
+                       "artist":  "EditQ",
+                       "license":  "CC0",
+                       "page":  "https://en.wikipedia.org/wiki/File:Dubai_Mall_10.jpg",
+                       "title":  "Dubai Mall"
+                   },
+        "updated":  "2026-12-01",
+        "status":  "pending"
+    },
+    {
         "file":  "迪拜__La_Mer_海滩",
         "name":  "La Mer 海滩",
         "city":  "迪拜",
@@ -721,6 +742,27 @@
         "status":  "checked"
     },
     {
+        "file":  "迪拜__la_mer海滩",
+        "name":  "la mer海滩",
+        "city":  "迪拜",
+        "country":  "阿联酋",
+        "local":  "La Mer Beach",
+        "en":  "La Mer Beach",
+        "address":  "Burj Al Arab, Dubai, United Arab Emirates",
+        "translated":  false,
+        "desc":  "是迪拜新晋的网红打卡景点之一，青绿的海水，洁白的细沙，潮酷的壁画，为朱美拉街区泼洒了一抹生动的色彩。",
+        "img":  "db/img/迪拜__la_mer海滩.jpg",
+        "imgFrom":  "web",
+        "credit":  {
+                       "artist":  "PARITA94",
+                       "license":  "CC BY-SA 4.0",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Evening_at_LaMer_Beach.jpg",
+                       "title":  "Evening at LaMer Beach.jpg"
+                   },
+        "updated":  "2026-12-01",
+        "status":  "pending"
+    },
+    {
         "file":  "迪拜__亚特兰蒂斯酒店",
         "name":  "亚特兰蒂斯酒店",
         "city":  "迪拜",
@@ -735,6 +777,38 @@
         "credit":  null,
         "updated":  "2026-12-01",
         "status":  "checked"
+    },
+    {
+        "file":  "迪拜__伊朗小镇",
+        "name":  "伊朗小镇",
+        "city":  "迪拜",
+        "country":  "阿联酋",
+        "local":  "المدينة الإيرانية",
+        "en":  "Iranian Town",
+        "address":  "迪拜",
+        "translated":  false,
+        "desc":  "这里的建筑风格充满了浓郁的中东特色。古老的砖墙，精美的雕刻，每一处都让人仿佛穿越到了遥远的阿拉伯时代。",
+        "img":  "",
+        "imgFrom":  "",
+        "credit":  null,
+        "updated":  "2026-12-01",
+        "status":  "pending"
+    },
+    {
+        "file":  "迪拜__八星皇宫酒店",
+        "name":  "八星皇宫酒店",
+        "city":  "迪拜",
+        "country":  "阿联酋",
+        "local":  "حجز بيت الدعاء",
+        "en":  "Burj Al Arab",
+        "address":  "Palm Jumeirah, Dubai, United Arab Emirates",
+        "translated":  false,
+        "desc":  "被誉为全世界造价最贵的酒店，斥资30亿美元修建，极具“皇者气派”。占地广阔，金碧辉煌。",
+        "img":  "",
+        "imgFrom":  "",
+        "credit":  null,
+        "updated":  "2026-12-01",
+        "status":  "pending"
     },
     {
         "file":  "迪拜__卓美亚运河古堡集市",
@@ -756,6 +830,22 @@
                    },
         "updated":  "2026-12-01",
         "status":  "checked"
+    },
+    {
+        "file":  "迪拜__古兰经广场",
+        "name":  "古兰经广场",
+        "city":  "迪拜",
+        "country":  "阿联酋",
+        "local":  "الساحة المقدسة",
+        "en":  "Quran Square",
+        "address":  "迪拜",
+        "translated":  false,
+        "desc":  "",
+        "img":  "",
+        "imgFrom":  "",
+        "credit":  null,
+        "updated":  "2026-12-01",
+        "status":  "pending"
     },
     {
         "file":  "迪拜__咸水湾",
@@ -846,11 +936,11 @@
         "name":  "朱美拉海滩",
         "city":  "迪拜",
         "country":  "阿联酋",
-        "local":  "الجميرا البحرية",
+        "local":  "Beach Jumeirah",
         "en":  "Jumeirah Beach",
-        "address":  "Jumeirah, Dubai, United Arab Emirates",
+        "address":  "迪拜",
         "translated":  false,
-        "desc":  "朱美拉海滩是迪拜最著名的海滩之一，以其金色的沙滩和豪华的度假村而闻名。",
+        "desc":  "朱美拉公共海滩位于帆船酒店的东北方向，沙质柔软细白，前方是波斯湾湛蓝的海水，如同一颗璀璨的明珠镶嵌在迪拜的海岸线上。其细腻的沙质、清澈的海水以及迷人的日落景色，都让人流连忘返。",
         "img":  "db/img/迪拜__朱美拉海滩.jpg",
         "imgFrom":  "web",
         "credit":  {
@@ -1000,6 +1090,27 @@
         "status":  "checked"
     },
     {
+        "file":  "迪拜__迪拜河游船",
+        "name":  "迪拜河游船",
+        "city":  "迪拜",
+        "country":  "阿联酋",
+        "local":  "Dubai Creek Cruise",
+        "en":  "Dubai Creek Cruise",
+        "address":  "Dubai Creek, Dubai, United Arab Emirates",
+        "translated":  false,
+        "desc":  "游船是迪拜必游的项目之一，乘坐传统的木船游迪拜湾，放眼望去，尽管一座座高楼大厦拔地而起，但是古老的迪拜城被作为一道独特的风景线被保留下来。",
+        "img":  "db/img/迪拜__迪拜河游船.jpg",
+        "imgFrom":  "web",
+        "credit":  {
+                       "artist":  "Muhammad Tahir Bhatti",
+                       "license":  "CC BY-SA 4.0",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Dubai_Abra_(Creek).jpg",
+                       "title":  "Dubai Abra (Creek).jpg"
+                   },
+        "updated":  "2026-12-01",
+        "status":  "pending"
+    },
+    {
         "file":  "迪拜__迪拜湾",
         "name":  "迪拜湾",
         "city":  "迪拜",
@@ -1019,6 +1130,43 @@
                    },
         "updated":  "2026-12-01",
         "status":  "checked"
+    },
+    {
+        "file":  "迪拜__迪拜相框",
+        "name":  "迪拜相框",
+        "city":  "迪拜",
+        "country":  "阿联酋",
+        "local":  "The Frame",
+        "en":  "The Frame",
+        "address":  "The Deira Marina, Dubai, United Arab Emirates",
+        "translated":  false,
+        "desc":  "是迪拜新地标，成为迪拜城市的天际线，约50层楼高，其外表全部贴金，总造价高达3亿人民币。",
+        "img":  "db/img/迪拜__迪拜相框.jpg",
+        "imgFrom":  "web",
+        "credit":  {
+                       "artist":  "Richard N Horne",
+                       "license":  "CC BY-SA 4.0",
+                       "page":  "https://commons.wikimedia.org/wiki/File:The_Dubai_Frame_Observation_Deck_in_Dubai,_United_Arab_Emirates.jpg",
+                       "title":  "The Dubai Frame Observation Deck in Dubai, United Arab Emirates.jpg"
+                   },
+        "updated":  "2026-12-01",
+        "status":  "pending"
+    },
+    {
+        "file":  "迪拜__迪拜货车公园",
+        "name":  "迪拜货车公园",
+        "city":  "迪拜",
+        "country":  "阿联酋",
+        "local":  "Al Fahidi Warehouse Park",
+        "en":  "Al Fahidi Warehouse Park",
+        "address":  "Al Fahidi, Dubai, United Arab Emirates",
+        "translated":  false,
+        "desc":  "一处创意与复古交织的奇趣之地。色彩斑斓的复古货车，宛如童话世界的车辆，变身成各具特色的餐饮店。这里不仅是味蕾的盛宴，更是视觉的享受，每一步都充满惊喜，每一景都令人流连忘返。",
+        "img":  "",
+        "imgFrom":  "",
+        "credit":  null,
+        "updated":  "2026-12-01",
+        "status":  "pending"
     },
     {
         "file":  "迪拜__迪拜购物中心",
@@ -1063,6 +1211,22 @@
         "status":  "checked"
     },
     {
+        "file":  "迪拜__阿拉伯沙漠激情沙",
+        "name":  "阿拉伯沙漠激情沙",
+        "city":  "迪拜",
+        "country":  "阿联酋",
+        "local":  "الصحراء العربية",
+        "en":  "Arabian Desert Safari",
+        "address":  "迪拜",
+        "translated":  false,
+        "desc":  "乘坐四轮陆地巡洋舰将带您进入沙漠地带，穿梭于起伏不定的沙丘，定让您大呼刺激过瘾；途中攀沿至沙漠顶端稍息，观赏沙漠日落的壮景，稍后前往沙漠狂欢大本营：免费喝阿茶咖啡、尝甜品小吃，赏国鸟 (猎隼) 、阿式手绘，欣赏正宗的阿拉伯肚皮舞表演，也与漂亮的舞娘一起翩翩起舞；享用美味独特的阿拉伯烧烤晚餐。结束后入住酒店休息。",
+        "img":  "",
+        "imgFrom":  "",
+        "credit":  null,
+        "updated":  "2026-12-01",
+        "status":  "pending"
+    },
+    {
         "file":  "迪拜__黄金市场",
         "name":  "黄金市场",
         "city":  "迪拜",
@@ -1082,6 +1246,27 @@
                    },
         "updated":  "2026-12-01",
         "status":  "checked"
+    },
+    {
+        "file":  "阿基曼__阿基曼海滩",
+        "name":  "阿基曼海滩",
+        "city":  "阿基曼",
+        "country":  "阿联酋",
+        "local":  "شاطئ عجمان",
+        "en":  "Ajman Beach",
+        "address":  "阿基曼",
+        "translated":  false,
+        "desc":  "",
+        "img":  "db/img/阿基曼__阿基曼海滩.jpg",
+        "imgFrom":  "web",
+        "credit":  {
+                       "artist":  "Сергей Секачёв",
+                       "license":  "CC BY-SA 3.0",
+                       "page":  "https://commons.wikimedia.org/wiki/File:Ajman_Beach_-_panoramio.jpg",
+                       "title":  "Ajman Beach - panoramio.jpg"
+                   },
+        "updated":  "2026-12-01",
+        "status":  "pending"
     },
     {
         "file":  "阿布扎比__谢赫扎伊德清真寺",
@@ -1119,6 +1304,27 @@
         "credit":  null,
         "updated":  "2026-12-01",
         "status":  "deleted"
+    },
+    {
+        "file":  "阿布扎比__阿布扎比卢浮宫",
+        "name":  "阿布扎比卢浮宫",
+        "city":  "阿布扎比",
+        "country":  "阿联酋",
+        "local":  "متحف اللوفر في أبو ظبي",
+        "en":  "Louvre Abu Dhabi",
+        "address":  "Saadiyat Island, Abu Dhabi, United Arab Emirates",
+        "translated":  false,
+        "desc":  "世界最美的海上博物馆，不必去法国，在阿联酋也可以感受卢浮宫的艺术气息。这里不仅可以看到各个国家的文物展品，整个博物馆本身也是一件艺术品，每个角落都很美。",
+        "img":  "db/img/阿布扎比__阿布扎比卢浮宫.jpg",
+        "imgFrom":  "web",
+        "credit":  {
+                       "artist":  "Boubloub",
+                       "license":  "CC-BY-SA-4.0",
+                       "page":  "https://en.wikipedia.org/wiki/File:LouvreAD_exterior.jpg",
+                       "title":  "Louvre Abu Dhabi"
+                   },
+        "updated":  "2026-12-01",
+        "status":  "pending"
     },
     {
         "file":  "阿布扎比__阿布扎比卢浮宫博物馆",

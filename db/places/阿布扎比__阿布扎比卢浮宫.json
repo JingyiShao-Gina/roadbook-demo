@@ -1,0 +1,20 @@
+{
+    "name":  "阿布扎比卢浮宫",
+    "city":  "阿布扎比",
+    "country":  "阿联酋",
+    "local":  "متحف اللوفر في أبو ظبي",
+    "en":  "Louvre Abu Dhabi",
+    "address":  "Saadiyat Island, Abu Dhabi, United Arab Emirates",
+    "translated":  false,
+    "desc":  "世界最美的海上博物馆，不必去法国，在阿联酋也可以感受卢浮宫的艺术气息。这里不仅可以看到各个国家的文物展品，整个博物馆本身也是一件艺术品，每个角落都很美。",
+    "img":  "db/img/阿布扎比__阿布扎比卢浮宫.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Boubloub",
+                   "license":  "CC-BY-SA-4.0",
+                   "page":  "https://en.wikipedia.org/wiki/File:LouvreAD_exterior.jpg",
+                   "title":  "Louvre Abu Dhabi"
+               },
+    "updated":  "2026-12-01",
+    "status":  "pending"
+}

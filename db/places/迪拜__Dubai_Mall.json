@@ -1,0 +1,20 @@
+{
+    "name":  "Dubai Mall",
+    "city":  "迪拜",
+    "country":  "阿联酋",
+    "local":  "Dubai Mall",
+    "en":  "Dubai Mall",
+    "address":  "Al Barsha, Dubai, United Arab Emirates",
+    "translated":  false,
+    "desc":  "世界上最大的购物中心，拥有1300多家商店，世界各国名牌应有尽有；此外，它还有世界最大的水族馆，奥运比赛规模的滑冰场，6层楼高的巨幅屏幕影院，探险公园，沙漠喷泉等。",
+    "img":  "db/img/迪拜__Dubai_Mall.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "EditQ",
+                   "license":  "CC0",
+                   "page":  "https://en.wikipedia.org/wiki/File:Dubai_Mall_10.jpg",
+                   "title":  "Dubai Mall"
+               },
+    "updated":  "2026-12-01",
+    "status":  "pending"
+}

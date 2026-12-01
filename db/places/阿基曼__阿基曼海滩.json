@@ -1,0 +1,20 @@
+{
+    "name":  "阿基曼海滩",
+    "city":  "阿基曼",
+    "country":  "阿联酋",
+    "local":  "شاطئ عجمان",
+    "en":  "Ajman Beach",
+    "address":  "阿基曼",
+    "translated":  false,
+    "desc":  "",
+    "img":  "db/img/阿基曼__阿基曼海滩.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Сергей Секачёв",
+                   "license":  "CC BY-SA 3.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Ajman_Beach_-_panoramio.jpg",
+                   "title":  "Ajman Beach - panoramio.jpg"
+               },
+    "updated":  "2026-12-01",
+    "status":  "pending"
+}
