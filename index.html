@@ -211,7 +211,7 @@ async function aiParse(text) {
   const route = parts.head.split('\n').filter(l => l.trim()).slice(0, 3).join(' ').slice(0, 200);
   let done = 0; const tick = () => say('AI 正在同时整理 ' + (n + 1) + ' 段（每天一段 + 总体信息），已完成 ' + (++done) + ' / ' + (n + 1) + ' …', false, true);
   const jobs = [() => aiCall('【任务：下面是行程资料里除每日行程以外的部分。只填写 title、startDate、pax、city、contacts、guide、include、exclude、notes、cover，days 输出空数组 []。cover 从下面的每日行程里选。】\n每日行程（只供参考）：\n' + firstLines + '\n\n' + parts.head.slice(0, 12000), () => '')];
-  parts.days.forEach((dt, i) => jobs.push(() => aiCall('【任务：下面只是整份行程中的第 ' + (i + 1) + ' 天（共 ' + n + ' 天）。days 数组里只输出这 1 天；title、contacts、guide、include、exclude、notes、cover 一律留空。境外的每个地点，local（当地语言名称）和 en（英文名称）都必须填写，不能留空。】\n线路：' + route + '\n\n' + dt.slice(0, 8000),
+  parts.days.forEach((dt, i) => jobs.push(() => aiCall((AI.lostNames ? '【注意：这份资料里部分景点名称没能读出来（介绍句子缺了开头的景点名），请根据介绍内容判断出景点的正式名称；不是景点的词（如“沙漠地带”“国际航班”）不要放进 places。】\n' : '') + '【任务：下面只是整份行程中的第 ' + (i + 1) + ' 天（共 ' + n + ' 天）。days 数组里只输出这 1 天；title、contacts、guide、include、exclude、notes、cover 一律留空。境外的每个地点，local（当地语言名称）和 en（英文名称）都必须填写，不能留空。】\n线路：' + route + '\n\n' + dt.slice(0, 8000),
     o => (!Array.isArray(o.days) || !o.days.length) ? 'AI 没有返回这一天' : '').then(o => { prewarm(o.days); return o; })));
   const out = new Array(jobs.length); let next = 0, failed = 0;
   async function worker() { while (next < jobs.length) { const k = next++; try { out[k] = await jobs[k](); } catch (e) { out[k] = null; failed++; } tick(); } }
@@ -233,7 +233,7 @@ function prewarm(days) {
   try {
     const tmp = Roadbook.fromAI({ days }, ''), saved = data;
     data = tmp;
-    try { tmp.days.forEach(d => d.places.forEach(p => { if (wantsImg(p)) warmQ.push(placeTries(d, p)); })); } finally { data = saved; }
+    try { tmp.days.forEach(d => d.places.forEach(p => { if (wantsImg(p, d)) warmQ.push(placeTries(d, p)); })); } finally { data = saved; }
   } catch (e) { return; }
   runWarm();
 }
@@ -389,12 +389,15 @@ function setTerms(parts) { data.terms = parts.terms.length > 200 ? parts.terms :
 async function useText(text, label, useAI) {
   $('paste').value = text.trim();
   const parts = splitTerms(text); text = parts.main;
+  // 很多行以“是…”“，…”开头，说明前面的景点名丢了
+  const lostNames = (text.match(/\n[ \t\u3000]+(?:是|，|,|被誉为|位于|这里|乘坐|的)/g) || []).length >= 4;
+  AI.lostNames = lostNames;
   if (useAI !== false && await checkAI()) {
     if (busy) return; busy = true;
     say(label + '，AI 正在整理行程、补充景点介绍' + (AI.parallel ? '（每天一段同时整理，大约 1 分钟）' : '（大约 1–5 分钟）') + '…', false, true);
     try {
       data = await aiParse(text);
-      say(label + '：AI 整理出 ' + data.days.length + ' 天行程、' + data.days.reduce((n, d) => n + d.places.length, 0) + ' 个地点，并补充了景点介绍。请在第 2 步核对。');
+      say(label + '：AI 整理出 ' + data.days.length + ' 天行程、' + data.days.reduce((n, d) => n + d.places.length, 0) + ' 个地点，并补充了景点介绍。请在第 2 步核对。' + (lostNames ? '注意：这份 PDF 里有些景点名称读不出来（文件字体的问题），AI 是根据介绍判断的，请重点核对每天的景点名称；有 Word 版最好用 Word 版。' : ''), lostNames);
       busy = false; setTerms(parts); afterData(); return;
     } catch (e) {
       busy = false;
@@ -410,8 +413,12 @@ async function useText(text, label, useAI) {
 }
 
 /* ---------- 图片位置：封面、景点、联系人照片 ---------- */
-const NO_IMG = /机场|酒店|客栈|宾馆|民宿|饭店|餐厅|火车站|高铁站|车站|度假村|码头|航站楼/;
-const wantsImg = p => !NO_IMG.test(p);
+const NO_IMG = /机场|酒店|客栈|宾馆|民宿|饭店|餐厅|火车站|高铁站|车站|度假村|码头|航站楼|航班|航空|飞机|航线|班机/;
+const wantsImg = (p, d) => {
+  if (NO_IMG.test(p)) return false;
+  const f = d && (d.placeInfo || {})[p];
+  return !(f && (p === f.city || p === f.country)) && p !== (data && data.country) && p !== (data && data.city);
+};
 function pinfo(d, p) { d.placeInfo = d.placeInfo || {}; return d.placeInfo[p] || (d.placeInfo[p] = { local: '', en: '', address: '', city: '', country: '' }); }
 function slot(key) {
   if (key === 'cover') return { get: () => data.cover, set: v => { data.cover = v; data.noCover = !v; }, w: 1400, label: '封面图' };
@@ -501,7 +508,7 @@ async function webImages() {
   // AI 整理时已经在提前找图，等它找完，后面全部从缓存里取，避免同一个地方同时搜两遍
   if (warming && warmDone) { imgSay('正在给景点配图（AI 整理时已经开始找了，还剩 ' + warmQ.length + ' 个）…'); await warmDone; }
   const run = ++webRun, cur = data, keys = [];
-  data.days.forEach((d, i) => d.places.forEach(p => { const f = pinfo(d, p); if (wantsImg(p) && !f.img && !f.noImg) keys.push('p:' + i + ':' + p); }));
+  data.days.forEach((d, i) => d.places.forEach(p => { const f = pinfo(d, p); if (wantsImg(p, d) && !f.img && !f.noImg) keys.push('p:' + i + ':' + p); }));
   const todo = keys.slice(0, 30), failed = []; let got = 0;
   for (let i = 0; i < todo.length; i++) {
     if (run !== webRun || data !== cur) return;
@@ -559,7 +566,7 @@ async function applyDb() {
     ['local', 'en', 'address', 'country'].forEach(k => { if (!f[k] && e[k]) { f[k] = e[k]; used = true; if (k === 'local') f.translated = !!e.translated; } });
     d.placeDesc = d.placeDesc || {};
     if (!d.placeDesc[p] && e.desc) { d.placeDesc[p] = e.desc; used = true; }
-    if (!f.img && !f.noImg && e.img && wantsImg(p)) {
+    if (!f.img && !f.noImg && e.img && wantsImg(p, d)) {
       try { const im = await loadImg(e.img + '?t=' + (e.updated || '')); f.img = { src: toJpeg(im, 1000), from: 'db', dbFrom: e.imgFrom, credit: e.credit || null }; used = true; } catch (err) {}
     }
     if (used) n++;
@@ -571,7 +578,7 @@ function placesForDb() {
   const out = [];
   data.days.forEach(d => d.places.forEach(p => {
     const f = (d.placeInfo || {})[p] || {};
-    const img = f.img && f.img.from !== 'db' && wantsImg(p) ? { src: f.img.src, from: f.img.from, credit: f.img.credit || null } : null;
+    const img = f.img && f.img.from !== 'db' && wantsImg(p, d) ? { src: f.img.src, from: f.img.from, credit: f.img.credit || null } : null;
     if (!(f.local || f.en || f.address || img || (d.placeDesc || {})[p])) return;
     out.push({ name: p, city: placeCity(d, p), country: f.country || data.country || '', local: f.local || '', en: f.en || '', address: f.address || '', translated: !!f.translated, desc: (d.placeDesc || {})[p] || '', img });
   }));
@@ -657,7 +664,7 @@ function placeRows(d) {
   d.placeInfo = d.placeInfo || {};
   if (!d.places.length) return '';
   const di = data.days.indexOf(d);
-  return '<details' + (d.places.some(p => needsLocal(d, p) || wantsImg(p)) ? ' open' : '') + '><summary>地点的图片、当地名称和地址（导航和「给司机看」会用到）</summary>' +
+  return '<details' + (d.places.some(p => needsLocal(d, p) || wantsImg(p, d)) ? ' open' : '') + '><summary>地点的图片、当地名称和地址（导航和「给司机看」会用到）</summary>' +
     d.places.map(p => {
       const f = d.placeInfo[p] || {};
       return '<div class="prow"><b>' + esc(p) + '</b>' +
@@ -665,7 +672,7 @@ function placeRows(d) {
         '<input aria-label="' + esc(p) + ' 当地地址" data-pn="' + esc(p) + '" data-pf="address" placeholder="当地语言地址" value="' + esc(f.address || '') + '">' +
         (needsLocal(d, p) ? '<small class="warn">出境地点缺少外文名称：导航只能用中文名搜索，也不会显示「给司机看」。请填写当地语言或英文名称</small>' : '') +
         (f.translated && f.local ? '<small class="warn">这个名称是 AI 翻译的，请用酒店确认单或出团通知上的外文名核对、替换</small>' : '') +
-        (wantsImg(p) ? imgLine('p:' + di + ':' + p) : '') + '</div>';
+        (wantsImg(p, d) ? imgLine('p:' + di + ':' + p) : '') + '</div>';
     }).join('') + '</details>';
 }
 function needsLocal(d, p) {

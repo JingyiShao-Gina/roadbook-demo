@@ -168,7 +168,8 @@
         if (str(p.desc)) desc[n] = str(p.desc);
         var first = function (v) { return str(v).split(/\s+\/\s+/)[0]; };
         info[n] = { local: first(p.local), en: first(p.en), address: str(p.address), city: str(p.city), country: str(p.country),
-          translated: p.translated === true || p.translated === 'true', visit: str(p.visit) };
+          translated: p.translated === true || p.translated === 'true', visit: (function (v) { var raw = String(rawText || '').replace(/\s+/g, ''), nums = v.match(/\d+(?:\.\d+)?\s*(?:分钟|小时|层)/g) || [];
+            return nums.every(function (x) { return raw.indexOf(x.replace(/\s+/g, '')) >= 0; }) ? v : ''; })(str(p.visit)) };
       });
       items.forEach(function (it) {
         it.p = it.p.filter(function (n) { return !GENERIC.test(n); });

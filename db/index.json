@@ -325,26 +325,6 @@
         "updated":  "2026-11-30"
     },
     {
-        "file":  "___阿联酋航空国际航班",
-        "name":  "阿联酋航空国际航班",
-        "city":  "",
-        "country":  "阿联酋",
-        "local":  "阿联酋航空国际航班",
-        "en":  "Emirates International Flight",
-        "address":  "",
-        "translated":  false,
-        "desc":  "",
-        "img":  "db/img/___阿联酋航空国际航班.jpg",
-        "imgFrom":  "web",
-        "credit":  {
-                       "artist":  "Alpha 350 from Hungary",
-                       "license":  "CC BY 2.0",
-                       "page":  "https://commons.wikimedia.org/wiki/File:Boeing_777_-_Emirates_Airlines_(24461597365).jpg",
-                       "title":  "Emirates Flight 521"
-                   },
-        "updated":  "2026-12-01"
-    },
-    {
         "file":  "伊斯坦布尔__伊斯坦布尔新机场",
         "name":  "伊斯坦布尔新机场",
         "city":  "伊斯坦布尔",
@@ -745,26 +725,6 @@
         "updated":  "2026-12-01"
     },
     {
-        "file":  "迪拜__沙漠地带",
-        "name":  "沙漠地带",
-        "city":  "迪拜",
-        "country":  "阿联酋",
-        "local":  "الصحراء",
-        "en":  "The Desert",
-        "address":  "迪拜",
-        "translated":  false,
-        "desc":  "沙漠地带是迪拜的一大特色，游客可以在这里体验沙漠探险、观赏沙漠日落等。",
-        "img":  "db/img/迪拜__沙漠地带.jpg",
-        "imgFrom":  "web",
-        "credit":  {
-                       "artist":  "iMahesh",
-                       "license":  "CC BY-SA 4.0",
-                       "page":  "https://commons.wikimedia.org/wiki/File:Long_Expo_of_a_man_dancing_in_Dubai_Desert_shows_(2).jpg",
-                       "title":  "Long Expo of a man dancing in Dubai Desert shows (2).jpg"
-                   },
-        "updated":  "2026-12-01"
-    },
-    {
         "file":  "迪拜__沙漠狂欢大本营",
         "name":  "沙漠狂欢大本营",
         "city":  "迪拜",
@@ -785,46 +745,6 @@
         "updated":  "2026-12-01"
     },
     {
-        "file":  "迪拜__穿越咸水湾",
-        "name":  "穿越咸水湾",
-        "city":  "迪拜",
-        "country":  "阿联酋",
-        "local":  "الخور",
-        "en":  "The Creek",
-        "address":  "迪拜",
-        "translated":  false,
-        "desc":  "穿越咸水湾是迪拜的传统交通工具，游客可以欣赏到迪拜老城区的风土人情。",
-        "img":  "db/img/迪拜__穿越咸水湾.jpg",
-        "imgFrom":  "web",
-        "credit":  {
-                       "artist":  "Alberto-g-rovi",
-                       "license":  "CC BY-SA 3.0",
-                       "page":  "https://commons.wikimedia.org/wiki/File:Dubai_creek-2011_(7).JPG",
-                       "title":  "Dubai creek-2011 (7).JPG"
-                   },
-        "updated":  "2026-12-01"
-    },
-    {
-        "file":  "迪拜__迪拜",
-        "name":  "迪拜",
-        "city":  "迪拜",
-        "country":  "阿联酋",
-        "local":  "دبي",
-        "en":  "Dubai",
-        "address":  "",
-        "translated":  false,
-        "desc":  "",
-        "img":  "db/img/迪拜__迪拜.jpg",
-        "imgFrom":  "web",
-        "credit":  {
-                       "artist":  "Francisco Anzola",
-                       "license":  "CC-BY-2.0",
-                       "page":  "https://en.wikipedia.org/wiki/File:Burj_Khalifa_2021.jpg",
-                       "title":  "Dubai"
-                   },
-        "updated":  "2026-12-01"
-    },
-    {
         "file":  "迪拜__迪拜国际机场",
         "name":  "迪拜国际机场",
         "city":  "迪拜",
@@ -837,26 +757,6 @@
         "img":  "",
         "imgFrom":  "",
         "credit":  null,
-        "updated":  "2026-12-01"
-    },
-    {
-        "file":  "迪拜__迪拜河畔的",
-        "name":  "迪拜河畔的",
-        "city":  "迪拜",
-        "country":  "阿联酋",
-        "local":  "الخور",
-        "en":  "The Creek",
-        "address":  "迪拜",
-        "translated":  false,
-        "desc":  "迪拜河畔的（The Creek）是迪拜的一个历史悠久的河湾，这里充满了传统的阿拉伯建筑和风情。",
-        "img":  "db/img/迪拜__迪拜河畔的.jpg",
-        "imgFrom":  "web",
-        "credit":  {
-                       "artist":  "Alberto-g-rovi",
-                       "license":  "CC BY-SA 3.0",
-                       "page":  "https://commons.wikimedia.org/wiki/File:Dubai_creek-2011_(7).JPG",
-                       "title":  "Dubai creek-2011 (7).JPG"
-                   },
         "updated":  "2026-12-01"
     },
     {
@@ -920,26 +820,6 @@
         "updated":  "2026-12-01"
     },
     {
-        "file":  "阿布扎比__阿布扎比",
-        "name":  "阿布扎比",
-        "city":  "阿布扎比",
-        "country":  "阿联酋",
-        "local":  "Abu Dhabi",
-        "en":  "Abu Dhabi",
-        "address":  "Abu Dhabi, United Arab Emirates",
-        "translated":  false,
-        "desc":  "阿布扎比是阿联酋的首都，一个融合了现代与传统的地方，拥有许多世界级的地标和文化遗产。",
-        "img":  "db/img/阿布扎比__阿布扎比.jpg",
-        "imgFrom":  "web",
-        "credit":  {
-                       "artist":  "Wadiia",
-                       "license":  "CC BY-SA 4.0",
-                       "page":  "https://commons.wikimedia.org/wiki/File:Abu_dhabi_skylines_2014.jpg",
-                       "title":  "Abu Dhabi"
-                   },
-        "updated":  "2026-12-01"
-    },
-    {
         "file":  "阿布扎比__阿布扎比卢浮宫艺术博物馆",
         "name":  "阿布扎比卢浮宫艺术博物馆",
         "city":  "阿布扎比",
@@ -957,41 +837,6 @@
                        "page":  "https://en.wikipedia.org/wiki/File:LouvreAD_exterior.jpg",
                        "title":  "Louvre Abu Dhabi"
                    },
-        "updated":  "2026-12-01"
-    },
-    {
-        "file":  "阿布扎比__阿布扎比联邦清真寺",
-        "name":  "阿布扎比联邦清真寺",
-        "city":  "阿布扎比",
-        "country":  "阿联酋",
-        "local":  "المسجد الاتحاد",
-        "en":  "Federation Mosque",
-        "address":  "Abu Dhabi, United Arab Emirates",
-        "translated":  false,
-        "desc":  "阿布扎比联邦清真寺以其宏大壮观与精致华丽震撼世人。建筑主体洁白如玉，内饰金碧辉煌，共耗资 55 亿美元，是世界上最豪华和最美的清真寺，历时十三年建成。它是信仰与艺术的完美融合，就像走进一千零一夜的阿拉伯。是为数不多的对非穆斯林开放的清真寺。这里有世界上最大的地毯、最大的水晶吊灯等，可同时容纳五万名朝拜者。",
-        "img":  "db/img/阿布扎比__阿布扎比联邦清真寺.jpg",
-        "imgFrom":  "web",
-        "credit":  {
-                       "artist":  "Wadiia",
-                       "license":  "CC BY-SA 4.0",
-                       "page":  "https://commons.wikimedia.org/wiki/File:Abu_dhabi_skylines_2014.jpg",
-                       "title":  "阿布扎比"
-                   },
-        "updated":  "2026-12-01"
-    },
-    {
-        "file":  "阿布扎比__阿布扎比酋长皇宫",
-        "name":  "阿布扎比酋长皇宫",
-        "city":  "阿布扎比",
-        "country":  "阿联酋",
-        "local":  "قصر حكومة أبو ظبي",
-        "en":  "Abu Dhabi Presidential Palace",
-        "address":  "Abu Dhabi, United Arab Emirates",
-        "translated":  false,
-        "desc":  "阿布扎比酋长皇宫不仅仅是一座皇宫，它还是阿联酋领导人最高权力中心，也是文化与艺术的殿堂。占地 150 公顷，耗时 63 个月精心打造，彰显阿拉伯传统艺术的魅力。",
-        "img":  "",
-        "imgFrom":  "",
-        "credit":  null,
         "updated":  "2026-12-01"
     }
 ]
