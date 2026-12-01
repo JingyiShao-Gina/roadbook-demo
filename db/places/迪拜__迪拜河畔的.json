@@ -1,0 +1,19 @@
+{
+    "name":  "迪拜河畔的",
+    "city":  "迪拜",
+    "country":  "阿联酋",
+    "local":  "الخور",
+    "en":  "The Creek",
+    "address":  "迪拜",
+    "translated":  false,
+    "desc":  "迪拜河畔的（The Creek）是迪拜的一个历史悠久的河湾，这里充满了传统的阿拉伯建筑和风情。",
+    "img":  "db/img/迪拜__迪拜河畔的.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Alberto-g-rovi",
+                   "license":  "CC BY-SA 3.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Dubai_creek-2011_(7).JPG",
+                   "title":  "Dubai creek-2011 (7).JPG"
+               },
+    "updated":  "2026-12-01"
+}

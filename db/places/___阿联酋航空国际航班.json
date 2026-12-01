@@ -1,0 +1,19 @@
+{
+    "name":  "阿联酋航空国际航班",
+    "city":  "",
+    "country":  "阿联酋",
+    "local":  "阿联酋航空国际航班",
+    "en":  "Emirates International Flight",
+    "address":  "",
+    "translated":  false,
+    "desc":  "",
+    "img":  "db/img/___阿联酋航空国际航班.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Alpha 350 from Hungary",
+                   "license":  "CC BY 2.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Boeing_777_-_Emirates_Airlines_(24461597365).jpg",
+                   "title":  "Emirates Flight 521"
+               },
+    "updated":  "2026-12-01"
+}

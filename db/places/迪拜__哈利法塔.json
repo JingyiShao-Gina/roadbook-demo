@@ -1,0 +1,19 @@
+{
+    "name":  "哈利法塔",
+    "city":  "迪拜",
+    "country":  "阿联酋",
+    "local":  "Burj Khalifa",
+    "en":  "Burj Khalifa",
+    "address":  "Burj Khalifa, Dubai, United Arab Emirates",
+    "translated":  false,
+    "desc":  "世界最高的建筑，是迪拜的标志之一，高828米。高耸入云，直插天际，每一层都闪耀着现代都市的繁华。站在塔顶，俯瞰整个城市，仿佛拥抱了整个星空。",
+    "img":  "db/img/迪拜__哈利法塔.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "imran shahabuddin",
+                   "license":  "CC BY 2.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_(worlds_tallest_building)_and_the_Dubai_skyline_(25781049892).jpg",
+                   "title":  "Burj Khalifa"
+               },
+    "updated":  "2026-12-01"
+}

@@ -1,0 +1,19 @@
+{
+    "name":  "朱美拉公共海滩",
+    "city":  "迪拜",
+    "country":  "阿联酋",
+    "local":  "Beach Jumeirah",
+    "en":  "Jumeirah Public Beach",
+    "address":  "Jumeirah, Dubai, United Arab Emirates",
+    "translated":  false,
+    "desc":  "朱美拉公共海滩位于帆船酒店的东北方向，沙质柔软细白，前方是波斯湾湛蓝的海水，如同一颗璀璨的明珠镶嵌在迪拜的海岸线上。其细腻的沙质、清澈的海水以及迷人的日落景色，都让人流连忘返。这里的建筑风格带着典型的中东风情，就像是一座古代的阿拉伯城堡，迪拜的璀璨明珠，汇聚了阿拉伯传统与现代奢华的购物天堂。在运河的环绕下，漫步古堡集市，仿佛穿越时空，感受别样的购物风情。也是欣赏帆船酒店拍照打卡的最佳地点之一。",
+    "img":  "db/img/迪拜__朱美拉公共海滩.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Guilhem Vellut",
+                   "license":  "CC BY 2.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Beach_@_Jumeirah_Beach_Residence_@_Dubai_Marina_(15852332215).jpg",
+                   "title":  "Jumeirah Beach"
+               },
+    "updated":  "2026-12-01"
+}

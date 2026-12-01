@@ -1,0 +1,19 @@
+{
+    "name":  "穿越咸水湾",
+    "city":  "迪拜",
+    "country":  "阿联酋",
+    "local":  "الخور",
+    "en":  "The Creek",
+    "address":  "迪拜",
+    "translated":  false,
+    "desc":  "穿越咸水湾是迪拜的传统交通工具，游客可以欣赏到迪拜老城区的风土人情。",
+    "img":  "db/img/迪拜__穿越咸水湾.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Alberto-g-rovi",
+                   "license":  "CC BY-SA 3.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Dubai_creek-2011_(7).JPG",
+                   "title":  "Dubai creek-2011 (7).JPG"
+               },
+    "updated":  "2026-12-01"
+}

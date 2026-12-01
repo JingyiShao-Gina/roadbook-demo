@@ -1,0 +1,19 @@
+{
+    "name":  "迪拜",
+    "city":  "迪拜",
+    "country":  "阿联酋",
+    "local":  "دبي",
+    "en":  "Dubai",
+    "address":  "",
+    "translated":  false,
+    "desc":  "",
+    "img":  "db/img/迪拜__迪拜.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Francisco Anzola",
+                   "license":  "CC-BY-2.0",
+                   "page":  "https://en.wikipedia.org/wiki/File:Burj_Khalifa_2021.jpg",
+                   "title":  "Dubai"
+               },
+    "updated":  "2026-12-01"
+}

@@ -1,0 +1,19 @@
+{
+    "name":  "朱美拉海滩",
+    "city":  "迪拜",
+    "country":  "阿联酋",
+    "local":  "الشاطئ الجامرة",
+    "en":  "Jumeirah Beach",
+    "address":  "Jumeirah, Dubai, United Arab Emirates",
+    "translated":  false,
+    "desc":  "朱美拉海滩是迪拜最著名的海滩之一，以其美丽的沙滩和清澈的海水而闻名。",
+    "img":  "db/img/迪拜__朱美拉海滩.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Guilhem Vellut",
+                   "license":  "CC BY 2.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Beach_@_Jumeirah_Beach_Residence_@_Dubai_Marina_(15852332215).jpg",
+                   "title":  "Jumeirah Beach"
+               },
+    "updated":  "2026-12-01"
+}

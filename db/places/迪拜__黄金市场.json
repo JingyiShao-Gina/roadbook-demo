@@ -1,0 +1,19 @@
+{
+    "name":  "黄金市场",
+    "city":  "迪拜",
+    "country":  "阿联酋",
+    "local":  "سوق الذهب",
+    "en":  "Gold Souk",
+    "address":  "老城区",
+    "translated":  false,
+    "desc":  "黄金市场是迪拜最大的黄金交易市场之一，这里有大量的黄金饰品店，是购买黄金饰品的理想之地。",
+    "img":  "db/img/迪拜__黄金市场.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Imre Solt",
+                   "license":  "CC BY-SA 3.0",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Dubai_Gold_Souk_on_31_May_2007_Pict_1.jpg",
+                   "title":  "Dubai Gold Souk"
+               },
+    "updated":  "2026-12-01"
+}
