@@ -1,0 +1,20 @@
+{
+    "name":  "卓美亚运河古堡集市",
+    "city":  "迪拜",
+    "country":  "阿联酋",
+    "local":  "سوق مدينة جميرا",
+    "en":  "Souk Madinat Jumeirah",
+    "address":  "迪拜",
+    "translated":  false,
+    "desc":  "运河环绕的阿拉伯古堡风格集市，汇聚传统手工艺与现代购物，也是拍帆船酒店的好地点。",
+    "img":  "db/img/迪拜__卓美亚运河古堡集市.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Donaldytong",
+                   "title":  "Madinat Jumeirah",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Madinat_Jumeirah_(C).jpg",
+                   "license":  "CC BY-SA 3.0"
+               },
+    "updated":  "2026-12-01",
+    "status":  "checked"
+}

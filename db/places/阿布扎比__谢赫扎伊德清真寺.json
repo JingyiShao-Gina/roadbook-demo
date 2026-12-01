@@ -1,0 +1,20 @@
+{
+    "name":  "谢赫扎伊德清真寺",
+    "city":  "阿布扎比",
+    "country":  "阿联酋",
+    "local":  "جامع الشيخ زايد الكبير",
+    "en":  "Sheikh Zayed Grand Mosque",
+    "address":  "阿布扎比",
+    "translated":  false,
+    "desc":  "阿联酋最大的清真寺，通体洁白，拥有世界最大的手工地毯和水晶吊灯，对非穆斯林开放参观（需着长衣长裤，女士包头巾）。",
+    "img":  "db/img/阿布扎比__谢赫扎伊德清真寺.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Wikiemirati",
+                   "title":  "Sheikh Zayed Grand Mosque",
+                   "page":  "https://en.wikipedia.org/wiki/File:Sheikh_Zayed_Mosque_view.jpg",
+                   "license":  "CC-BY-SA-4.0"
+               },
+    "updated":  "2026-12-01",
+    "status":  "checked"
+}

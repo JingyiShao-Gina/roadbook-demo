@@ -1,0 +1,20 @@
+{
+    "name":  "棕榈岛",
+    "city":  "迪拜",
+    "country":  "阿联酋",
+    "local":  "نخلة جميرا",
+    "en":  "Palm Jumeirah",
+    "address":  "迪拜",
+    "translated":  false,
+    "desc":  "形如棕榈树的人工岛，被称为“世界第八大奇景”，岛顶端是亚特兰蒂斯酒店。",
+    "img":  "db/img/迪拜__棕榈岛.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Member of the Expedition 22 crew.",
+                   "title":  "Palm Jumeirah",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Artificial_Archipelagos,_Dubai,_United_Arab_Emirates_ISS022-E-024940_lrg_(cropped).jpg",
+                   "license":  "Public domain"
+               },
+    "updated":  "2026-12-01",
+    "status":  "checked"
+}

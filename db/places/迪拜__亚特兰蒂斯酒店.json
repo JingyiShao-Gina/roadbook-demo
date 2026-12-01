@@ -2,7 +2,7 @@
     "name":  "亚特兰蒂斯酒店",
     "city":  "迪拜",
     "country":  "阿联酋",
-    "local":  "Hotel Atlantis",
+    "local":  "Atlantis, The Palm",
     "en":  "Atlantis, The Palm",
     "address":  "Palm Jumeirah, Dubai, United Arab Emirates",
     "translated":  false,
@@ -10,5 +10,6 @@
     "img":  "",
     "imgFrom":  "",
     "credit":  null,
-    "updated":  "2026-12-01"
+    "updated":  "2026-12-01",
+    "status":  "checked"
 }

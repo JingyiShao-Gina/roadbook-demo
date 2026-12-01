@@ -2,7 +2,7 @@
     "name":  "朱美拉公共海滩",
     "city":  "迪拜",
     "country":  "阿联酋",
-    "local":  "Beach Jumeirah",
+    "local":  "Jumeirah Public Beach",
     "en":  "Jumeirah Public Beach",
     "address":  "Jumeirah, Dubai, United Arab Emirates",
     "translated":  false,
@@ -15,5 +15,6 @@
                    "page":  "https://commons.wikimedia.org/wiki/File:Beach_@_Jumeirah_Beach_Residence_@_Dubai_Marina_(15852332215).jpg",
                    "title":  "Jumeirah Beach"
                },
-    "updated":  "2026-12-01"
+    "updated":  "2026-12-01",
+    "status":  "pending"
 }

@@ -33,7 +33,9 @@ h2{font:700 20px "Songti SC","STSong",serif;margin:22px 0 10px}
 .card .loc{font-size:13px;color:var(--muted)}
 .card .ds{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tag{display:inline-block;font-size:12px;border-radius:999px;padding:0 8px;margin-right:4px;background:var(--leaf)}
-.tag.warn{color:var(--chili)}
+.tag.warn{color:var(--chili)}.tag.ok{background:#2e9d5b;color:#fff}.tag.pend{background:#e8a33d;color:#fff}.tag.del{background:#8a8f8c;color:#fff}
+.card.isdel{opacity:.6}.card .acts{display:flex;gap:6px;flex-wrap:wrap}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tabs button.on{background:var(--chili);border-color:var(--chili);color:#fff}
 .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;color:var(--muted)}
 .edit{display:grid;gap:6px;padding:10px 12px 12px;border-top:1px dashed var(--line)}
 .edit label{font-size:12px;color:var(--muted)}
@@ -43,9 +45,10 @@ h2{font:700 20px "Songti SC","STSong",serif;margin:22px 0 10px}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><h1>景点库</h1><p>发布过的路书里核对过的地点会自动存进来，下次生成路书时直接复用 · <a href="./">返回生成工具</a></p></div></header>
+<header class="top"><div class="in"><h1>景点库</h1><p>发布路书时，里面的地点会自动存进来，状态是“待核对”；核对无误点「标为已核对」后，下次生成路书才会自动用它。错的点「删除」 · <a href="./">返回生成工具</a></p></div></header>
 <main>
   <div class="bar"><input id="q" type="search" placeholder="搜索地名、城市或外文名" aria-label="搜索景点"><span class="stat" id="stat"></span><span class="ai" id="ai">正在检查 AI 助手…</span></div>
+  <div class="tabs" id="tabs"></div>
   <div class="cities" id="cities"></div>
   <div id="list"><p class="empty">正在读取景点库…</p></div>
 </main>
@@ -54,7 +57,9 @@ h2{font:700 20px "Songti SC","STSong",serif;margin:22px 0 10px}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let all = [], city = '', helper = '', editing = null, newImg = null;
+let all = [], city = '', helper = '', editing = null, newImg = null, tab = 'pending';
+const ST = { checked: '已核对', pending: '待核对', deleted: '已删除' };
+const st = e => e.status || 'pending';
 const FROM = { upload: '业务员上传', pdf: '行程单里拾取', web: '网上找的' };
 
 async function findHelper() {
@@ -70,36 +75,57 @@ async function load() {
 }
 function render() {
   const q = $('q').value.trim().toLowerCase();
-  const cities = [...new Set(all.map(e => e.city || '未填城市'))].sort();
+  const cnt = k => all.filter(e => k === 'all' ? st(e) !== 'deleted' : st(e) === k).length;
+  $('tabs').innerHTML = [['pending', '待核对'], ['checked', '已核对'], ['all', '全部（不含已删除）'], ['deleted', '已删除']].map(([k, t]) => '<button type="button" data-t="' + k + '" class="' + (k === tab ? 'on' : '') + '">' + t + ' ' + cnt(k) + '</button>').join('');
+  const inTab = e => tab === 'all' ? st(e) !== 'deleted' : st(e) === tab;
+  const cities = [...new Set(all.filter(inTab).map(e => e.city || '未填城市'))].sort();
   $('cities').innerHTML = '<button type="button" data-c="" class="' + (city ? '' : 'on') + '">全部</button>' + cities.map(c => '<button type="button" data-c="' + esc(c) + '" class="' + (c === city ? 'on' : '') + '">' + esc(c) + '</button>').join('');
-  const list = all.filter(e => (!city || (e.city || '未填城市') === city) && (!q || [e.name, e.city, e.local, e.en, e.address].join(' ').toLowerCase().includes(q)));
-  $('stat').textContent = '共 ' + all.length + ' 个地点，' + all.filter(e => e.img).length + ' 张图' + (list.length !== all.length ? '，显示 ' + list.length + ' 个' : '');
-  if (!list.length) { $('list').innerHTML = '<p class="empty">' + (all.length ? '没有找到。' : '景点库还是空的：一键发布路书后，里面的地点会自动存进来。') + '</p>'; return; }
+  const list = all.filter(inTab).filter(e => (!city || (e.city || '未填城市') === city) && (!q || [e.name, e.city, e.local, e.en, e.address].join(' ').toLowerCase().includes(q)));
+  $('stat').textContent = '共 ' + all.filter(e => st(e) !== 'deleted').length + ' 个地点（已核对 ' + cnt('checked') + '，待核对 ' + cnt('pending') + '），显示 ' + list.length + ' 个';
+  if (!list.length) { $('list').innerHTML = '<p class="empty">' + (all.length ? '这里没有地点。' : '景点库还是空的：一键发布路书后，里面的地点会自动存进来。') + '</p>'; return; }
   const groups = {};
   list.forEach(e => (groups[e.city || '未填城市'] = groups[e.city || '未填城市'] || []).push(e));
   $('list').innerHTML = Object.keys(groups).sort().map(c => '<h2>' + esc(c) + '</h2><div class="grid">' + groups[c].map(card).join('') + '</div>').join('');
 }
 function card(e) {
   const c = e.credit || {};
-  return '<div class="card" data-f="' + esc(e.file) + '"><div class="ph">' + (e.img ? '<img src="' + esc(e.img) + '?t=' + esc(e.updated) + '" alt="' + esc(e.name) + '" loading="lazy">' : '还没有图片') + '</div>' +
+  const s = st(e);
+  return '<div class="card' + (s === 'deleted' ? ' isdel' : '') + '" data-f="' + esc(e.file) + '"><div class="ph">' + (e.img ? '<img src="' + esc(e.img) + '?t=' + esc(e.updated) + '" alt="' + esc(e.name) + '" loading="lazy">' : '还没有图片') + '</div>' +
     '<div class="bd"><b>' + esc(e.name) + '</b>' +
     ((e.local || e.en) ? '<div class="loc" dir="auto">' + esc([e.local, e.en].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(' · ')) + '</div>' : '') +
     (e.address ? '<div class="loc" dir="auto">' + esc(e.address) + '</div>' : '') +
     (e.desc ? '<div class="ds">' + esc(e.desc) + '</div>' : '') +
-    '<div>' + (e.img ? '<span class="tag">' + (FROM[e.imgFrom] || '图片') + '</span>' : '') + (e.translated ? '<span class="tag warn">外文名是 AI 翻译的，待核对</span>' : '') + '</div>' +
+    '<div><span class="tag ' + ({ checked: 'ok', pending: 'pend', deleted: 'del' })[s] + '">' + ST[s] + '</span>' + (e.img ? '<span class="tag">' + (FROM[e.imgFrom] || '图片') + '</span>' : '') + (e.translated ? '<span class="tag warn">外文名是 AI 翻译的，待核对</span>' : '') + '</div>' +
     (e.img && c.license ? '<div class="loc" style="font-size:11px">图：' + esc(c.artist || '佚名') + ' · ' + esc(c.license) + '</div>' : '') +
-    '<div class="ft"><span>更新于 ' + esc(e.updated || '') + '</span><button type="button" data-act="edit">修改</button></div></div></div>';
+    '<div class="ft"><span>更新于 ' + esc(e.updated || '') + '</span></div><div class="acts">' +
+    (s === 'deleted' ? '<button type="button" data-act="st" data-s="pending">恢复</button>' :
+      '<button type="button" data-act="edit">修改</button>' + (s === 'pending' ? '<button type="button" class="primary" data-act="st" data-s="checked">标为已核对</button>' : '<button type="button" data-act="st" data-s="pending">改回待核对</button>') + '<button type="button" data-act="st" data-s="deleted">删除</button>') +
+    '</div></div></div>';
 }
 function editForm(e) {
   return '<div class="edit"><label>当地语言名称</label><input data-k="local" value="' + esc(e.local) + '"><label>英文名称</label><input data-k="en" value="' + esc(e.en) + '">' +
     '<label>地址</label><input data-k="address" value="' + esc(e.address) + '"><label>介绍</label><textarea data-k="desc" rows="3">' + esc(e.desc) + '</textarea>' +
-    '<div class="row"><button type="button" data-act="img">换一张图片</button><button type="button" class="primary" data-act="save">保存</button><button type="button" data-act="cancel">取消</button></div><div class="msg"></div></div>';
+    '<div class="row"><button type="button" data-act="img">换一张图片</button><button type="button" class="primary" data-act="save">保存并标为已核对</button><button type="button" data-act="cancel">取消</button></div><div class="msg"></div></div>';
 }
 $('q').addEventListener('input', render);
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.t; city = ''; render(); } });
+async function post(places) {
+  if (!helper) { await findHelper(); if (!helper) throw new Error('请先在电脑上启动 AI 助手（双击「启动AI助手.bat」）'); }
+  const r = await fetch(helper + '/dbsave', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ places }) });
+  const j = await r.json(); if (!r.ok || !j.ok) throw new Error((j.error && j.error.message) || ('HTTP ' + r.status));
+}
 $('cities').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { city = b.dataset.c; render(); } });
 $('list').addEventListener('click', async ev => {
   const b = ev.target.closest('button'); if (!b) return;
   const el = b.closest('.card'), e = all.find(x => x.file === el.dataset.f);
+  if (b.dataset.act === 'st') {
+    const to = b.dataset.s;
+    if (to === 'deleted' && !confirm('删除「' + e.name + '」？删除后不会再用到新路书里，之后可以在「已删除」里恢复。')) return;
+    b.disabled = true; b.textContent = '正在保存…';
+    try { await post([{ name: e.name, city: e.city, country: e.country, status: to, manual: true, translated: !!e.translated, img: null }]); e.status = to; e.updated = new Date().toISOString().slice(0, 10); render(); }
+    catch (err) { alert('保存失败：' + err.message); render(); }
+    return;
+  }
   if (b.dataset.act === 'edit') {
     if (!helper) { await findHelper(); if (!helper) { alert('要修改景点库，请先在电脑上启动 AI 助手（双击「启动AI助手.bat」）。'); return; } }
     if (el.querySelector('.edit')) return;
@@ -108,12 +134,12 @@ $('list').addEventListener('click', async ev => {
   else if (b.dataset.act === 'img') { editing = e; $('imgFile').click(); }
   else if (b.dataset.act === 'save') {
     const f = el.querySelector('.edit'), msg = f.querySelector('.msg'), v = k => f.querySelector('[data-k="' + k + '"]').value.trim();
-    const place = { name: e.name, city: e.city, country: e.country, local: v('local'), en: v('en'), address: v('address'), desc: v('desc'), translated: false, manual: true, img: newImg ? { src: newImg, from: 'upload', credit: null } : null };
+    const place = { name: e.name, city: e.city, country: e.country, local: v('local'), en: v('en'), address: v('address'), desc: v('desc'), translated: false, manual: true, status: 'checked', img: newImg ? { src: newImg, from: 'upload', credit: null } : null };
     b.disabled = true; msg.className = 'msg'; msg.textContent = '正在保存并上传…';
     try {
       const r = await fetch(helper + '/dbsave', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ places: [place] }) });
       const j = await r.json(); if (!r.ok || !j.ok) throw new Error((j.error && j.error.message) || ('HTTP ' + r.status));
-      Object.assign(e, { local: place.local, en: place.en, address: place.address, desc: place.desc, translated: false });
+      Object.assign(e, { local: place.local, en: place.en, address: place.address, desc: place.desc, translated: false, status: 'checked' });
       if (newImg) { e.img = newImg; e.imgFrom = 'upload'; e.credit = null; }
       e.updated = new Date().toISOString().slice(0, 10); newImg = null; render();
     } catch (err) { msg.className = 'msg err'; msg.textContent = '保存失败：' + err.message; b.disabled = false; }

@@ -2,8 +2,8 @@
     "name":  "迪拜湾",
     "city":  "迪拜",
     "country":  "阿联酋",
-    "local":  "خليج دبي",
-    "en":  "Dubai Bay",
+    "local":  "خور دبي",
+    "en":  "Dubai Creek",
     "address":  "迪拜, 布尔迪拜区",
     "translated":  false,
     "desc":  "乘坐传统的木船游迪拜湾，放眼望去，尽管一座座高楼大厦拔地而起，但是古老的迪拜城被作为一道独特的风景线被保留下来。",
@@ -16,5 +16,5 @@
                    "title":  "Dubai Creek"
                },
     "updated":  "2026-12-01",
-    "status":  "pending"
+    "status":  "checked"
 }

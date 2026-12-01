@@ -461,6 +461,8 @@
     var guide = (data.guide || []).slice();
     if (abroadAny) guide.push({ k: '上网', v: '建议买当地电话卡；用国内卡漫游时 Google 地图可能打不开，可改用苹果地图' }, { k: '打车', v: '点地点旁的「给司机看」，把屏幕给司机，上面是当地语言的地名和地址' });
     var guideHtml = guide.length ? '<section><h2>' + (isAbroad(data.country) ? '目的地须知' : '出行须知') + '</h2><div class="guide">' + guide.map(function (g) { return '<div><b>' + esc(g.k) + '</b><span>' + esc(g.v) + '</span></div>'; }).join('') + '</div></section>' : '';
+    var fold = function (t) { return t.trim().split(/\n+/).map(function (ln) { ln = ln.trim(); return /^[^\s，。]{2,16}[：:]$/.test(ln) || /^《.*》$/.test(ln) ? '<h4>' + esc(ln.replace(/[：:]$/, '')) + '</h4>' : '<p>' + esc(ln) + '</p>'; }).join(''); };
+    var specialHtml = (data.special || '').trim() ? '<section id="special"><details class="terms"><summary>本团说明（签证材料、自费项目等，点开查看）</summary>' + fold(data.special) + '</details></section>' : '';
     var termsHtml = (data.terms || '').trim() ? '<section id="terms"><details class="terms"><summary>条款说明（退改、免责等，点开查看）</summary>' +
       data.terms.trim().split(/\n+/).map(function (ln) { ln = ln.trim(); return /^[^\s，。]{2,16}[：:]$/.test(ln) || /^《.*》$/.test(ln) ? '<h4>' + esc(ln.replace(/[：:]$/, '')) + '</h4>' : '<p>' + esc(ln) + '</p>'; }).join('') + '</details></section>' : '';
     var notes = data.notes.length ? '<section><h2>出行提示</h2><ol class="notes">' + data.notes.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></section>' : '';
@@ -475,7 +477,7 @@
       (days.length > 1 ? '<nav class="dnav" aria-label="按天跳转"><div class="wrap">' + days.map(function (d, i) { return '<a href="#day' + (i + 1) + '">D' + (i + 1) + '</a>'; }).join('') + '<a href="#fees">费用</a></div></nav>' : '') +
       '<main class="wrap">' + (days.length ? '<section><h2>行程一览</h2><div class="overview">' + overview + '</div></section>' : '') +
       guideHtml +
-      team + dayHtml + fees + notes + termsHtml + '</main>' +
+      team + dayHtml + fees + notes + specialHtml + termsHtml + '</main>' +
       '<footer class="wrap">' + esc(data.org || '') + ' · 本路书由 AI 路书工具生成。地名和地址由 AI 整理，出发前请以导游通知为准。</footer>' + bar + drivers.map(driverPage).join('') + '</body></html>';
   }
 

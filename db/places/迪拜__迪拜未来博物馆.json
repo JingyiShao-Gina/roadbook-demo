@@ -1,0 +1,20 @@
+{
+    "name":  "迪拜未来博物馆",
+    "city":  "迪拜",
+    "country":  "阿联酋",
+    "local":  "متحف المستقبل",
+    "en":  "Museum of the Future",
+    "address":  "迪拜",
+    "translated":  false,
+    "desc":  "外形如银色圆环、刻满阿拉伯书法的建筑，被《国家地理》评为全球最美博物馆之一。",
+    "img":  "db/img/迪拜__迪拜未来博物馆.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Lyonerov",
+                   "title":  "Museum of the Future",
+                   "page":  "https://en.wikipedia.org/wiki/File:Museum_of_the_future,_Dubai.jpeg",
+                   "license":  "CC-BY-SA-4.0"
+               },
+    "updated":  "2026-12-01",
+    "status":  "checked"
+}

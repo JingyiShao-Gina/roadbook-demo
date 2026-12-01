@@ -2,7 +2,7 @@
     "name":  "阿布扎比卢浮宫艺术博物馆",
     "city":  "阿布扎比",
     "country":  "阿联酋",
-    "local":  "متحف اللوفر في أبو ظبي",
+    "local":  "متحف اللوفر أبوظبي",
     "en":  "Louvre Abu Dhabi",
     "address":  "Abu Dhabi, United Arab Emirates",
     "translated":  false,
@@ -15,5 +15,6 @@
                    "page":  "https://en.wikipedia.org/wiki/File:LouvreAD_exterior.jpg",
                    "title":  "Louvre Abu Dhabi"
                },
-    "updated":  "2026-12-01"
+    "updated":  "2026-12-01",
+    "status":  "checked"
 }

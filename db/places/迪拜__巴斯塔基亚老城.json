@@ -1,0 +1,20 @@
+{
+    "name":  "巴斯塔基亚老城",
+    "city":  "迪拜",
+    "country":  "阿联酋",
+    "local":  "حي الفهيدي التاريخي",
+    "en":  "Al Fahidi Historical Neighbourhood",
+    "address":  "迪拜",
+    "translated":  false,
+    "desc":  "迪拜河畔保存完好的老城区，风塔、砖墙与雕花门窗保留着传统阿拉伯风貌（常被称为“伊朗小镇”）。",
+    "img":  "db/img/迪拜__巴斯塔基亚老城.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Delta.jpg",
+                   "title":  "Al Fahidi Historical Neighbourhood, Dubai.jpg",
+                   "page":  "https://commons.wikimedia.org/wiki/File:Al_Fahidi_Historical_Neighbourhood,_Dubai.jpg",
+                   "license":  "CC BY-SA 4.0"
+               },
+    "updated":  "2026-12-01",
+    "status":  "checked"
+}

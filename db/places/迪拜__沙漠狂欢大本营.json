@@ -2,8 +2,8 @@
     "name":  "沙漠狂欢大本营",
     "city":  "迪拜",
     "country":  "阿联酋",
-    "local":  "مقر الاحتفالات بالصحراء",
-    "en":  "Desert Celebration Camp",
+    "local":  "Desert Safari Camp",
+    "en":  "Desert Safari Camp",
     "address":  "Desert, Dubai, United Arab Emirates",
     "translated":  false,
     "desc":  "沙漠狂欢大本营是迪拜著名的沙漠娱乐场所，提供各种沙漠活动和表演。",
@@ -16,5 +16,5 @@
                    "title":  "Desert Safari Camp, Dubai (16613688372).jpg"
                },
     "updated":  "2026-12-01",
-    "status":  "pending"
+    "status":  "checked"
 }

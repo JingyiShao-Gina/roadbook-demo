@@ -1,0 +1,20 @@
+{
+    "name":  "阿布扎比总统府",
+    "city":  "阿布扎比",
+    "country":  "阿联酋",
+    "local":  "قصر الوطن",
+    "en":  "Qasr Al Watan",
+    "address":  "阿布扎比",
+    "translated":  false,
+    "desc":  "阿联酋总统府，也是对外开放的文化宫殿，占地 150 公顷，展示阿拉伯传统建筑与艺术。",
+    "img":  "db/img/阿布扎比__阿布扎比总统府.jpg",
+    "imgFrom":  "web",
+    "credit":  {
+                   "artist":  "Renek78",
+                   "title":  "Qasr Al Watan",
+                   "page":  "https://en.wikipedia.org/wiki/File:Qasr_Al_Watan_in_March_2022_02.jpg",
+                   "license":  "CC-BY-SA-4.0"
+               },
+    "updated":  "2026-12-01",
+    "status":  "checked"
+}
