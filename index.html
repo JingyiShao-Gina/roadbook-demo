@@ -85,6 +85,10 @@ textarea{resize:vertical;line-height:1.55}
 .tpl[aria-pressed=true] .th{outline:2px solid var(--ink);outline-offset:3px}
 .tpl b{display:block;margin-top:10px;font-size:15px}
 .tpl small{display:block;font-size:12.5px;color:var(--muted);line-height:1.5}
+.pal{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px;font-size:13px;color:var(--muted)}
+.pal .sws{display:flex;gap:10px}
+.pal .sw{width:30px;height:30px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
+.pal .sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
 @media(max-width:700px){.tpls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .preview{position:sticky;top:20px}
 .preview .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;letter-spacing:.18em;color:var(--muted);margin-bottom:12px}
@@ -134,6 +138,7 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none}
       <h2>选择模板</h2>
       <div class="tpls" id="tpls" role="group" aria-label="路书模板"></div>
       <p class="hint">内容都一样，只换版式。选好的模板会一起发布。</p>
+      <div class="pal" id="pal" hidden><span>主色（从封面照片里取的，点一下换）</span><span class="sws" id="palSw" role="group" aria-label="主色"></span></div>
     </div>
 
 <div class="step" id="edit">
@@ -165,7 +170,7 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none}
 
 <script src="vendor/mammoth.browser.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
-<script src="assets/roadbook.js?v=20261209c"></script>
+<script src="assets/roadbook.js?v=20261210"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -800,7 +805,33 @@ function refresh() {
   html = Roadbook.renderRoadbook(data);
   $('frame').srcdoc = html;
   clearTimeout(tplTimer); tplTimer = setTimeout(drawTpls, 1500);
+  coverPalette();
 }
+
+// 路书主色从封面照片里取；换了封面就重新取，业务员也可以在取出的几种颜色里换
+async function coverPalette() {
+  if (!data || !Roadbook.photoColors) return;
+  const src = data.cover && data.cover.src;
+  if (!src) { if (data.palette) { delete data.palette; drawPal(); refresh(); } return; }
+  const key = src.length + ':' + src.slice(-80);
+  if (data.palette && data.palette.key === key) return drawPal();
+  const cur = data;
+  let cands = [];
+  try { cands = await Roadbook.photoColors(src); } catch (e) {}
+  if (data !== cur || !data.cover || data.cover.src !== src) return;
+  data.palette = { key, cands, pick: 0 };
+  drawPal(); refresh();
+}
+function drawPal() {
+  const p = data && data.palette;
+  $('pal').hidden = !(p && p.cands.length);
+  if ($('pal').hidden) return;
+  $('palSw').innerHTML = p.cands.map((c, i) => '<button type="button" class="sw" data-i="' + i + '" aria-pressed="' + (i === (p.pick || 0)) + '" aria-label="颜色 ' + (i + 1) + '" style="background:' + Roadbook.swatch(c) + '"></button>').join('');
+}
+$('pal').addEventListener('click', e => {
+  const b = e.target.closest('.sw'); if (!b || !data || !data.palette) return;
+  data.palette.pick = +b.dataset.i; drawPal(); refresh();
+});
 
 $('form').addEventListener('input', onEdit);
 $('form').addEventListener('click', onImgClick);

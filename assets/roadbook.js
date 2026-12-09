@@ -269,7 +269,7 @@
     '.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.chips span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px}' +
     '.sched{list-style:none;margin:0;padding:0}.sched li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.sched li:last-child{border-bottom:0}' +
     '.sched li:has(>.time:empty){grid-template-columns:minmax(0,1fr)}.time:empty{display:none}.time{font-variant-numeric:tabular-nums;font-size:17px;font-weight:700;white-space:nowrap}.what{font-weight:600}' +
-    '.place{margin-top:8px;background:var(--leaf);border-radius:12px;padding:10px 12px}.ph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.place .pn{font-weight:600}.addr{font-size:13px;color:var(--muted);margin-top:2px}.pd{margin:6px 0 0;font-size:14px;color:var(--muted)}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}' +
+    '.place{margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.ph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.place .pn{font-weight:600}.addr{font-size:13px;color:var(--muted);margin-top:2px}.pd{margin:6px 0 0;font-size:14px;color:var(--muted)}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}' +
     '.notice{background:var(--leaf);border-radius:14px;padding:14px 16px}.notice h3{font-size:18px;margin-bottom:6px}.notice ul{margin:0;padding-left:1.1em}.notice li{margin:4px 0;font-size:15px}' +
     '.drv{display:none;position:fixed;inset:0;z-index:20;background:#fff;color:#111;padding:64px 22px calc(28px + env(safe-area-inset-bottom,0px));flex-direction:column;justify-content:center;gap:16px;overflow:auto}.drv:target{display:flex}' +
     '.drv .x{position:absolute;top:16px;right:16px;font-size:16px;padding:8px 16px;border:1.5px solid #111;border-radius:999px;text-decoration:none;color:#111}' +
@@ -285,7 +285,7 @@
     '.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.mate{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px}' +
     '.mate img{width:72px;height:72px;border-radius:50%;object-fit:cover}.mate .r{font-size:13px;color:var(--chili)}.mate b{display:block;font-size:17px}.mate .btn{margin-top:6px}' +
     '.call.pic{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}.call img{width:36px;height:36px;border-radius:50%;object-fit:cover;grid-row:span 2;margin-right:10px;border:2px solid rgba(255,255,255,.6)}' +
-    '.place.has{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:start}.pth{display:block;width:104px;height:78px;border-radius:10px;object-fit:cover}' +
+    '.place.has{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:start}.pth{display:block;width:112px;height:112px;border-radius:10px;object-fit:cover}' +
     '.vt{display:inline-block;font-size:12px;font-weight:500;color:var(--chili);border:1px solid currentColor;border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:1px;white-space:nowrap}' +
     '.pd2{margin:4px 0 0;font-size:13px;color:var(--muted)}.pd2 summary{list-style:none;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pd2 summary::-webkit-details-marker{display:none}.pd2[open] summary{display:block}' +
     '.place .acts{gap:6px;margin-top:8px}.place .btn{min-height:32px;padding:0 10px;font-size:13px}.place .cap{margin-top:2px;font-size:10px}' +
@@ -299,7 +299,8 @@
     'footer{padding:28px 20px 36px;font-size:13px;color:var(--muted)}' +
     '.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}.bar .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px}' +
     '.call{display:flex;flex-direction:column;justify-content:center;min-height:52px;border-radius:14px;padding:6px 12px;text-decoration:none;background:var(--green);color:#fff}.call.alt{background:var(--leaf);color:var(--ink)}.call b{font-size:15px}.call small{font-size:13px;opacity:.85}' +
-    '@media(min-width:700px){.cover .in{padding:40px 32px 0}.stops{padding:0 32px 26px}section{padding:32px 32px 8px}footer{padding:32px}}';
+    '.dhero{position:relative;margin:0 -20px 14px}.dhero img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.dhero .dcap{position:absolute;left:0;right:0;bottom:0;padding:70px 20px 16px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.62));color:#fff}.dhero .dcap .dhead,.dhero .dcap .dhead .k,.dhero .dcap .dhead .no,.dhero .dcap .dhead .date,.dhero .dcap h2{color:#fff;border-color:rgba(255,255,255,.5)}.dhero .dcap .dhead{margin:0;padding:0;border-width:0}.dhero .dcap .dhead .no{font-size:40px;line-height:1;display:inline;margin:0}.dhero .dcap .dhead .date{display:inline;margin:0}.dhero .dcap h2{margin:4px 0 0;font-size:26px;text-shadow:0 1px 8px rgba(0,0,0,.3)}section.day.hashero{border-top:0;padding-top:0;margin-top:22px}.pdx summary{list-style:none;cursor:pointer}.pdx summary::-webkit-details-marker{display:none}.pdx .pn::after{content:"›";display:inline-block;margin-left:6px;color:var(--muted);font-weight:400;transition:transform .15s}.pdx[open] .pn::after{transform:rotate(90deg)}.pdx .pd{margin:6px 0 2px;font-size:14px}.sheet{display:none;position:fixed;inset:0;z-index:30}.sheet:target{display:block}.sheet .shade{position:absolute;inset:0;background:rgba(0,0,0,.42)}.sheet .sh{position:absolute;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;background:var(--card);color:var(--ink);border-radius:18px 18px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom,0px))}.sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}.sheet .st{display:block;font-size:19px}.sheet .sa{font-size:13px;color:var(--muted);margin:2px 0 10px}.sheet .op{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:0 4px;border-top:1px solid var(--line);text-decoration:none;font-size:16px;font-weight:600}.sheet .op small{font-size:13px;font-weight:400;color:var(--muted);text-align:right}.sheet .op.x{justify-content:center;border:0;margin-top:8px;background:var(--leaf);border-radius:12px}.call.today{background:var(--green);color:#fff}' +
+    '@media(min-width:700px){.dhero{margin:0 -32px 16px}.cover .in{padding:40px 32px 0}.stops{padding:0 32px 26px}section{padding:32px 32px 8px}footer{padding:32px}}';
 
   function isAbroad(country) {
     country = (country || '').trim();
@@ -386,7 +387,7 @@
 
   // 路书模板：同一份内容，换不同的版式。业务员在生成器里选，存在 data.template
   var TEMPLATES = [
-    { key: 'classic', name: '经典', desc: '目的地主色封面 + 当地花纹，信息卡片清楚' },
+    { key: 'classic', name: '经典', desc: '颜色取自封面照片，每天一张大图，信息卡片清楚' },
     { key: 'mag', name: '杂志', desc: '米色纸张、大号衬线字，像一本旅行杂志' },
     { key: 'tkt', name: '行程单', desc: '登机牌式航班、等宽时间，像正式出行单据' },
     { key: 'min', name: '清爽', desc: '白底大图、时间轴，干净简单' }
@@ -399,6 +400,57 @@
   TPL_CSS.min += '.t-min .overview,.t-min .guide{display:flex;overflow-x:auto;gap:10px;margin:0 -20px;padding:0 20px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}' +
     '.t-min .ov{flex:none;width:72%;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:150px;scroll-snap-align:start;padding:16px 18px}.t-min .ov .d{font-size:40px;line-height:1;color:var(--chili)}.t-min .ov .go{margin-top:auto}' +
     '.t-min .guide div{flex:none;width:62%;scroll-snap-align:start;padding:14px 16px}.t-min .guide b{font-size:15px;margin-bottom:4px}';
+  TPL_CSS.tkt += '.t-tkt .dhero{margin:0 -16px 14px}.t-tkt .dhero img{border-radius:10px 10px 0 0}.t-tkt .dhero .dcap .dhead .no{font-size:30px}.t-tkt .call.today{border-radius:8px}';
+  TPL_CSS.mag += '.t-mag .dhero img{aspect-ratio:4/5}.t-mag .dhero .dcap h2{font-size:30px}.t-mag .dhero .dcap .dhead .no{font-style:italic;font-weight:400;font-size:52px}.t-mag .call.today{border-radius:0;background:var(--ink);color:var(--bg)}.t-mag .sheet .sh,.t-mag .sheet .op.x{border-radius:0}';
+  TPL_CSS.min += '.t-min .dhero{margin:0 -8px 16px}.t-min .dhero img{border-radius:18px}.t-min .dhero .dcap{border-radius:0 0 18px 18px}.t-min .call.today{background:var(--ink);color:var(--bg);border-radius:16px}.t-min .sheet .sh{border-radius:24px 24px 0 0}';
+
+  // 封面照片取色：只看照片下面 60%（上面多半是天空），找占得多又有颜色的几种，路书用它做主色
+  function rgbHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    var M = Math.max(r, g, b), m = Math.min(r, g, b), l = (M + m) / 2, h = 0, s = 0;
+    if (M !== m) { var d = M - m; s = l > 0.5 ? d / (2 - M - m) : d / (M + m); h = (M === r ? (g - b) / d + (g < b ? 6 : 0) : M === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60; }
+    return [h, s, l];
+  }
+  function photoColors(src) {
+    return new Promise(function (ok, no) {
+      var img = new Image();
+      if (!/^data:|^blob:/.test(src)) img.crossOrigin = 'anonymous';
+      img.onerror = function () { no(new Error('图片读不出来')); };
+      img.onload = function () {
+        try {
+          var c = document.createElement('canvas'); c.width = c.height = 48;
+          var x = c.getContext('2d'), w = img.naturalWidth, h = img.naturalHeight;
+          x.drawImage(img, 0, h * 0.4, w, h * 0.6, 0, 0, 48, 48);
+          var px = x.getImageData(0, 0, 48, 48).data, B = {};
+          for (var i = 0; i < px.length; i += 4) {
+            var k = (px[i] >> 5) + ',' + (px[i + 1] >> 5) + ',' + (px[i + 2] >> 5), b = B[k] || (B[k] = [0, 0, 0, 0]);
+            b[0] += px[i]; b[1] += px[i + 1]; b[2] += px[i + 2]; b[3]++;
+          }
+          var all = Object.keys(B).map(function (k) { var b = B[k]; return { n: b[3], c: rgbHsl(b[0] / b[3], b[1] / b[3], b[2] / b[3]) }; })
+            .filter(function (b) { return b.n > 20 && b.c[2] > 0.15 && b.c[2] < 0.75 && b.c[1] > 0.12; })
+            .sort(function (a, b) { return b.n * (0.4 + b.c[1]) - a.n * (0.4 + a.c[1]); });
+          var out = [];
+          all.forEach(function (b) {
+            if (out.length < 4 && out.every(function (o) { return hueGap(o[0], b.c[0]) > 25; })) out.push([Math.round(b.c[0]), Math.round(b.c[1] * 100) / 100]);
+          });
+          ok(out);
+        } catch (e) { no(e); }
+      };
+      img.src = src;
+    });
+  }
+  function hueGap(a, b) { var d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; }
+  function hsl(h, s, l) { return 'hsl(' + Math.round(h) + ' ' + Math.round(s * 100) + '% ' + Math.round(l * 100) + '%)'; }
+  // 取出的颜色 → 路书用的几种颜色：深色做封面，另一种有彩度的做点缀，再调出很淡的底色和分隔线
+  function paletteCss(p) {
+    var c = (p && p.cands) || [], m = c[p.pick || 0] || c[0];
+    if (!m) return '';
+    var a = c.filter(function (x) { return x !== m && hueGap(x[0], m[0]) > 40 && x[1] > 0.25; })[0] || [(m[0] + 30) % 360, 0.55];
+    var h = m[0], s = Math.min(m[1], 0.45), as = Math.max(0.45, Math.min(a[1], 0.75));
+    return ':root{--green:' + hsl(h, s, 0.24) + ';--chili:light-dark(' + hsl(a[0], as, 0.42) + ',' + hsl(a[0], 0.6, 0.68) + ');--leaf:light-dark(' + hsl(h, 0.3, 0.93) + ',' + hsl(h, 0.25, 0.14) + ')' +
+      ';--bg:light-dark(' + hsl(h, 0.28, 0.975) + ',' + hsl(h, 0.2, 0.07) + ');--line:light-dark(' + hsl(h, 0.2, 0.86) + ',' + hsl(h, 0.15, 0.2) + ');--card:light-dark(#fff,' + hsl(h, 0.2, 0.1) + ')}';
+  }
+  function swatch(c) { return hsl(c[0], Math.min(c[1], 0.45), 0.24); }
 
   function renderRoadbook(data) {
     var city = (data.city || '').trim();
@@ -420,9 +472,10 @@
 
     var th = pickTheme(data);
     var themeCss = ':root{--green:' + th.main + ';--chili:light-dark(' + th.accent + ',' + th.accentD + ');--leaf:light-dark(' + th.soft + ',' + th.softD + ')}';
+    if (data.palette) themeCss += paletteCss(data.palette);
     var tpl = TPL_CSS.hasOwnProperty(data.template) ? data.template : 'classic';
     themeCss += TPL_CSS[tpl];
-    var drivers = [], abroadAny = false;
+    var drivers = [], sheets = [], abroadAny = false;
     var flightCard = function (f, i) {
       var dt = dayDate(data.startDate, i) && data.startDate ? (function () { var x = new Date(data.startDate + 'T00:00:00'); x.setDate(x.getDate() + i); return '' + x.getFullYear() + ('0' + (x.getMonth() + 1)).slice(-2) + ('0' + x.getDate()).slice(-2); })() : '';
       var url = 'https://flights.ctrip.com/actualtime/detail?flightNo=' + encodeURIComponent(f.no) + (dt ? '&date=' + dt : '');
@@ -441,37 +494,45 @@
       var used = [];
       var desc = d.placeDesc || {};
       var info = d.placeInfo || {};
-      var mapBtns = function (p) {
+      // 每个地点只放一个「导航」按钮，点开后从底部选地图 App；境外再加「给司机看」
+      var navOpts = function (p) {
         var f = info[p] || {};
         var country = f.country || data.country || '';
-        var abroad = isAbroad(country);
-        if (!abroad) {
+        if (!isAbroad(country)) {
           var c = f.city || city;
-          var amap = 'https://uri.amap.com/search?keyword=' + encodeURIComponent(p) + (c ? '&city=' + encodeURIComponent(c) : '') + '&callnative=1&src=ai-roadbook';
           var aq = uniqJoin([p, f.address, c]);
-          return linkBtn('https://maps.apple.com/?daddr=' + encodeURIComponent(aq) + '&dirflg=d', '苹果地图导航', true) + linkBtn(amap, '高德地图');
+          return [{ t: '苹果地图', s: 'iPhone 自带', u: 'https://maps.apple.com/?daddr=' + encodeURIComponent(aq) + '&dirflg=d' },
+            { t: '高德地图', s: '国内最常用', u: 'https://uri.amap.com/search?keyword=' + encodeURIComponent(p) + (c ? '&city=' + encodeURIComponent(c) : '') + '&callnative=1&src=ai-roadbook' }];
         }
         abroadAny = true;
         var dest = f.local ? uniqJoin([f.local, f.address]) : uniqJoin([f.en || p, f.address, f.city, country]);
-        var out = linkBtn('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(dest) + '&travelmode=driving', 'Google 导航', true) +
-          linkBtn('https://maps.apple.com/?daddr=' + encodeURIComponent(dest) + '&dirflg=d', '苹果地图导航');
+        var out = [{ t: 'Google 地图', s: '境外最准', u: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(dest) + '&travelmode=driving' },
+          { t: '苹果地图', s: 'iPhone 自带', u: 'https://maps.apple.com/?daddr=' + encodeURIComponent(dest) + '&dirflg=d' }];
         if (hasLocal(f)) {
           var id = 'drv-' + (drivers.length + 1);
           drivers.push({ id: id, back: 'day' + (i + 1), cn: p, f: { local: f.local, en: f.en, address: f.address, city: f.city, country: country, translated: f.translated } });
-          out += '<a class="btn" href="#' + id + '">给司机看</a>';
+          out.push({ t: '给司机看', s: '显示当地语言的地名和地址', u: '#' + id, here: true });
         }
         return out;
+      };
+      var navBtn = function (p, sub) {
+        var id = 'nv-' + (sheets.length + 1);
+        sheets.push('<div class="sheet" id="' + id + '" role="dialog" aria-label="' + esc('导航到 ' + p) + '"><a class="shade" href="#x" aria-label="关闭"></a><div class="sh"><div class="grab"></div><b class="st">' + esc(p) + '</b>' +
+          (sub ? '<div class="sa" dir="auto">' + esc(sub) + '</div>' : '<div class="sa">选一个地图 App</div>') +
+          navOpts(p).map(function (o) { return '<a class="op" href="' + esc(o.u) + '"' + (o.here ? '' : ' target="_blank" rel="noopener"') + '>' + esc(o.t) + '<small>' + esc(o.s) + '</small></a>'; }).join('') +
+          '<a class="op x" href="#x">取消</a></div></div>');
+        return '<a class="btn solid" href="#' + id + '">' + ICO_NAV + '导航</a>';
       };
       var card = function (p, phone) {
         var f = info[p] || {};
         var sub = uniqJoin([f.local && f.local !== p ? f.local : '', f.address]);
         var pic = okImg(f.img);
+        var name = '<span class="pn">' + esc(p) + (f.visit ? '<span class="vt">' + esc(f.visit) + '</span>' : '') + '</span>';
         return '<div class="place' + (pic ? ' has' : '') + '">' + (pic ? '<img class="pth" src="' + esc(f.img.src) + '" alt="' + esc(p) + '" loading="lazy">' : '') + '<div>' +
-          '<div class="ph"><span class="pn">' + esc(p) + (f.visit ? '<span class="vt">' + esc(f.visit) + '</span>' : '') + '</span></div>' +
+          (desc[p] ? '<details class="pdx"><summary class="ph">' + name + '</summary><p class="pd">' + esc(desc[p]) + '</p></details>' : '<div class="ph">' + name + '</div>') +
           (sub ? '<div class="addr" dir="auto">' + esc(sub) + '</div>' : '') +
-          (desc[p] ? '<details class="pd2"><summary>' + esc(desc[p]) + '</summary></details>' : '') +
           (pic ? credit(f.img) : '') +
-          '<div class="acts">' + mapBtns(p) + (phone ? telBtn(phone) : '') + '</div></div></div>';
+          '<div class="acts">' + navBtn(p, sub) + (phone ? telBtn(phone) : '') + '</div></div></div>';
       };
       var items = (d.items || []).map(function (it) {
         var inItem = it.p && it.p.length ? places.filter(function (p) { return it.p.indexOf(p) >= 0 && used.indexOf(p) < 0; })
@@ -486,8 +547,14 @@
       if (extra.length) {
         items += '<li><span class="time">地点</span><div>' + extra.map(function (p) { return card(p, ''); }).join('') + '</div></li>';
       }
-      return '<section class="day" id="day' + (i + 1) + '"><div class="dhead"><span class="k">DAY</span><span class="no">' + (i < 9 ? '0' : '') + (i + 1) + '</span><span class="date">' + esc(dayDate(data.startDate, i)) + '</span></div>' +
-        '<h2>' + esc(d.title) + '</h2>' + ((d.photos || []).filter(okImg).length ? '<div class="dph">' + d.photos.filter(okImg).map(function (x) { return '<img src="' + esc(x.src) + '" alt="' + esc(d.title) + '" loading="lazy">'; }).join('') + '</div>' : '') + (d.flights || []).map(function (f) { return flightCard(f, i); }).join('') + mealsBox(d) +
+      var dphotos = (d.photos || []).filter(okImg);
+      var heroP = places.filter(function (p) { return okImg((info[p] || {}).img); })[0];
+      var hero = dphotos.length ? dphotos[0].src : heroP ? info[heroP].img.src : '';
+      if (dphotos.length) dphotos = dphotos.slice(1);
+      var head = '<div class="dhead"><span class="k">DAY</span><span class="no">' + (i < 9 ? '0' : '') + (i + 1) + '</span><span class="date">' + esc(dayDate(data.startDate, i)) + '</span></div><h2>' + esc(d.title) + '</h2>';
+      return '<section class="day' + (hero ? ' hashero' : '') + '" id="day' + (i + 1) + '">' +
+        (hero ? '<figure class="dhero"><img src="' + esc(hero) + '" alt="' + esc(d.title) + '" loading="lazy"><div class="dcap">' + head + '</div></figure>' : head) +
+        (dphotos.length ? '<div class="dph">' + dphotos.map(function (x) { return '<img src="' + esc(x.src) + '" alt="' + esc(d.title) + '" loading="lazy">'; }).join('') + '</div>' : '') + (d.flights || []).map(function (f) { return flightCard(f, i); }).join('') + mealsBox(d) +
         '<ol class="sched">' + items + '</ol>' + (d.tip ? '<div class="tip"><b>' + (isAbroad(data.country) ? '当地贴士' : '贴士') + '</b>' + esc(d.tip) + '</div>' : '') + '</section>';
     }).join('');
 
@@ -514,19 +581,22 @@
       data.terms.trim().split(/\n+/).map(function (ln) { ln = ln.trim(); return /^[^\s，。]{2,16}[：:]$/.test(ln) || /^《.*》$/.test(ln) ? '<h4>' + esc(ln.replace(/[：:]$/, '')) + '</h4>' : '<p>' + esc(ln) + '</p>'; }).join('') + '</details></section>' : '';
     var notes = data.notes.length ? '<section><h2>出行提示</h2><ol class="notes">' + data.notes.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></section>' : '';
     var contacts = (data.contacts || []).filter(function (c) { return c && c.tel; });
-    var bar = contacts.length ? '<nav class="bar" aria-label="联系方式"><div class="in">' + contacts.map(function (c, i) {
-      return '<a class="call' + (i ? ' alt' : '') + (c.photo && okImg(c.photo) ? ' pic' : '') + '" href="tel:' + esc(c.tel.replace(/[\s-]/g, '')) + '">' + (c.photo && okImg(c.photo) ? '<img src="' + esc(c.photo.src) + '" alt="">' : '') + '<b>致电' + esc(c.role) + ' ' + esc(c.name) + '</b><small>' + esc(c.tel) + '</small></a>';
+    var today = days.length > 1 ? '<a class="call today" id="today" href="#day1"><b>今天的行程</b><small>' + (data.startDate ? '出发前显示第 1 天' : '从第 1 天看起') + '</small></a>' : '';
+    // 出发后打开，「今天的行程」直接跳到当天
+    var todayJs = today && data.startDate ? '<script>(function(){var a=document.getElementById("today"),s=new Date(' + JSON.stringify(data.startDate + 'T00:00:00') + '),t=new Date(),n=' + days.length + ';if(!a||isNaN(s))return;var i=Math.floor((new Date(t.getFullYear(),t.getMonth(),t.getDate())-s)/864e5);if(i<0)return;var m=a.querySelector("small");if(i>=n){m.textContent="行程已结束，回到第 1 天";return;}a.href="#day"+(i+1);m.textContent="今天是第 "+(i+1)+" 天";})();</script>' : '';
+    var bar = (today || contacts.length) ? '<nav class="bar" aria-label="常用">' + '<div class="in">' + today + contacts.map(function (c, i) {
+      return '<a class="call' + (i || today ? ' alt' : '') + (c.photo && okImg(c.photo) ? ' pic' : '') + '" href="tel:' + esc(c.tel.replace(/[\s-]/g, '')) + '">' + (c.photo && okImg(c.photo) ? '<img src="' + esc(c.photo.src) + '" alt="">' : '') + '<b>致电' + esc(c.role) + ' ' + esc(c.name) + '</b><small>' + esc(c.tel) + '</small></a>';
     }).join('') + '</div></nav>' : '';
 
     return '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>' + esc(data.title || '行程路书') + '</title><style>' + CSS + themeCss + '</style></head><body class="t-' + tpl + '">' +
       '<header class="cover"><div class="wrap">' + (okImg(data.cover) ? '<figure class="hero"><img src="' + esc(data.cover.src) + '" alt="' + esc(data.title || '') + '">' + credit(data.cover) + '</figure>' : '') + '<div class="in"><div class="org">' + esc(data.org || '') + ' · 出行手册</div>' + (th.label ? '<div class="label">' + esc(th.label) + '</div>' : '') + '<h1>' + esc(data.title || '行程路书') + '</h1><div class="meta">' + meta + '</div></div>' +
-      '<div class="stops">' + stops.slice(0, 8).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div></div></header>' + motifBand(th) +
+      '<div class="stops">' + stops.slice(0, 8).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div></div></header>' +
       (days.length > 1 ? '<nav class="dnav" aria-label="按天跳转"><div class="wrap">' + days.map(function (d, i) { return '<a href="#day' + (i + 1) + '">D' + (i + 1) + '</a>'; }).join('') + '<a href="#fees">费用</a></div></nav>' : '') +
       '<main class="wrap">' + (days.length ? '<section><h2>行程一览</h2><div class="overview">' + overview + '</div></section>' : '') +
       guideHtml +
       team + dayHtml + fees + notes + specialHtml + termsHtml + '</main>' +
-      '<footer class="wrap">' + esc(data.org || '') + ' · 本路书由 AI 路书工具生成。地名和地址由 AI 整理，出发前请以导游通知为准。</footer>' + bar + drivers.map(driverPage).join('') + '</body></html>';
+      '<footer class="wrap">' + esc(data.org || '') + ' · 本路书由 AI 路书工具生成。地名和地址由 AI 整理，出发前请以导游通知为准。</footer>' + bar + sheets.join('') + drivers.map(driverPage).join('') + todayJs + '</body></html>';
   }
 
-  global.Roadbook = { templates: TEMPLATES, parseItinerary: parseItinerary, buildDay: buildDay, detectPlaces: detectPlaces, renderRoadbook: renderRoadbook, fromAI: fromAI, isAbroad: isAbroad, hasLocal: hasLocal };
+  global.Roadbook = { templates: TEMPLATES, photoColors: photoColors, swatch: swatch, parseItinerary: parseItinerary, buildDay: buildDay, detectPlaces: detectPlaces, renderRoadbook: renderRoadbook, fromAI: fromAI, isAbroad: isAbroad, hasLocal: hasLocal };
 })(window);
