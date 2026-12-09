@@ -6,38 +6,54 @@
 <meta name="robots" content="noindex,nofollow">
 <title>景点库 · AI 路书</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#14201b,#e8efe9);--muted:light-dark(#5b6b63,#9fb0a7);--green:light-dark(#1f4d3a,#143528);--leaf:light-dark(#eef4ef,#17241e);--chili:light-dark(#c8322a,#ff6f61);--line:light-dark(#d6e0d9,#2a3a31);--field:light-dark(#ffffff,#0c1310)}
+/* same look as the generator: warm paper, ink-black actions, hairlines, Songti headings */
+:root{color-scheme:light dark;--bg:light-dark(#F6F4EF,#151412);--ink:light-dark(#1D1B18,#ECE8E1);--muted:light-dark(#77716A,#A39C92);--green:light-dark(#1D1B18,#ECE8E1);--leaf:light-dark(#EFECE5,#1E1C19);--chili:light-dark(#B5502A,#E58A63);--line:light-dark(#E1DBD1,#34302A);--field:light-dark(#FFFFFF,#1B1A17)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
-.top{background:var(--green);color:#fff;padding:16px max(4vw,16px)}
-.top .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
-.top h1{font:700 24px/1.2 "Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;margin:0}
-.top p{margin:0;font-size:14px;opacity:.85}.top a{color:#fff}
-main{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 48px}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
-input,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:7px 10px;width:100%}
-.bar input{max-width:320px}
-button{font:inherit;font-size:14px;min-height:34px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-button.primary{background:var(--chili);border-color:var(--chili);color:#fff;font-weight:600}
-.cities{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.cities button.on{background:var(--green);border-color:var(--green);color:#fff}
-.stat{font-size:14px;color:var(--muted)}
-.ai{font-size:13px;color:var(--muted)}.ai.on{color:#2e9d5b}
-h2{font:700 20px "Songti SC","STSong",serif;margin:22px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
-.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.card .ph{aspect-ratio:16/10;background:var(--leaf);display:grid;place-items:center;color:var(--muted);font-size:13px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+a{color:inherit;text-underline-offset:3px}
+.top{border-bottom:1px solid var(--line);padding:12px max(4vw,16px)}
+.top .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+.brand{font:700 22px/1.2 "Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;letter-spacing:.02em}
+.brand small{font:400 13px "PingFang SC","Microsoft YaHei",sans-serif;color:var(--muted);margin-left:8px}
+.top nav{display:flex;gap:22px;font-size:14px}.top nav a{color:var(--muted);text-decoration:none}.top nav a[aria-current]{color:var(--ink);font-weight:600}.top nav a:hover{color:var(--ink)}
+.ai{margin-left:auto;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.ai::before{content:"";width:8px;height:8px;border-radius:50%;background:#D99A1E}.ai.on::before{background:#3A9A5B}
+main{max-width:1240px;margin:0 auto;padding:36px max(4vw,16px) 64px}
+.intro h1{font:700 34px/1.2 "Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;margin:0 0 6px}
+.intro p{color:var(--muted);margin:0 0 26px;max-width:46em}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:18px}
+input,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:8px 11px;width:100%}
+.bar input{max-width:340px}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--chili);outline-offset:2px}
+button{font:inherit;font-size:13.5px;min-height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button.primary{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 26px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tabs button{border:0;border-radius:0;background:none;padding:0 0 10px;min-height:0;font-size:15px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.cities{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+.cities button{border:0;background:none;padding:0;min-height:0;font-size:14px;color:var(--muted)}
+.cities button:hover{color:var(--ink)}
+.cities button.on{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.stat{font-size:13px;color:var(--muted)}
+h2{font:700 22px "Songti SC","STSong",serif;margin:34px 0 14px;padding-top:14px;border-top:1px solid var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:28px 22px}
+.card{display:flex;flex-direction:column}
+.card .ph{aspect-ratio:16/10;background:var(--leaf);border-radius:8px;overflow:hidden;display:grid;place-items:center;color:var(--muted);font-size:13px}
 .card .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.card .bd{padding:10px 12px 12px;display:grid;gap:3px}
+.card .bd{padding:10px 0 0;display:grid;gap:3px}
 .card b{font-size:16px}
 .card .loc{font-size:13px;color:var(--muted)}
 .card .ds{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tag{display:inline-block;font-size:12px;border-radius:999px;padding:0 8px;margin-right:4px;background:var(--leaf)}
-.tag.warn{color:var(--chili)}.tag.ok{background:#2e9d5b;color:#fff}.tag.pend{background:#e8a33d;color:#fff}.tag.del{background:#8a8f8c;color:#fff}
-.card.isdel{opacity:.6}.card .acts{display:flex;gap:6px;flex-wrap:wrap}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tabs button.on{background:var(--chili);border-color:var(--chili);color:#fff}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);margin-right:10px}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--line)}
+.tag.warn{color:var(--chili)}.tag.warn::before{background:var(--chili)}
+.tag.ok{color:#2F7D4A}.tag.ok::before{background:#3A9A5B}
+.tag.pend{color:#A8701A}.tag.pend::before{background:#D99A1E}
+.tag.del::before{background:#8A8F8C}
+.card.isdel{opacity:.55}.card .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;color:var(--muted)}
-.edit{display:grid;gap:6px;padding:10px 12px 12px;border-top:1px dashed var(--line)}
+.edit{display:grid;gap:6px;padding:12px 0 0;margin-top:10px;border-top:1px solid var(--line)}
 .edit label{font-size:12px;color:var(--muted)}
 .edit .row{display:flex;gap:6px;flex-wrap:wrap}
 .msg{font-size:13px;min-height:1.2em}.msg.err{color:var(--chili)}
@@ -45,9 +61,12 @@ h2{font:700 20px "Songti SC","STSong",serif;margin:22px 0 10px}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><h1>景点库</h1><p>发布路书时，里面的地点会自动存进来，状态是“待核对”；核对无误点「标为已核对」后，下次生成路书才会自动用它。错的点「删除」 · <a href="./">返回生成工具</a></p></div></header>
+<header class="top"><div class="in"><div class="brand">路书<small>生成器</small></div>
+<nav aria-label="页面"><a href="./">新建路书</a><a href="uae-7d-ai/">示例路书</a><a href="library.html" aria-current="page">景点库</a></nav>
+<span class="ai" id="ai">正在检查 AI 助手…</span></div></header>
 <main>
-  <div class="bar"><input id="q" type="search" placeholder="搜索地名、城市或外文名" aria-label="搜索景点"><span class="stat" id="stat"></span><span class="ai" id="ai">正在检查 AI 助手…</span></div>
+  <div class="intro"><h1>景点库</h1><p>发布路书时，里面的地点会自动存进来，状态是「待核对」。核对无误后点「标为已核对」，下次生成路书才会自动用它；错的点「删除」。</p></div>
+  <div class="bar"><input id="q" type="search" placeholder="搜索地名、城市或外文名" aria-label="搜索景点"><span class="stat" id="stat"></span></div>
   <div class="tabs" id="tabs"></div>
   <div class="cities" id="cities"></div>
   <div id="list"><p class="empty">正在读取景点库…</p></div>
