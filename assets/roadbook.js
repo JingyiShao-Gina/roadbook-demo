@@ -271,9 +271,9 @@
     '.sched li:has(>.time:empty){grid-template-columns:minmax(0,1fr)}.time:empty{display:none}.time{font-variant-numeric:tabular-nums;font-size:17px;font-weight:700;white-space:nowrap}.what{font-weight:600}' +
     '.place{margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.ph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.place .pn{font-weight:600}.addr{font-size:13px;color:var(--muted);margin-top:2px}.pd{margin:6px 0 0;font-size:14px;color:var(--muted)}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}' +
     '.notice{background:var(--leaf);border-radius:14px;padding:14px 16px}.notice h3{font-size:18px;margin-bottom:6px}.notice ul{margin:0;padding-left:1.1em}.notice li{margin:4px 0;font-size:15px}' +
-    '.drv{display:none;position:fixed;inset:0;z-index:20;background:#fff;color:#111;padding:64px 22px calc(28px + env(safe-area-inset-bottom,0px));flex-direction:column;justify-content:center;gap:16px;overflow:auto}.drv:target{display:flex}' +
+    '.drv{display:none;position:fixed;inset:0;z-index:20;background:#fff;color:#111;padding:64px 22px calc(28px + env(safe-area-inset-bottom,0px));flex-direction:column;justify-content:flex-start;gap:16px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}.drv:target{display:flex}.drv::before,.drv::after{content:"";margin:auto 0}.drv>*{flex:none;max-width:100%;overflow-wrap:anywhere;word-break:break-word}' +
     '.drv .x{position:absolute;top:16px;right:16px;font-size:16px;padding:8px 16px;border:1.5px solid #111;border-radius:999px;text-decoration:none;color:#111}' +
-    '.drv .ask{font-size:20px;color:#444}.drv .ask.en{font-size:16px;color:#777;margin-top:-10px}.drv .big{font-size:clamp(36px,11vw,60px);font-weight:700;line-height:1.2;overflow-wrap:anywhere}' +
+    '.drv .ask{font-size:20px;color:#444}.drv .ask.en{font-size:16px;color:#777;margin-top:-10px}.drv .big{font-size:clamp(36px,11vw,60px);font-weight:700;line-height:1.2;overflow-wrap:anywhere}.drv .big.long{font-size:clamp(28px,8vw,44px)}' +
     '.drv .addr2{font-size:clamp(22px,6.5vw,32px);line-height:1.4;overflow-wrap:anywhere}.drv .en2{font-size:20px;color:#333}.drv .cn{font-size:16px;color:#666}.drv small{font-size:14px;color:#888}' +
     '.btn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none;border:1.5px solid var(--chili);color:var(--chili);white-space:nowrap}.btn.solid{background:var(--chili);color:#fff}.btn svg{width:16px;height:16px;flex:none}' +
     '.tip{margin-top:14px;font-size:15px;background:var(--leaf);border-radius:12px;padding:10px 14px}.tip b{color:var(--chili);font-weight:600;margin-right:6px}' +
@@ -328,7 +328,7 @@
     var ask = PLEASE[f.country];
     return '<div class="drv" id="' + dv.id + '" role="dialog" aria-label="给司机看：' + esc(dv.cn) + '"><a class="x" href="#' + dv.back + '">关闭</a>' +
       (ask ? '<div class="ask" dir="auto">' + esc(ask) + '</div>' : '') + '<div class="ask en">Please take me here</div>' +
-      '<div class="big" dir="auto">' + esc(f.local || f.en) + '</div>' +
+      '<div class="big' + (String(f.local || f.en || '').length > 22 ? ' long' : '') + '" dir="auto">' + esc(f.local || f.en) + '</div>' +
       (f.address ? '<div class="addr2" dir="auto">' + esc(f.address) + '</div>' : '') +
       (f.en && f.en !== f.local ? '<div class="en2">' + esc(f.en) + '</div>' : '') +
       '<div class="cn">' + esc(uniqJoin([dv.cn, f.city, f.country])) + '</div>' +
