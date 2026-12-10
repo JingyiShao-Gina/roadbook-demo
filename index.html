@@ -78,6 +78,9 @@ textarea{resize:vertical;line-height:1.55}
 .found span{font-size:13px;color:var(--muted)}
 .found span::before{content:"· "}
 .tpls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tgh{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+.tgh:first-child{margin-top:0;padding-top:0;border-top:0}
+.tgh b{font-size:14px}.tgh span{font-size:12.5px;color:var(--muted)}
 .tpl{display:block;border:0;background:none;padding:0;text-align:left;min-height:0;border-radius:0}
 .tpl:hover{border:0}
 .tpl .th{display:block;height:230px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff;position:relative}
@@ -137,7 +140,7 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none}
     <div class="step">
       <h2>选择模板</h2>
       <div class="tpls" id="tpls" role="group" aria-label="路书模板"></div>
-      <p class="hint">内容都一样，只换版式。选好的模板会一起发布。</p>
+      <p class="hint">内容都一样，只换样子和用途。选好的模板会一起发布。宣传长图和行程单里没有按钮。</p>
       <div class="pal" id="pal" hidden><span>主色（从封面照片里取的，点一下换）</span><span class="sws" id="palSw" role="group" aria-label="主色"></span></div>
     </div>
 
@@ -170,7 +173,7 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none}
 
 <script src="vendor/mammoth.browser.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
-<script src="assets/roadbook.js?v=20261210"></script>
+<script src="assets/roadbook.js?v=20261210b"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -773,11 +776,18 @@ function onEdit(e) {
 
 // 模板：缩略图用当前路书真实渲染；选中的存在 data.template，并记住给下一份路书用
 const TPL_KEY = 'roadbook.template';
-function tplOf() { return data && data.template || localStorage.getItem(TPL_KEY) || 'classic'; }
+function tplOf() {
+  const ok = k => k && window.Roadbook && Roadbook.templates.some(t => t.key === k);
+  if (data && ok(data.template)) return data.template;
+  const saved = localStorage.getItem(TPL_KEY);
+  return ok(saved) ? saved : 'classic';
+}
 function drawTpls() {
   const box = $('tpls'); if (!data || !window.Roadbook || !Roadbook.templates) return;
-  if (!data.template) data.template = tplOf();
-  if (!box.children.length) box.innerHTML = Roadbook.templates.map(t => '<button type="button" class="tpl" data-t="' + t.key + '" aria-pressed="false"><span class="th"><iframe tabindex="-1" aria-hidden="true" title="" scrolling="no"></iframe></span><b>' + esc(t.name) + '</b><small>' + esc(t.desc) + '</small></button>').join('');
+  data.template = tplOf();
+  const btn = t => '<button type="button" class="tpl" data-t="' + t.key + '" aria-pressed="false"><span class="th"><iframe tabindex="-1" aria-hidden="true" title="" scrolling="no"></iframe></span><b>' + esc(t.name) + '</b><small>' + esc(t.desc) + '</small></button>';
+  // 按用途分组：手机导航 / 宣传长图 / 行程单
+  if (!box.children.length) box.innerHTML = (Roadbook.kinds || [{ key: '' }]).map(g => '<div class="tgh"><b>' + esc(g.name || '') + '</b><span>' + esc(g.desc || '') + '</span></div>' + Roadbook.templates.filter(t => !g.key || t.kind === g.key).map(btn).join('')).join('');
   box.querySelectorAll('.tpl').forEach(b => {
     const k = b.dataset.t, th = b.querySelector('.th');
     b.setAttribute('aria-pressed', String(k === data.template));
@@ -796,11 +806,12 @@ $('tpls').addEventListener('click', e => {
   refresh();
 });
 let tplTimer = 0;
-window.addEventListener('resize', () => { clearTimeout(tplTimer); tplTimer = setTimeout(() => $('tpls').querySelectorAll('.th').forEach(th => th.style.setProperty('--k', th.clientWidth / 390)), 150); });
+let thTimer = 0;
+window.addEventListener('resize', () => { clearTimeout(thTimer); thTimer = setTimeout(() => $('tpls').querySelectorAll('.th').forEach(th => th.style.setProperty('--k', th.clientWidth / 390)), 150); });
 
 function refresh() {
   if (!data) return;
-  if (!data.template) data.template = tplOf();
+  data.template = tplOf();
   if (data.terms == null && TERMS_DEFAULT) data.terms = TERMS_DEFAULT;
   html = Roadbook.renderRoadbook(data);
   $('frame').srcdoc = html;
