@@ -63,7 +63,16 @@ a{color:inherit;text-underline-offset:3px}
 .status.err{color:var(--err)}
 .body{padding:18px 22px 28px}
 #imgStatus{margin:0 0 10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
-.step{scroll-margin-top:130px;border:1px solid var(--line);border-radius:10px;padding:16px 18px 18px;margin-bottom:16px}
+.step{border:1px solid var(--line);border-radius:10px;padding:16px 18px 18px;margin-bottom:16px;display:none}
+.step.cur{display:block;animation:slideL .28s ease}
+.step.cur.back{animation-name:slideR}
+@keyframes slideL{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes slideR{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.step.cur{animation:none}}
+.snav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.body{overflow-x:clip}
+@media(min-width:821px){.work{height:calc(100vh - 28px);min-height:0;display:flex;flex-direction:column}.work .bar{flex:none}.work .body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}}
+@media(min-width:821px) and (max-width:1180px){.work{height:calc(100vh - 20px)}}
 .step h2{display:flex;align-items:baseline;gap:10px;font-size:15px;font-weight:600;letter-spacing:0;color:var(--ink);margin:0 0 14px}
 .step h2 small{font-size:12.5px;font-weight:400;color:var(--muted)}
 .drop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;cursor:pointer;border:1px dashed var(--line);background:var(--soft);border-radius:10px;padding:16px}
@@ -220,19 +229,21 @@ button.primary{background:var(--pri);border-color:var(--pri);color:var(--pri-ink
     <div class="status" id="status" role="status"></div>
   </div>
   <div class="body">
-    <section class="step" id="s-in">
+    <section class="step cur" id="s-in">
       <h2>导入行程<small>Word（推荐，识别更准）、PDF、TXT</small></h2>
       <label class="drop" id="drop" for="file"><b>上传行程单</b><small>也可以把文件拖到这里</small></label>
       <input type="file" id="file" accept=".docx,.pdf,.txt">
       <div class="row samples"><span class="empty">没有资料？看示例：</span><button type="button" id="sUae">阿联酋 5 晚 7 日</button><button type="button" id="sWord">大理丽江 5 日</button><button type="button" id="sPdf">西安 3 日（PDF）</button></div>
       <div class="row"><button type="button" class="primary" id="aiRedo" hidden>用 AI 重新整理当前资料</button></div>
       <details id="pasteBox"><summary>或者直接粘贴行程文字</summary><textarea id="paste" rows="8" placeholder="第一天 抵达成都&#10;14:00 机场接机，入住春熙路示例酒店&#10;……"></textarea><div class="row"><button type="button" id="parseBtn">解析这段文字</button></div></details>
+      <div class="snav"><span></span><button type="button" class="primary" data-go="1">下一步：选择模板 ›</button></div>
     </section>
 
     <section class="step" id="s-tpl">
       <h2>选择模板<small>内容一样，只换样子和用途，选好的模板会一起发布</small></h2>
       <div class="tpls" id="tpls" role="group" aria-label="路书模板"></div>
       <div class="pal" id="pal" hidden><span>主色（从封面照片里取的，点一下换）</span><span class="sws" id="palSw" role="group" aria-label="主色"></span></div>
+      <div class="snav"><button type="button" data-go="0">‹ 上一步：导入行程</button><button type="button" class="primary" data-go="2">下一步：核对信息 ›</button></div>
     </section>
 
     <section class="step" id="edit">
@@ -240,6 +251,7 @@ button.primary{background:var(--pri);border-color:var(--pri);color:var(--pri-ink
       <div class="status" id="imgStatus" role="status"></div>
       <input type="file" id="imgFile" accept="image/*" hidden>
       <div id="form"><p class="empty">导入资料后，这里会出现识别出的内容。</p></div>
+      <div class="snav"><button type="button" data-go="1">‹ 上一步：选择模板</button><button type="button" class="primary" data-go="3">下一步：发布 ›</button></div>
     </section>
 
     <section class="step" id="s-pub">
@@ -252,6 +264,7 @@ button.primary{background:var(--pri);border-color:var(--pri);color:var(--pri-ink
       </div>
       <p class="hint">点右上角「发布并生成网址」。如果公司设置里打开了「发布前必须审核」，要先「提交审核」并在「我的路书」里审核通过。一键发布需要先启动 AI 助手。发布后的网址<b>任何人都能打开</b>，不要发布含客户个人信息或公司敏感内容的路书。</p>
       <p class="hint">也可以「下载 HTML」直接用微信发送。宣传长图可以「保存为图片」发朋友圈；行程单可以「打印 / 存为 PDF」，在打印窗口里把打印机选成「另存为 PDF」就能存成文件。</p>
+      <div class="snav"><button type="button" data-go="2">‹ 上一步：核对信息</button></div>
     </section>
   </div>
 </main>
@@ -549,7 +562,7 @@ async function useText(text, label, useAI) {
     say(label + '，AI 正在整理行程、补充景点介绍' + (AI.parallel ? '（每天一段同时整理，大约 1 分钟）' : '（大约 1–5 分钟）') + '…', false, true);
     try {
       data = await aiParse(text);
-      say(label + '：AI 整理出 ' + data.days.length + ' 天行程、' + data.days.reduce((n, d) => n + d.places.length, 0) + ' 个地点，并补充了景点介绍。请在下面「核对信息」里核对。' + (AI.fromPdf && !lostNames ? '同一份行程如果也有 Word 版，建议用 Word 版：有些 PDF 里的景点名是图片或特殊字体，电脑读不出来，景点就会认错。' : '') + (lostNames ? '注意：这份 PDF 里有些景点名称读不出来（文件字体的问题），AI 是根据介绍判断的，请重点核对每天的景点名称；有 Word 版最好用 Word 版。' : ''), lostNames);
+      say(label + '：AI 整理出 ' + data.days.length + ' 天行程、' + data.days.reduce((n, d) => n + d.places.length, 0) + ' 个地点，并补充了景点介绍。可以点「下一步」选模板，再到「核对信息」里核对。' + (AI.fromPdf && !lostNames ? '同一份行程如果也有 Word 版，建议用 Word 版：有些 PDF 里的景点名是图片或特殊字体，电脑读不出来，景点就会认错。' : '') + (lostNames ? '注意：这份 PDF 里有些景点名称读不出来（文件字体的问题），AI 是根据介绍判断的，请重点核对每天的景点名称；有 Word 版最好用 Word 版。' : ''), lostNames);
       busy = false; setTerms(parts); fresh(); afterData(); return;
     } catch (e) {
       busy = false;
@@ -560,7 +573,7 @@ async function useText(text, label, useAI) {
   }
   data = Roadbook.parseItinerary(text); setTerms(parts);
   if (!data.days.length) { say(label + '，但没有找到“第一天 / D1”这样的每日行程标记，请检查格式或直接粘贴文字修改。', true); }
-  else say(label + '：规则识别出 ' + data.days.length + ' 天行程、' + data.days.reduce((n, d) => n + d.places.length, 0) + ' 个地点。请在下面「核对信息」里核对。' + (AI.ok ? '想要更完整的内容，可以点「用 AI 重新整理」。' : ''));
+  else say(label + '：规则识别出 ' + data.days.length + ' 天行程、' + data.days.reduce((n, d) => n + d.places.length, 0) + ' 个地点。可以点「下一步」选模板，再到「核对信息」里核对。' + (AI.ok ? '想要更完整的内容，可以点「用 AI 重新整理」。' : ''));
   fresh(); afterData();
 }
 
@@ -798,7 +811,7 @@ function buildForm() {
   const f = $('form');
   const was = new Set([...f.querySelectorAll('details.fsec[open]')].map(x => x.dataset.sec));
   const first = !f.querySelector('details.fsec');
-  const op = k => first ? k === 'base' : was.has(k);
+  const op = k => !first && was.has(k);
   const ct = data.contacts.filter(c => c.name || c.tel);
   f.innerHTML =
     sec('base', '<b>基本信息</b>', esc([data.startDate, data.pax ? data.pax + ' 人' : '', data.org].filter(Boolean).join(' · ') || '标题、出发日期、封面'),
@@ -1148,7 +1161,7 @@ $('publish').addEventListener('click', async () => {
     pubSlug = j.slug; pubFor = data;
     if (j.slug !== rec.pubSlug) { rec.pubSlug = j.slug; data.pubUrl = j.url; refresh(); }
     rec.pubUrl = j.url; rec.status = 'published'; rec.publishedAt = RB.now(); RB.log(rec, again ? '更新了已发布的网址' : '发布：' + j.url);
-    await saveNow(); showRec(); showPub();
+    await saveNow(); showRec(); showPub(); go(3);
     $('pubState').textContent = '已上传，网址正在生效（大约 1 分钟）…';
     say('上传成功。网址大约 1 分钟后可以打开。');
     waitLive(j.url);
@@ -1262,12 +1275,23 @@ $('pubCopy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('pubUrl').value); $('pubCopy').textContent = '已复制'; setTimeout(() => $('pubCopy').textContent = '复制网址', 1500); }
   catch (e) { $('pubUrl').select(); say('请按 Ctrl+C 复制网址。'); }
 });
-{
-  const tabs = [...$('tabs').querySelectorAll('a')];
-  const secs = tabs.map(t => document.querySelector(t.getAttribute('href')));
-  const mark = () => { let k = 0; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 200) k = i; }); if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) k = secs.length - 1; tabs.forEach((t, i) => t.classList.toggle('on', i === k)); };
-  addEventListener('scroll', mark, { passive: true }); mark();
+// 四个步骤一次只显示一步，点标签或「上一步 / 下一步」切换
+const STEPS = ['s-in', 's-tpl', 'edit', 's-pub'];
+let stepNow = 0;
+function go(k, quiet) {
+  k = Math.max(0, Math.min(STEPS.length - 1, k));
+  const back = k < stepNow; stepNow = k;
+  STEPS.forEach((id, i) => { const el = $(id); el.classList.toggle('cur', i === k); el.classList.toggle('back', i === k && back); });
+  [...$('tabs').querySelectorAll('a')].forEach((t, i) => { t.classList.toggle('on', i === k); t.setAttribute('aria-current', i === k ? 'step' : 'false'); });
+  document.querySelector('.work .body').scrollTop = 0;
+  if (!quiet) { const w = document.querySelector('.work'); if (w.getBoundingClientRect().top < 0) scrollTo({ top: scrollY + w.getBoundingClientRect().top - 14 }); }
+  history.replaceState(null, '', location.pathname + location.search + '#' + STEPS[k]);
+  // 模板缩略图在隐藏时量不到宽度，显示出来后重新按宽度缩放
+  if (STEPS[k] === 's-tpl') requestAnimationFrame(() => $('tpls').querySelectorAll('.th').forEach(th => th.style.setProperty('--k', th.clientWidth / 390)));
 }
+$('tabs').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); go(STEPS.indexOf(a.getAttribute('href').slice(1))); });
+document.querySelector('.work .body').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go); });
+{ const h = STEPS.indexOf(location.hash.slice(1)); if (h > 0) go(h, true); }
 window.__roadbook = { get html() { return html; }, get data() { return data; }, use(d) { media.pool = []; data = d; afterData(); }, file(n, b, ai) { return load(n, b, ai); }, get pool() { return media.pool; }, places() { return placesForDb(); } };
 RB.sideNav('new');
 checkAI();
