@@ -5,35 +5,74 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 路书生成器</title>
 <style>
-/* VOICE work tool for travel sales staff: quiet, clear, fast — no decoration for its own sake
-   IDEA an editor's proof desk on warm paper: source sheet in on the left, finished pocket roadbook out on the right
-   PICTURE the live phone preview, and real thumbnails of each template
-   COLOUR warm paper ground, ink-black actions, hairline rules instead of boxes; terracotta only for small accents
-   TYPE system PingFang/YaHei for work, Songti for the product name and page heading
-   LAYOUT laptop: form column left, sticky phone preview right; phone: stacked */
-:root{color-scheme:light dark;--bg:light-dark(#F6F4EF,#151412);--ink:light-dark(#1D1B18,#ECE8E1);--muted:light-dark(#77716A,#A39C92);--green:light-dark(#1D1B18,#ECE8E1);--leaf:light-dark(#EFECE5,#1E1C19);--chili:light-dark(#B5502A,#E58A63);--line:light-dark(#E1DBD1,#34302A);--field:light-dark(#FFFFFF,#1B1A17)}
+/* VOICE back-office work tool for travel sales staff: calm, dense, predictable — like the company's own approval console
+   LAYOUT app shell: left nav rail, centre work panel with a sticky action bar, right panel with the live phone preview
+   COLOUR cool grey ground, white panels with hairline borders, slate-black primary action, one blue accent for state
+   TYPE system sans only; numbers and status in small grey labels */
+:root{color-scheme:light dark;--bg:light-dark(#F3F4F6,#121315);--panel:light-dark(#FFFFFF,#1B1C1F);--ink:light-dark(#1F2329,#E8EAED);--muted:light-dark(#8A8F99,#9AA0A8);--line:light-dark(#E5E7EB,#2C2E33);--soft:light-dark(#F7F8FA,#222428);--leaf:var(--soft);--green:var(--ink);--chili:light-dark(#2F6BFF,#6C9BFF);--err:light-dark(#D93026,#FF7B72);--ok:light-dark(#1F9D55,#4CC384);--field:light-dark(#FFFFFF,#16171A);--pri:light-dark(#2B2F36,#E8EAED);--pri-ink:light-dark(#FFFFFF,#16171A)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-x:clip}
 a{color:inherit;text-underline-offset:3px}
-.top{position:relative;border-bottom:1px solid var(--line);padding:12px max(4vw,16px)}
-.top .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
-.brand{font:700 22px/1.2 "Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;margin:0;letter-spacing:.02em}
-.brand small{font:400 13px "PingFang SC","Microsoft YaHei",sans-serif;color:var(--muted);margin-left:8px}
-.top nav{display:flex;gap:22px;font-size:14px}.top nav a{color:var(--muted);text-decoration:none}.top nav a[aria-current]{color:var(--ink);font-weight:600}.top nav a:hover{color:var(--ink)}
-.top .ai{margin-left:auto}
-.grid{max-width:1240px;margin:0 auto;padding:36px max(4vw,16px) 64px;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:56px;align-items:start}
-.intro h1{font:700 34px/1.2 "Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;margin:0 0 6px}
-.intro p{color:var(--muted);margin:0 0 22px}
-.step{border-bottom:1px solid var(--line);padding:0 0 30px;margin-bottom:30px}
-.step:last-child{border-bottom:0}
-.step h2{font-size:12px;font-weight:400;letter-spacing:.18em;color:var(--muted);margin:0 0 14px}
-.drop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;cursor:pointer;border-radius:10px;padding:4px;margin:-4px}
-.drop b{display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600}
+.app{display:grid;grid-template-columns:224px minmax(0,1fr) 404px;gap:14px;padding:14px;min-height:100vh;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+/* 左侧导航 */
+.side{position:sticky;top:14px;height:calc(100vh - 28px);display:flex;flex-direction:column;padding:18px 12px}
+.logo{display:flex;align-items:center;gap:10px;padding:0 8px 18px;font-weight:700;font-size:16px}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--pri);color:var(--pri-ink);display:grid;place-items:center;font-size:15px;font-weight:700;line-height:1;font-style:normal}
+.side h3{font-size:12px;font-weight:400;color:var(--muted);margin:16px 10px 6px}
+.side a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px}
+.side a:hover{background:var(--soft)}
+.side a[aria-current]{background:var(--soft);font-weight:600;box-shadow:inset 0 0 0 1px var(--line)}
+.side a svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;color:var(--muted)}
+.side a[aria-current] svg{color:var(--ink)}
+.side a small{margin-left:auto;font-size:12px;color:var(--muted)}
+.side .foot{margin-top:auto;border-top:1px solid var(--line);padding:12px 8px 0}
+.ai{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px;color:var(--muted)}
+.ai i{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.ai.on i{background:var(--ok)}
+.ai.off i{background:#D99A1E}
+.ai b{font-weight:400;color:var(--ink);flex:1}
+.ai small{display:none}
+.ai.off:hover small,.ai.off:focus-within small{display:block;position:absolute;left:0;bottom:calc(100% + 8px);width:300px;z-index:5;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.5;color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.ai button{min-height:26px;font-size:12px;padding:0 10px}
+/* 中间工作区 */
+.work{min-height:calc(100vh - 28px)}
+.bar{position:sticky;top:0;z-index:4;background:var(--panel);border-bottom:1px solid var(--line);border-radius:12px 12px 0 0;padding:14px 22px 0}
+.bar .t{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.bar h1{font-size:18px;margin:0;font-weight:700}
+.bar .acts{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar .acts .lk{border:0;background:none;color:var(--muted);padding:0 6px;min-height:32px}
+.bar .acts .lk:hover{color:var(--ink)}
+.tabs{display:flex;gap:4px;margin-top:12px;overflow-x:auto}
+.tabs a{display:flex;align-items:center;gap:6px;padding:8px 12px 10px;font-size:14px;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs a b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--soft);font-size:11px;font-weight:600;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.tabs a:hover{color:var(--ink)}
+.tabs a.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+.tabs a.on b{background:var(--pri);color:var(--pri-ink);box-shadow:none}
+.status{font-size:13px;color:var(--muted);margin:0 -22px;padding:8px 22px;border-top:1px solid var(--line);background:var(--soft);min-height:38px}
+.status:empty{display:none}
+.status.err{color:var(--err)}
+.body{padding:18px 22px 28px}
+#imgStatus{margin:0 0 10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.step{scroll-margin-top:130px;border:1px solid var(--line);border-radius:10px;padding:16px 18px 18px;margin-bottom:16px}
+.step h2{display:flex;align-items:baseline;gap:10px;font-size:15px;font-weight:600;letter-spacing:0;color:var(--ink);margin:0 0 14px}
+.step h2 small{font-size:12.5px;font-weight:400;color:var(--muted)}
+.drop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;cursor:pointer;border:1px dashed var(--line);background:var(--soft);border-radius:10px;padding:16px}
+.drop b{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:8px;background:var(--pri);color:var(--pri-ink);font-weight:600}
 .drop small{color:var(--muted);font-size:13px}
-.drop.over{outline:2px dashed var(--chili);outline-offset:4px}
+.drop.over{outline:2px solid var(--chili);outline-offset:2px}
 #file{position:absolute;width:1px;height:1px;opacity:0}
+/* 右侧预览 */
+.preview{position:sticky;top:14px;height:calc(100vh - 28px);display:flex;flex-direction:column;padding:14px 16px 16px}
+.preview .lab{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.preview .lab b{font-size:15px}
+.preview .lab span{margin-left:auto;font-size:12px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.preview .lab span:empty{display:none}
+.phone{flex:1;min-height:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff}
+.phone iframe{width:100%;height:100%;border:0;display:block}
+.preview p{font-size:12px;color:var(--muted);text-align:center;margin:8px 0 0}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
 .samples{gap:4px 14px;font-size:14px}
 .samples button{border:0;background:none;padding:0;min-height:0;text-decoration:underline;text-underline-offset:3px;font-size:14px}
@@ -43,15 +82,15 @@ button:hover{border-color:var(--ink)}
 button.primary{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
 button:disabled{opacity:.55;cursor:default}
 button:focus-visible,input:focus-visible,textarea:focus-visible,.drop:focus-within{outline:2px solid var(--chili);outline-offset:2px}
-.ai{position:relative;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
-.ai i{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
-.ai.on i{background:#3A9A5B}
-.ai.off i{background:#D99A1E}
-.ai b{font-weight:400;color:var(--ink)}
-.ai small{display:none}
-.ai.off:hover small,.ai.off:focus-within small{display:block;position:absolute;right:0;top:calc(100% + 8px);width:320px;z-index:3;max-width:360px;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.08)}
-.ai button{min-height:28px;font-size:12.5px;padding:0 10px}
-.status{font-size:14px;color:var(--muted);margin-top:12px;min-height:1.5em}
+
+
+
+
+
+
+
+
+
 .status.busy::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;border:2px solid var(--line);border-top-color:var(--chili);border-radius:50%;vertical-align:-1px;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.status.busy::before{animation:none}}
@@ -93,11 +132,11 @@ textarea{resize:vertical;line-height:1.55}
 .pal .sw{width:30px;height:30px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
 .pal .sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
 @media(max-width:700px){.tpls{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.preview{position:sticky;top:20px}
-.preview .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;letter-spacing:.18em;color:var(--muted);margin-bottom:12px}
-.phone{border:1px solid var(--line);border-radius:28px;overflow:hidden;height:min(780px,calc(100vh - 130px));background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05),0 20px 50px rgba(40,30,20,.12)}
+
+
+
 .phone iframe{width:100%;height:100%;border:0;display:block}
-.preview p{font-size:12.5px;color:var(--muted);text-align:center;margin:10px 0 0}
+
 .empty{color:var(--muted);font-size:14px}
 .pub{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
 .pub b{display:block;margin-bottom:8px}
@@ -116,59 +155,92 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none}
 .poolpick button{padding:0;width:88px;height:58px;border-radius:6px;overflow:hidden}
 .poolpick img{width:100%;height:100%;object-fit:cover;display:block}
 #imgStatus:empty{display:none}
-@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr);gap:28px}.preview{position:static}.phone{height:640px;max-width:420px;margin:0 auto}.top .ai{margin-left:0}}
+
+
+button,.dl{font:inherit;font-size:13.5px;min-height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--muted)}
+button.primary{background:var(--pri);border-color:var(--pri);color:var(--pri-ink);font-weight:600}
+.daybox .dt b{font:600 15px/1 inherit;color:var(--muted)}
+.tpl .th{border-radius:8px}
+.tpl[aria-pressed=true] .th{outline:2px solid var(--chili);outline-offset:2px}
+.found span{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:0 8px}.found span::before{content:none}
+.samples button:hover{color:var(--chili)}
+.empty{color:var(--muted);font-size:13.5px}
+.tpls{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.tpl .th{height:210px}
+.tpl .k{display:inline-block;margin-top:10px;font-style:normal;font-size:11.5px;line-height:18px;padding:0 7px;border-radius:4px;color:var(--chili);background:color-mix(in srgb,var(--chili) 10%,transparent)}
+.tpl .k-poster{color:light-dark(#B25E09,#F0A35E);background:light-dark(#FDF1E4,#3A2A1A)}.tpl .k-sheet{color:light-dark(#1F7A4D,#5FD097);background:light-dark(#E8F6EE,#183026)}
+.tpl b{margin-top:4px}
+.tpl{align-self:start}
+@media(max-width:1280px){.tpls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1280px){.app{grid-template-columns:200px minmax(0,1fr) 360px}}
+@media(max-width:1180px){.app{grid-template-columns:60px minmax(0,1fr) 340px;gap:10px;padding:10px}.side{padding:14px 8px;top:10px;height:calc(100vh - 20px)}.logo{font-size:0;padding:0 0 14px;justify-content:center}.side h3{font-size:0;margin:10px 0;border-top:1px solid var(--line)}.side a{font-size:0;justify-content:center;padding:10px 0}.side a small{display:none}.side a svg{width:18px;height:18px}.side .foot{padding:12px 0 0}.ai{justify-content:center}.ai b,.ai button{display:none}.ai i{width:10px;height:10px}.ai.off:hover small,.ai.off:focus-within small{left:0}.preview{top:10px;height:calc(100vh - 20px)}.tpls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr);padding:8px;gap:8px}.preview{position:static;height:auto}.phone{height:640px;max-width:420px;margin:0 auto;flex:none;width:100%}.bar{position:static}.body{padding:14px}.bar .acts{margin-left:0}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><div class="brand">路书<small>生成器</small></div>
-<nav aria-label="页面"><a href="./" aria-current="page">新建路书</a><a href="uae-7d-ai/">示例路书</a><a href="library.html">景点库</a></nav>
-<div class="ai" id="aiBox"><i id="aiDot"></i><b id="aiTitle">正在检查 AI…</b><small id="aiHint"></small><button type="button" id="aiRecheck">重新检查</button></div></div></header>
+<div class="app">
+<nav class="side card" aria-label="页面">
+  <div class="logo"><i>路</i>路书工作台</div>
+  <h3>工作区</h3>
+  <a href="./" aria-current="page" title="新建路书"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>新建路书</a>
+  <a href="library.html" title="景点库"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v14H4zM14 5h6v14h-6z"/></svg>景点库</a>
+  <h3>示例</h3>
+  <a href="uae-7d-ai/" title="阿联酋 7 日"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg>阿联酋 7 日<small>AI 版</small></a>
+  <a href="istanbul-3d-ai/" title="伊斯坦布尔 3 日"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg>伊斯坦布尔 3 日</a>
+  <a href="dali-lijiang-5d-ai/" title="大理丽江 5 日"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg>大理丽江 5 日</a>
+  <a href="xian-3d/" title="西安 3 日"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg>西安 3 日<small>PDF</small></a>
+  <div class="foot"><div class="ai" id="aiBox" tabindex="0"><i id="aiDot"></i><b id="aiTitle">正在检查 AI…</b><small id="aiHint"></small><button type="button" id="aiRecheck">重新检查</button></div></div>
+</nav>
 
-<div class="grid">
-  <main>
-    <div class="intro"><h1>把行程单变成客人手机上的路书</h1><p>上传 Word 或 PDF 行程单，AI 整理好每天的安排、航班、导航和须知，核对后一键发布。</p></div>
-    <div class="step">
-      <h2>行程单</h2>
-      <label class="drop" id="drop" for="file"><b>上传行程单</b><small>Word（推荐，识别更准）、PDF、TXT，也可以把文件拖到这里</small></label>
+<main class="work card">
+  <div class="bar">
+    <div class="t"><h1>新建路书</h1>
+      <div class="acts"><button type="button" class="lk" id="openNew">新窗口打开</button><button type="button" class="lk" id="download">下载 HTML</button><button type="button" id="printPdf" hidden>打印 / 存为 PDF</button><button type="button" id="savePng" hidden>保存为图片</button><button type="button" class="primary" id="publish">发布并生成网址</button></div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="步骤"><a href="#s-in" class="on"><b>1</b>导入行程</a><a href="#s-tpl"><b>2</b>选择模板</a><a href="#edit"><b>3</b>核对信息</a><a href="#s-pub"><b>4</b>发布</a></nav>
+    <div class="status" id="status" role="status"></div>
+  </div>
+  <div class="body">
+    <section class="step" id="s-in">
+      <h2>导入行程<small>Word（推荐，识别更准）、PDF、TXT</small></h2>
+      <label class="drop" id="drop" for="file"><b>上传行程单</b><small>也可以把文件拖到这里</small></label>
       <input type="file" id="file" accept=".docx,.pdf,.txt">
       <div class="row samples"><span class="empty">没有资料？看示例：</span><button type="button" id="sUae">阿联酋 5 晚 7 日</button><button type="button" id="sWord">大理丽江 5 日</button><button type="button" id="sPdf">西安 3 日（PDF）</button></div>
       <div class="row"><button type="button" class="primary" id="aiRedo" hidden>用 AI 重新整理当前资料</button></div>
       <details id="pasteBox"><summary>或者直接粘贴行程文字</summary><textarea id="paste" rows="8" placeholder="第一天 抵达成都&#10;14:00 机场接机，入住春熙路示例酒店&#10;……"></textarea><div class="row"><button type="button" id="parseBtn">解析这段文字</button></div></details>
-      <div class="status" id="status" role="status"></div>
-    </div>
+    </section>
 
-    <div class="step">
-      <h2>选择模板</h2>
+    <section class="step" id="s-tpl">
+      <h2>选择模板<small>内容一样，只换样子和用途，选好的模板会一起发布</small></h2>
       <div class="tpls" id="tpls" role="group" aria-label="路书模板"></div>
-      <p class="hint">内容都一样，只换样子和用途。选好的模板会一起发布。宣传长图和行程单里没有按钮。</p>
       <div class="pal" id="pal" hidden><span>主色（从封面照片里取的，点一下换）</span><span class="sws" id="palSw" role="group" aria-label="主色"></span></div>
-    </div>
+    </section>
 
-<div class="step" id="edit">
-      <h2>核对信息</h2>
+    <section class="step" id="edit">
+      <h2>核对信息<small>识别出的标题、日期、每日行程和地点，可以直接修改</small></h2>
       <div class="status" id="imgStatus" role="status"></div>
       <input type="file" id="imgFile" accept="image/*" hidden>
-      <div id="form"><p class="empty">导入资料后，这里会出现识别出的标题、日期、每日行程和地点，可以直接修改。</p></div>
-    </div>
+      <div id="form"><p class="empty">导入资料后，这里会出现识别出的内容。</p></div>
+    </section>
 
-    <div class="step">
+    <section class="step" id="s-pub">
       <h2>发布</h2>
-      <div class="row" style="margin-top:0"><button type="button" class="primary" id="publish">发布并生成网址</button><button type="button" id="savePng" hidden>保存为图片</button><button type="button" id="printPdf" hidden>打印 / 存为 PDF</button><button type="button" id="download">下载 HTML 文件</button><button type="button" id="openNew">新窗口打开</button></div>
       <div class="pub" id="pubBox" hidden>
         <b id="pubState">已发布</b>
         <div class="pubrow"><input id="pubUrl" readonly aria-label="路书网址"><button type="button" id="pubCopy">复制网址</button><a class="dl" id="pubOpen" target="_blank" rel="noopener">打开</a></div>
         <small id="pubHint"></small>
       </div>
-      <p class="hint">一键发布需要先启动 AI 助手。发布后的网址<b>任何人都能打开</b>，不要发布含客户个人信息或公司敏感内容的路书。也可以下载 .html 文件直接用微信发送。宣传长图可以「保存为图片」发朋友圈；行程单可以「打印 / 存为 PDF」，在打印窗口里把打印机选成「另存为 PDF」就能存成文件。</p>
-      <p class="hint">已生成的示例路书：<a href="uae-7d-ai/"><b>北京EK悦享阿联酋 5 晚 7 日 · 真实行程 AI 版</b></a> · <a href="istanbul-3d-ai/">伊斯坦布尔 3 日 · 出境 AI 版</a> · <a href="dali-lijiang-5d-ai/">大理丽江 5 日 · AI 版</a> · <a href="dali-lijiang-5d/">大理丽江 5 日 · 规则版（来自 Word）</a> · <a href="xian-3d/">西安 3 日（来自 PDF）</a> · <a href="chengdu-4d/">成都 4 日（设计样稿）</a></p>
-    </div>
-  </main>
+      <p class="hint">点右上角「发布并生成网址」。一键发布需要先启动 AI 助手。发布后的网址<b>任何人都能打开</b>，不要发布含客户个人信息或公司敏感内容的路书。</p>
+      <p class="hint">也可以「下载 HTML」直接用微信发送。宣传长图可以「保存为图片」发朋友圈；行程单可以「打印 / 存为 PDF」，在打印窗口里把打印机选成「另存为 PDF」就能存成文件。</p>
+    </section>
+  </div>
+</main>
 
-  <aside class="preview" aria-label="路书预览">
-    <div class="lab"><span>客人看到的样子</span><span id="tplName"></span></div>
-    <div class="phone"><iframe id="frame" title="路书预览"></iframe></div>
-    <p>左边改动会实时更新到预览</p>
-  </aside>
+<aside class="preview card" aria-label="路书预览">
+  <div class="lab"><b>客人看到的样子</b><span id="tplName"></span></div>
+  <div class="phone"><iframe id="frame" title="路书预览"></iframe></div>
+  <p>左边改动会实时更新到预览</p>
+</aside>
 </div>
 
 <script src="vendor/mammoth.browser.min.js"></script>
@@ -785,9 +857,9 @@ function tplOf() {
 function drawTpls() {
   const box = $('tpls'); if (!data || !window.Roadbook || !Roadbook.templates) return;
   data.template = tplOf();
-  const btn = t => '<button type="button" class="tpl" data-t="' + t.key + '" aria-pressed="false"><span class="th"><iframe tabindex="-1" aria-hidden="true" title="" scrolling="no"></iframe></span><b>' + esc(t.name) + '</b><small>' + esc(t.desc) + '</small></button>';
+  const btn = t => '<button type="button" class="tpl" data-t="' + t.key + '" aria-pressed="false"><span class="th"><iframe tabindex="-1" aria-hidden="true" title="" scrolling="no"></iframe></span><em class="k k-' + t.kind + '">' + esc(((Roadbook.kinds || []).find(g => g.key === t.kind) || {}).name || '') + '</em><b>' + esc(t.name) + '</b><small>' + esc(t.desc) + '</small></button>';
   // 按用途分组：手机导航 / 宣传长图 / 行程单
-  if (!box.children.length) box.innerHTML = (Roadbook.kinds || [{ key: '' }]).map(g => '<div class="tgh"><b>' + esc(g.name || '') + '</b><span>' + esc(g.desc || '') + '</span></div>' + Roadbook.templates.filter(t => !g.key || t.kind === g.key).map(btn).join('')).join('');
+  if (!box.children.length) box.innerHTML = (Roadbook.kinds || [{ key: '' }]).map(g => Roadbook.templates.filter(t => !g.key || t.kind === g.key).map(btn).join('')).join('');
   box.querySelectorAll('.tpl').forEach(b => {
     const k = b.dataset.t, th = b.querySelector('.th');
     b.setAttribute('aria-pressed', String(k === data.template));
@@ -1028,6 +1100,12 @@ $('pubCopy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('pubUrl').value); $('pubCopy').textContent = '已复制'; setTimeout(() => $('pubCopy').textContent = '复制网址', 1500); }
   catch (e) { $('pubUrl').select(); say('请按 Ctrl+C 复制网址。'); }
 });
+{
+  const tabs = [...$('tabs').querySelectorAll('a')];
+  const secs = tabs.map(t => document.querySelector(t.getAttribute('href')));
+  const mark = () => { let k = 0; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 200) k = i; }); if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) k = secs.length - 1; tabs.forEach((t, i) => t.classList.toggle('on', i === k)); };
+  addEventListener('scroll', mark, { passive: true }); mark();
+}
 window.__roadbook = { get html() { return html; }, get data() { return data; }, use(d) { media.pool = []; data = d; afterData(); }, file(n, b, ai) { return load(n, b, ai); }, get pool() { return media.pool; }, places() { return placesForDb(); } };
 checkAI();
 demo();
