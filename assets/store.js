@@ -21,11 +21,16 @@
   ];
   function sideNav(cur) {
     var el = document.getElementById('sideNav'); if (!el) return;
+    var link = function (a) {
+      return '<a href="' + a[1] + '" title="' + a[2] + '"' + (a[0] && a[0] === cur ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + a[3] + '</svg>' + a[2] + (a[4] ? '<small>' + a[4] + '</small>' : '') + '</a>';
+    };
     el.innerHTML = NAV.map(function (g) {
-      return '<h3>' + g[0] + '</h3>' + g[1].map(function (a) {
-        return '<a href="' + a[1] + '" title="' + a[2] + '"' + (a[0] && a[0] === cur ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + a[3] + '</svg>' + a[2] + (a[4] ? '<small>' + a[4] + '</small>' : '') + '</a>';
-      }).join('');
+      // 示例默认收起，点标题展开；展开状态记在这台电脑上
+      if (g[0] === '示例') return '<details class="fold" id="navFold"' + (localStorage.getItem('roadbook.navSamples') === '1' ? ' open' : '') + '><summary><h3>' + g[0] + '</h3></summary>' + g[1].map(link).join('') + '</details>';
+      return '<h3>' + g[0] + '</h3>' + g[1].map(link).join('');
     }).join('');
+    var f = document.getElementById('navFold');
+    if (f) f.addEventListener('toggle', function () { localStorage.setItem('roadbook.navSamples', f.open ? '1' : '0'); });
   }
 
   // ---------- 我的路书：存在浏览器的 IndexedDB 里 ----------
