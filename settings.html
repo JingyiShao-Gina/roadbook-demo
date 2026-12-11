@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>公司设置 · 路书工作台</title>
+<link rel="stylesheet" href="assets/console.css?v=20261211">
+<style>
+.ai::before{display:none}
+.sec{border:1px solid var(--line);border-radius:10px;padding:16px 18px 18px;margin:16px 0}
+.sec h2{font-size:15px;margin:0 0 4px}
+.sec>p{font-size:12.5px;color:var(--muted);margin:0 0 14px}
+.f{display:grid;gap:4px;margin-top:12px}
+.f label{font-size:12.5px;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 16px}
+textarea{resize:vertical;line-height:1.55}
+.logo-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.logo-box{width:160px;height:64px;border:1px dashed var(--line);border-radius:8px;display:grid;place-items:center;background:var(--soft);color:var(--muted);font-size:12px;overflow:hidden}
+.logo-box img{max-width:100%;max-height:100%;object-fit:contain}
+.chk{display:flex;align-items:flex-start;gap:10px;font-size:14px}.chk input{width:18px;height:18px;margin-top:2px}
+.chk small{display:block;color:var(--muted);font-size:12.5px}
+.savebar{display:flex;align-items:center;gap:12px}
+#msg{font-size:13px;color:var(--ok)}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="side pnl" aria-label="页面">
+  <div class="logo"><i>路</i>路书工作台</div>
+  <div id="sideNav"></div>
+  <div class="foot"><span class="ai">设置只保存在这台电脑</span></div>
+</nav>
+
+<main class="work pnl">
+  <div class="bar" style="padding-bottom:14px">
+    <div class="t"><h1>公司设置</h1><div class="savebar" style="margin-left:auto"><span id="msg" role="status"></span><button type="button" class="primary" id="save">保存设置</button></div></div>
+  </div>
+  <div class="body">
+    <section class="sec">
+      <h2>公司信息</h2>
+      <p>新导入的行程会自动用上这里的公司名称、logo 和客服电话。已经做好的路书不会变，打开后改一下旅行社名称就行。</p>
+      <div class="two">
+        <div class="f"><label for="org">公司名称（显示在路书封面和行程单抬头）</label><input id="org" placeholder="例如 北京领航国际旅游"></div>
+        <div class="f"><label for="tel">客服电话（路书里会多一个「客服」联系人，客人可以一键拨打）</label><input id="tel" inputmode="tel" placeholder="例如 400-000-0000"></div>
+      </div>
+      <div class="f"><label>公司 logo（建议横版、透明底 PNG）</label>
+        <div class="logo-row"><div class="logo-box" id="logoBox">还没有 logo</div><button type="button" id="logoUp">上传 logo</button><button type="button" id="logoDel">去掉 logo</button></div>
+        <input type="file" id="logoFile" accept="image/*" hidden>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>默认内容</h2>
+      <p>行程单里没写这些内容时，自动填上这里的默认文字。一行一项。</p>
+      <div class="two">
+        <div class="f"><label for="include">费用包含</label><textarea id="include" rows="6"></textarea></div>
+        <div class="f"><label for="exclude">费用不含</label><textarea id="exclude" rows="6"></textarea></div>
+      </div>
+      <div class="f"><label for="notes">出行提示</label><textarea id="notes" rows="5"></textarea></div>
+      <div class="f"><label for="terms">公司条款（行程单里没有条款时使用；留空就用系统自带的条款）</label><textarea id="terms" rows="10"></textarea>
+        <div><button type="button" id="termsSys">填入系统自带的条款</button></div></div>
+    </section>
+
+    <section class="sec">
+      <h2>审核</h2>
+      <label class="chk"><input type="checkbox" id="requireReview"><span>发布前必须审核<small>打开后，业务员要先「提交审核」，审核人在「我的路书」里点「审核通过」后才能发布。审核后又改了内容，要重新审核。</small></span></label>
+    </section>
+  </div>
+</main>
+
+<aside class="right pnl" aria-label="说明">
+  <h3>说明</h3>
+  <p class="stat">设置保存在这台电脑的浏览器里。每台做路书的电脑都要设置一次；也可以在一台电脑上设好后点「导出设置」，在别的电脑上「导入设置」。</p>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"><button type="button" id="ex">导出设置</button><button type="button" id="im">导入设置</button></div>
+  <input type="file" id="imFile" accept=".json" hidden>
+  <p class="help">logo 会放进发布的路书里，任何拿到网址的人都能看到，这是正常的公司宣传信息。不要在这里填写员工个人手机号以外的敏感信息。</p>
+</aside>
+</div>
+<script src="assets/store.js?v=20261211"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+RB.sideNav('settings');
+const KEYS = ['org', 'tel', 'include', 'exclude', 'notes', 'terms'];
+let s = RB.settings();
+function fill() {
+  KEYS.forEach(k => { $(k).value = s[k] || ''; });
+  $('requireReview').checked = !!s.requireReview;
+  $('logoBox').innerHTML = s.logo ? '<img src="' + s.logo + '" alt="公司 logo">' : '还没有 logo';
+}
+fill();
+const changed = () => { $('msg').textContent = ''; };
+document.querySelector('main').addEventListener('input', changed);
+$('save').addEventListener('click', () => {
+  KEYS.forEach(k => { s[k] = $(k).value.trim(); });
+  s.requireReview = $('requireReview').checked;
+  try { RB.saveSettings(s); $('msg').textContent = '已保存，新导入的行程会用上这些设置'; }
+  catch (e) { $('msg').textContent = '保存失败：' + (e.message || e) + '（logo 图片可能太大，换一张小一点的）'; }
+});
+$('logoUp').addEventListener('click', () => $('logoFile').click());
+$('logoFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const url = URL.createObjectURL(f), im = new Image();
+  await new Promise(ok => { im.onload = ok; im.onerror = ok; im.src = url; });
+  URL.revokeObjectURL(url);
+  if (!im.naturalWidth) { alert('这张图片打不开，请换一张 PNG 或 JPG。'); return; }
+  // 缩到 120 像素高，存成 PNG（保留透明底）
+  const k = Math.min(1, 120 / im.naturalHeight, 480 / im.naturalWidth), c = document.createElement('canvas');
+  c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+  c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+  s.logo = c.toDataURL('image/png'); fill(); changed(); $('msg').textContent = '记得点「保存设置」';
+});
+$('logoDel').addEventListener('click', () => { delete s.logo; fill(); $('msg').textContent = '记得点「保存设置」'; });
+$('termsSys').addEventListener('click', async () => {
+  try { const r = await fetch('assets/terms-default.txt', { cache: 'no-store' }); $('terms').value = (await r.text()).trim(); changed(); } catch (e) { alert('读取失败'); }
+});
+$('ex').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ kind: 'roadbook-settings', settings: RB.settings() })], { type: 'application/json' }));
+  a.download = '路书公司设置.json'; document.body.appendChild(a); a.click(); a.remove();
+});
+$('im').addEventListener('click', () => $('imFile').click());
+$('imFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { const j = JSON.parse(await f.text()); if (j.kind !== 'roadbook-settings') throw new Error('这不是路书设置文件'); s = j.settings || {}; RB.saveSettings(s); fill(); $('msg').textContent = '已导入并保存'; }
+  catch (err) { alert('导入失败：' + err.message); }
+});
+}
+</script>
+</body>
+</html>

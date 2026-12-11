@@ -259,7 +259,7 @@
     '*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}' +
     'body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-x:clip;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}' +
     '.wrap{max-width:640px;margin:0 auto}h1,h2,h3{font-family:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;letter-spacing:-.01em;margin:0}a{color:inherit}' +
-    '.cover{background:var(--green);color:#fff}.cover .in{padding:30px 20px 0}.org{font-size:14px;opacity:.85}.label{font-size:13px;letter-spacing:.2em;opacity:.8;margin-top:18px}' +
+    '.cover{background:var(--green);color:#fff}.cover .in{padding:30px 20px 0}.org{font-size:14px;opacity:.85}.lgc{display:inline-block;height:26px;width:auto;max-width:110px;object-fit:contain;vertical-align:middle;margin-right:8px;background:#fff;border-radius:4px;padding:2px 4px}.label{font-size:13px;letter-spacing:.2em;opacity:.8;margin-top:18px}' +
     '.cover h1{font-size:clamp(32px,8.5vw,46px);line-height:1.15;margin-top:6px;text-wrap:balance;font-weight:600}.meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:15px}.meta b{font-weight:600}' +
     '.band{display:block;width:100%;height:24px;background:var(--leaf)}.stops{display:flex;flex-wrap:wrap;gap:6px;padding:18px 20px 24px}.stops span{font-size:13px;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 10px;white-space:nowrap}' +
     '.dnav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;padding:8px 16px;scrollbar-width:none}.dnav a{display:inline-block;padding:4px 12px;margin-right:6px;border-radius:999px;background:var(--leaf);font-size:14px;text-decoration:none}section{padding:28px 20px 8px;scroll-margin-top:52px}h2{font-size:26px;line-height:1.15;margin-bottom:14px}.overview{display:grid;gap:10px}' +
@@ -472,8 +472,17 @@
     return out.length ? '<p class="credits">图片来源（维基共享资源）：' + out.join('；') + '</p>' : '';
   }
   function altPage(data, cls, style, body) {
-    return '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>' + esc(data.title || '行程') + '</title><style>' + style + '</style></head><body class="t-' + cls + '">' + body + '</body></html>';
+    return '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>' + esc(data.title || '行程') + '</title><style>' + style + COMMON_CSS + '</style></head><body class="t-' + cls + '">' + body + '</body></html>';
   }
+  // 公司 logo（公司设置里上传的图片）
+  function logo(data, cls) { return data.logo && /^data:image\//.test(data.logo) ? '<img class="lg' + (cls ? ' ' + cls : '') + '" src="' + data.logo + '" alt="">' : ''; }
+  // 发布后的网址二维码：生成器页面里有 qrcode 库时才画，画成内嵌 SVG
+  function qrSvg(url) {
+    if (!url || typeof global.qrcode !== 'function') return '';
+    try { var q = global.qrcode(0, 'M'); q.addData(url); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) { return ''; }
+  }
+  function qrBlock(data, cap) { var g = qrSvg(data.pubUrl); return g ? '<figure class="qr">' + g + '<figcaption>' + esc(cap || '扫码在手机上看完整行程') + '</figcaption></figure>' : ''; }
+  var COMMON_CSS = '.lg{display:inline-block;height:28px;width:auto;max-width:120px;object-fit:contain;vertical-align:middle;margin-right:8px}.qr{display:flex;align-items:center;gap:12px;margin:18px auto 0;width:max-content;max-width:100%}.qr svg{width:104px;height:104px;background:#fff;padding:4px;border-radius:6px;flex:none}.qr figcaption{font-size:13px;line-height:1.5;opacity:.8;max-width:9em;text-align:left}@media print{.qr svg{width:30mm;height:30mm}}';
   function spans(arr) { return arr.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('<wbr>'); }
   function accentOf(data, l, fb) { var p = data.palette, c = p && p.cands && (p.cands[p.pick || 0] || p.cands[0]); return c ? hsl(c[0], 0.55, l) : fb; }
   function phoneText(data) { return (data.contacts || []).filter(function (c) { return c && c.tel; }).map(function (c) { return esc(uniqJoin([c.role, c.name]).replace(', ', ' ') + ' ' + c.tel); }).join('　'); }
@@ -482,7 +491,7 @@
   var ALT = {
     film: function (data, c) {
       var ds = altDays(data), cv = okImg(data.cover) ? data.cover : ds.map(function (d) { return d.pics[0]; }).filter(Boolean)[0];
-      var body = '<header class="cv">' + (cv ? '<img src="' + esc(cv.src) + '" alt="">' : '') + '<div class="org"><span>' + esc(data.org || '') + '</span><span>' + esc(c.dn) + '</span></div>' +
+      var body = '<header class="cv">' + (cv ? '<img src="' + esc(cv.src) + '" alt="">' : '') + '<div class="org"><span>' + logo(data) + esc(data.org || '') + '</span><span>' + esc(c.dn) + '</span></div>' +
         '<div class="t"><div class="k">' + esc(c.label || 'TRAVEL') + '</div><h1>' + esc(data.title || '') + '</h1><div class="m">' + esc([c.range, data.pax ? data.pax + '人' : ''].filter(Boolean).join('　')) + '</div></div></header><main class="wrap">' +
         (c.stops.length ? '<p class="route">' + spans(c.stops.slice(0, 10)) + '</p>' : '') +
         ds.map(function (d, i) {
@@ -492,14 +501,14 @@
             (d.pics.length > 2 ? '<div class="sm">' + d.pics.slice(1, 3).map(function (x) { return '<img src="' + esc(x.src) + '" alt="' + esc(x.name) + '" loading="lazy">'; }).join('') + '</div>' : '') + '</section>';
         }).join('') +
         '<section class="inc">' + incList(data, '费用包含') + '</section>' +
-        '<section class="end"><b>' + esc(c.dn) + '</b><p>' + esc(data.org || '') + '</p>' + (phoneText(data) ? '<p>咨询　' + phoneText(data) + '</p>' : '') + '</section>' +
+        '<section class="end"><b>' + esc(c.dn) + '</b><p>' + esc(data.org || '') + '</p>' + (phoneText(data) ? '<p>咨询　' + phoneText(data) + '</p>' : '') + qrBlock(data) + '</section>' +
         credits([cv].concat([].concat.apply([], ds.map(function (d) { return d.pics.slice(0, 3); })))) + '</main>';
       return altPage(data, 'film', FILM_CSS.replace(/ACC/g, accentOf(data, 0.62, '#d9a75f')), body);
     },
     note: function (data, c) {
       var ds = altDays(data), cv = okImg(data.cover) ? data.cover : ds.map(function (d) { return d.pics[0]; }).filter(Boolean)[0];
       var pol = function (x, cls) { return '<figure class="pol' + (cls ? ' ' + cls : '') + '"><img src="' + esc(x.src) + '" alt="' + esc(x.name || '') + '" loading="lazy"><figcaption>' + esc(x.name || '') + '</figcaption></figure>'; };
-      var body = '<div class="wrap"><div class="top"><span>' + esc(data.org || '') + '</span><span>' + esc(c.label || '') + '</span></div>' +
+      var body = '<div class="wrap"><div class="top"><span>' + logo(data) + esc(data.org || '') + '</span><span>' + esc(c.label || '') + '</span></div>' +
         (cv ? pol({ src: cv.src, name: c.label || data.title }, 'cvp') : '') +
         '<h1><span class="hl">' + esc(data.title || '') + '</span></h1>' +
         '<div class="stamp"><b>' + esc(c.dn) + '</b>' + (c.range ? '<span>' + esc(c.range.replace(/（.*$/, '')) + '</span>' : '') + '</div>' +
@@ -512,7 +521,7 @@
             (d.blurb ? '<p class="bl">' + esc(clip(d.blurb, 80)) + '</p>' : '') + (food.length ? '<div class="food">' + esc(food.join('　')) + '</div>' : '') + '</section>';
         }).join('') +
         (data.include.length ? '<section class="inc">' + incList(data, '这趟包含') + '</section>' : '') +
-        '<div class="end">' + esc(data.org || '') + (phoneText(data) ? '<small>' + phoneText(data) + '</small>' : '') + '</div>' +
+        '<div class="end">' + esc(data.org || '') + (phoneText(data) ? '<small>' + phoneText(data) + '</small>' : '') + qrBlock(data) + '</div>' +
         credits([cv].concat([].concat.apply([], ds.map(function (d) { return d.pics.slice(0, 2); })))) + '</div>';
       return altPage(data, 'note', NOTE_CSS.replace(/TAPE/g, accentOf(data, 0.8, '#f3d27a')), body);
     },
@@ -527,7 +536,7 @@
             (d.places.length ? '<p class="pl">' + spans(d.places.slice(0, 5)) + '</p>' : '') + (d.blurb ? '<p class="bl">' + esc(clip(d.blurb, 90)) + '</p>' : '') + '</div></section>';
         }).join('') +
         (data.include.length ? '<section class="inc">' + incList(data, '费用包含') + '</section>' : '') +
-        '<div class="end">' + (data.org ? '<span class="seal">' + esc(data.org) + '</span>' : '') + (phoneText(data) ? '<p>' + phoneText(data) + '</p>' : '') + '</div>' +
+        '<div class="end">' + (data.org ? '<span class="seal">' + esc(data.org) + '</span>' : '') + (phoneText(data) ? '<p>' + phoneText(data) + '</p>' : '') + qrBlock(data) + '</div>' +
         credits([cv].concat(ds.map(function (d) { return d.pics[0]; }))) + '</div>';
       return altPage(data, 'ink', INK_CSS, body);
     },
@@ -544,14 +553,14 @@
           (its.length ? '<ol>' + its.map(function (it) { return '<li>' + (it.t ? esc(it.t) + '　' : '') + esc(it.w) + '</li>'; }).join('') + '</ol>' : '') +
           '<div class="mh">' + ml.join('　') + (d.hotel ? '<br>住宿：' + esc(d.hotel) : '') + '</div></td><td class="ml">' + (ml.join('<br>') || '—') + '</td><td class="ht">' + (d.hotel ? esc(d.hotel) : '—') + '</td></tr>';
       }).join('');
-      var body = '<div class="doc"><div class="hd"><span class="org">' + esc(data.org || '') + '</span><span class="ty">行程单</span></div>' +
+      var body = '<div class="doc"><div class="hd"><span class="org">' + logo(data) + esc(data.org || '') + '</span><span class="ty">行程单</span></div>' +
         '<h1>' + esc(data.title || '') + '</h1><table class="info">' + info.map(function (r) { return '<tr><th>' + r[0] + '</th><td>' + esc(r[1]) + '</td></tr>'; }).join('').replace(/&lt;br&gt;/g, '') + '</table>' +
         '<h3>每日行程</h3><table class="plan"><thead><tr><th>日期</th><th>行程安排</th><th class="ml">用餐</th><th class="ht">住宿</th></tr></thead><tbody>' + rows + '</tbody></table>' +
         (data.include.length || data.exclude.length ? '<h3>费用说明</h3><div class="two"><div><b>包含</b>' + list(data.include) + '</div><div><b>不含</b>' + list(data.exclude) + '</div></div>' : '') +
         (data.notes.length ? '<h3>出行提示</h3><ol class="notes">' + data.notes.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '') +
         ((data.special || '').trim() ? '<h3>本团说明</h3><div class="terms">' + lines(data.special) + '</div>' : '') +
         ((data.terms || '').trim() ? '<h3>条款说明</h3><div class="terms">' + lines(data.terms) + '</div>' : '') +
-        '<div class="sign"><div>旅行社（盖章）</div><div>游客签字 / 日期</div></div></div>';
+        qrBlock(data, '扫码在手机上看路书，含每天的导航和联系电话') + '<div class="sign"><div>旅行社（盖章）</div><div>游客签字 / 日期</div></div></div>';
       return altPage(data, 'sheet', SHEET_CSS, body);
     }
   };
@@ -694,7 +703,7 @@
     }).join('') + '</div></nav>' : '';
 
     return '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>' + esc(data.title || '行程路书') + '</title><style>' + CSS + themeCss + '</style></head><body class="t-' + tpl + '">' +
-      '<header class="cover"><div class="wrap">' + (okImg(data.cover) ? '<figure class="hero"><img src="' + esc(data.cover.src) + '" alt="' + esc(data.title || '') + '">' + credit(data.cover) + '</figure>' : '') + '<div class="in"><div class="org">' + esc(data.org || '') + ' · 出行手册</div>' + (th.label ? '<div class="label">' + esc(th.label) + '</div>' : '') + '<h1>' + esc(data.title || '行程路书') + '</h1><div class="meta">' + meta + '</div></div>' +
+      '<header class="cover"><div class="wrap">' + (okImg(data.cover) ? '<figure class="hero"><img src="' + esc(data.cover.src) + '" alt="' + esc(data.title || '') + '">' + credit(data.cover) + '</figure>' : '') + '<div class="in"><div class="org">' + logo(data, 'lgc') + esc(data.org || '') + ' · 出行手册</div>' + (th.label ? '<div class="label">' + esc(th.label) + '</div>' : '') + '<h1>' + esc(data.title || '行程路书') + '</h1><div class="meta">' + meta + '</div></div>' +
       '<div class="stops">' + stops.slice(0, 8).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div></div></header>' +
       (days.length > 1 ? '<nav class="dnav" aria-label="按天跳转"><div class="wrap">' + days.map(function (d, i) { return '<a href="#day' + (i + 1) + '">D' + (i + 1) + '</a>'; }).join('') + '<a href="#fees">费用</a></div></nav>' : '') +
       '<main class="wrap">' + (days.length ? '<section><h2>行程一览</h2><div class="overview">' + overview + '</div></section>' : '') +

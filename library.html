@@ -4,45 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>景点库 · AI 路书</title>
+<title>地点库 · 路书工作台</title>
+<link rel="stylesheet" href="assets/console.css?v=20261211">
 <style>
-/* same console as the generator: left nav rail, centre list, right panel with cities and counts */
-:root{color-scheme:light dark;--bg:light-dark(#F3F4F6,#121315);--panel:light-dark(#FFFFFF,#1B1C1F);--ink:light-dark(#1F2329,#E8EAED);--muted:light-dark(#8A8F99,#9AA0A8);--line:light-dark(#E5E7EB,#2C2E33);--soft:light-dark(#F7F8FA,#222428);--leaf:var(--soft);--chili:light-dark(#2F6BFF,#6C9BFF);--err:light-dark(#D93026,#FF7B72);--ok:light-dark(#1F9D55,#4CC384);--warn:light-dark(#B87503,#F0A35E);--field:light-dark(#FFFFFF,#16171A);--pri:light-dark(#2B2F36,#E8EAED);--pri-ink:light-dark(#FFFFFF,#16171A)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-x:clip}
-a{color:inherit;text-underline-offset:3px}
-.app{display:grid;grid-template-columns:224px minmax(0,1fr) 300px;gap:14px;padding:14px;min-height:100vh;align-items:start}
-.pnl{background:var(--panel);border:1px solid var(--line);border-radius:12px}
-.side{position:sticky;top:14px;height:calc(100vh - 28px);display:flex;flex-direction:column;padding:18px 12px}
-.logo{display:flex;align-items:center;gap:10px;padding:0 8px 18px;font-weight:700;font-size:16px}
-.logo i{width:30px;height:30px;border-radius:8px;background:var(--pri);color:var(--pri-ink);display:grid;place-items:center;font-size:15px;font-weight:700;line-height:1;font-style:normal}
-.side h3{font-size:12px;font-weight:400;color:var(--muted);margin:16px 10px 6px}
-.side a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px}
-.side a:hover{background:var(--soft)}
-.side a[aria-current]{background:var(--soft);font-weight:600;box-shadow:inset 0 0 0 1px var(--line)}
-.side a svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;color:var(--muted)}
-.side a[aria-current] svg{color:var(--ink)}
-.side a small{margin-left:auto;font-size:12px;color:var(--muted)}
-.side .foot{margin-top:auto;border-top:1px solid var(--line);padding:12px 8px 0}
-.ai{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;line-height:1.4}
-.ai::before{content:"";width:8px;height:8px;border-radius:50%;background:#D99A1E;flex:none}.ai.on::before{background:var(--ok)}
-.work{min-height:calc(100vh - 28px)}
-.bar{position:sticky;top:0;z-index:4;background:var(--panel);border-bottom:1px solid var(--line);border-radius:12px 12px 0 0;padding:14px 22px 0}
-.bar .t{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
-.bar h1{font-size:18px;margin:0;font-weight:700}
-.bar .t input{margin-left:auto;max-width:300px}
-input,textarea{font:inherit;font-size:14px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:7px 11px;width:100%}
-input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--chili);outline-offset:2px}
-button{font:inherit;font-size:13px;min-height:30px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
-button:hover{border-color:var(--muted)}
-button.primary{background:var(--pri);border-color:var(--pri);color:var(--pri-ink);font-weight:600}
-.tabs{display:flex;gap:4px;margin-top:12px;overflow-x:auto}
-.tabs button{border:0;border-radius:0;background:none;padding:8px 12px 10px;min-height:0;font-size:14px;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
-.tabs button:hover{color:var(--ink)}
-.tabs button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
-.tabs button em{font-style:normal;display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--soft);font-size:11.5px;line-height:18px;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
-.tabs button.on em{background:var(--pri);color:var(--pri-ink);box-shadow:none}
-.body{padding:6px 22px 28px}
 h2{display:flex;align-items:baseline;gap:8px;font-size:15px;font-weight:600;margin:22px 0 12px}
 h2 small{font-size:12.5px;font-weight:400;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:14px}
@@ -53,54 +17,30 @@ h2 small{font-size:12.5px;font-weight:400;color:var(--muted)}
 .card b{font-size:15px}
 .card .loc{font-size:12.5px;color:var(--muted)}
 .card .ds{font-size:12.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tag{display:inline-block;font-size:11.5px;line-height:18px;padding:0 7px;border-radius:4px;margin:4px 6px 0 0;color:var(--muted);background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
-.tag.warn{color:var(--err);background:light-dark(#FDECEA,#3A1E1C);box-shadow:none}
-.tag.ok{color:var(--ok);background:light-dark(#E8F6EE,#183026);box-shadow:none}
-.tag.pend{color:var(--warn);background:light-dark(#FDF1E4,#3A2A1A);box-shadow:none}
-.card.isdel{opacity:.55}.card .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.card.isdel{opacity:.55}
+.card .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;color:var(--muted)}
 .edit{display:grid;gap:6px;padding:12px 0 0;margin-top:10px;border-top:1px solid var(--line)}
 .edit label{font-size:12px;color:var(--muted)}
 .edit .row{display:flex;gap:6px;flex-wrap:wrap}
-.msg{font-size:13px;min-height:1.2em}.msg.err{color:var(--err)}
-.empty{color:var(--muted);padding:24px 0}
-.right{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;padding:16px}
-.right h3{font-size:15px;margin:0 0 12px}
-.right h4{font-size:13px;font-weight:600;margin:18px 0 8px}
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.nums div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--soft)}
-.nums small{display:block;font-size:12px;color:var(--muted)}
-.nums b{font-size:20px;line-height:1.3}
-.nums .p b{color:var(--warn)}.nums .c b{color:var(--ok)}
-.stat{display:block;font-size:12.5px;color:var(--muted);margin-top:8px}
 .cities{display:grid;gap:2px}
 .cities button{display:flex;justify-content:space-between;align-items:center;border:0;background:none;border-radius:8px;padding:6px 10px;min-height:0;font-size:14px;text-align:left}
 .cities button span{font-size:12px;color:var(--muted)}
 .cities button:hover{background:var(--soft)}
 .cities button.on{background:var(--soft);font-weight:600;box-shadow:inset 0 0 0 1px var(--line)}
-.help{font-size:12.5px;color:var(--muted);line-height:1.6;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
-@media(max-width:1180px){.app{grid-template-columns:60px minmax(0,1fr) 260px;gap:10px;padding:10px}.side{padding:14px 8px;top:10px;height:calc(100vh - 20px)}.logo{font-size:0;padding:0 0 14px;justify-content:center}.side h3{font-size:0;margin:10px 0;border-top:1px solid var(--line)}.side a{font-size:0;justify-content:center;padding:10px 0}.side a small{display:none}.side a svg{width:18px;height:18px}.side .foot{padding:12px 0 0}.ai{font-size:0;justify-content:center}.ai::before{width:10px;height:10px}.right{top:10px}}
-@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr);padding:8px;gap:8px}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px;padding:8px}.side h3{display:none}.logo{padding:0 8px 0 0}.side .foot{margin:0 0 0 auto;border:0;padding:0}.right{position:static;max-height:none;order:-1}.bar{position:static}.body{padding:6px 14px 20px}.bar .t input{margin-left:0;max-width:none}.cities{display:flex;flex-wrap:wrap}}
 </style>
 </head>
 <body>
 <div class="app">
 <nav class="side pnl" aria-label="页面">
   <div class="logo"><i>路</i>路书工作台</div>
-  <h3>工作区</h3>
-  <a href="./" title="新建路书"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>新建路书</a>
-  <a href="library.html" aria-current="page" title="景点库"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v14H4zM14 5h6v14h-6z"/></svg>景点库</a>
-  <h3>示例</h3>
-  <a href="uae-7d-ai/" title="阿联酋 7 日"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg>阿联酋 7 日<small>AI 版</small></a>
-  <a href="istanbul-3d-ai/" title="伊斯坦布尔 3 日"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg>伊斯坦布尔 3 日</a>
-  <a href="dali-lijiang-5d-ai/" title="大理丽江 5 日"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg>大理丽江 5 日</a>
-  <a href="xian-3d/" title="西安 3 日"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg>西安 3 日<small>PDF</small></a>
+  <div id="sideNav"></div>
   <div class="foot"><span class="ai" id="ai" title="AI 助手状态">正在检查 AI 助手…</span></div>
 </nav>
 
 <main class="work pnl">
   <div class="bar">
-    <div class="t"><h1>景点库</h1><input id="q" type="search" placeholder="搜索地名、城市或外文名" aria-label="搜索景点"></div>
+    <div class="t"><h1 id="h1">景点库</h1><input id="q" type="search" placeholder="搜索地名、城市或外文名" aria-label="搜索景点"></div>
     <div class="tabs" id="tabs"></div>
   </div>
   <div class="body"><div id="list"><p class="empty">正在读取景点库…</p></div></div>
@@ -110,17 +50,31 @@ h2 small{font-size:12.5px;font-weight:400;color:var(--muted)}
   <h3>概况</h3>
   <div class="nums"><div><small>全部</small><b id="nAll">–</b></div><div class="c"><small>已核对</small><b id="nOk">–</b></div><div class="p"><small>待核对</small><b id="nPend">–</b></div></div>
   <span class="stat" id="stat"></span>
+  <h4>类型</h4>
+  <div class="cities" id="types"></div>
   <h4>城市</h4>
   <div class="cities" id="cities"></div>
-  <p class="help">发布路书时，里面的地点会自动存进来，状态是「待核对」。核对无误后点「标为已核对」，下次生成路书才会自动用它；错的点「删除」。修改需要先启动 AI 助手。</p>
+  <p class="help">景点、酒店、餐厅是按名称自动分的（名字里有「酒店」「餐厅」这类字），分错了不影响使用。发布路书时，里面的地点会自动存进来，状态是「待核对」。核对无误后点「标为已核对」，下次生成路书才会自动用它；错的点「删除」。修改需要先启动 AI 助手。</p>
 </aside>
 </div>
 <input type="file" id="imgFile" accept="image/*" hidden>
+<script src="assets/store.js?v=20261211"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let all = [], city = '', helper = '', editing = null, newImg = null, tab = 'pending';
+// 地点类型：按名称判断（酒店、餐厅、交通，其余算景点）
+const TYPES = { sight: '景点', hotel: '酒店', food: '餐厅', move: '交通' };
+const typeOf = e => { const n = [e.name, e.en, e.local].join(' ');
+  if (/机场|车站|高铁站|火车站|码头|航站楼|港口|地铁站|airport|station|terminal|\bport\b/i.test(n)) return 'move';
+  if (/酒店|宾馆|饭店|客栈|民宿|度假村|旅馆|公寓|\bhotel|resort|\binn\b|hostel|suites?\b|فندق/i.test(n)) return 'hotel';
+  if (/餐厅|餐馆|食府|酒楼|美食|小吃|咖啡|茶餐|火锅|烤肉|自助餐|面馆|饭庄|restaurant|cafe|café|bistro|grill|buffet|مطعم/i.test(n)) return 'food';
+  return 'sight'; };
+let type = (new URLSearchParams(location.search).get('type') || '');
+if (!TYPES[type]) type = '';
+const showType = () => { $('h1').textContent = type ? TYPES[type] + '库' : '地点库'; document.title = $('h1').textContent + ' · 路书工作台'; RB.sideNav(type === 'food' ? 'food' : type === 'hotel' ? 'hotel' : type === 'sight' ? 'sight' : ''); };
+showType();
 const ST = { checked: '已核对', pending: '待核对', deleted: '已删除' };
 const st = e => e.status || 'pending';
 const FROM = { upload: '业务员上传', pdf: '行程单里拾取', web: '网上找的' };
@@ -138,9 +92,12 @@ async function load() {
 }
 function render() {
   const q = $('q').value.trim().toLowerCase();
-  const cnt = k => all.filter(e => k === 'all' ? st(e) !== 'deleted' : st(e) === k).length;
+  const cnt = k => all.filter(e => (!type || typeOf(e) === type) && (k === 'all' ? st(e) !== 'deleted' : st(e) === k)).length;
   $('tabs').innerHTML = [['pending', '待核对'], ['checked', '已核对'], ['all', '全部'], ['deleted', '已删除']].map(([k, t]) => '<button type="button" data-t="' + k + '" class="' + (k === tab ? 'on' : '') + '">' + t + '<em>' + cnt(k) + '</em></button>').join('');
-  const inTab = e => tab === 'all' ? st(e) !== 'deleted' : st(e) === tab;
+  const inStatus = e => tab === 'all' ? st(e) !== 'deleted' : st(e) === tab;
+  const tc = {}; all.filter(inStatus).forEach(e => { const t = typeOf(e); tc[t] = (tc[t] || 0) + 1; });
+  $('types').innerHTML = '<button type="button" data-y="" class="' + (type ? '' : 'on') + '">全部类型<span>' + all.filter(inStatus).length + '</span></button>' + Object.keys(TYPES).map(k => '<button type="button" data-y="' + k + '" class="' + (k === type ? 'on' : '') + '">' + TYPES[k] + '<span>' + (tc[k] || 0) + '</span></button>').join('');
+  const inTab = e => inStatus(e) && (!type || typeOf(e) === type);
   const inT = all.filter(inTab), cc = {};
   inT.forEach(e => { const c = e.city || '未填城市'; cc[c] = (cc[c] || 0) + 1; });
   const cities = Object.keys(cc).sort();
@@ -148,7 +105,7 @@ function render() {
   $('nAll').textContent = all.filter(e => st(e) !== 'deleted').length; $('nOk').textContent = cnt('checked'); $('nPend').textContent = cnt('pending');
   const list = all.filter(inTab).filter(e => (!city || (e.city || '未填城市') === city) && (!q || [e.name, e.city, e.local, e.en, e.address].join(' ').toLowerCase().includes(q)));
   $('stat').textContent = '当前显示 ' + list.length + ' 个地点' + (cnt('deleted') ? '，另有 ' + cnt('deleted') + ' 个已删除' : '');
-  if (!list.length) { $('list').innerHTML = '<p class="empty">' + (all.length ? '这里没有地点。' : '景点库还是空的：一键发布路书后，里面的地点会自动存进来。') + '</p>'; return; }
+  if (!list.length) { $('list').innerHTML = '<p class="empty">' + (all.length ? (type === 'hotel' || type === 'food' ? '这里还没有' + TYPES[type] + '。路书里的' + TYPES[type] + '填了当地名称或地址，发布后就会存进来。' : '这里没有地点。') : '景点库还是空的：一键发布路书后，里面的地点会自动存进来。') + '</p>'; return; }
   const groups = {};
   list.forEach(e => (groups[e.city || '未填城市'] = groups[e.city || '未填城市'] || []).push(e));
   $('list').innerHTML = Object.keys(groups).sort().map(c => '<h2>' + esc(c) + '<small>' + groups[c].length + ' 个</small></h2><div class="grid">' + groups[c].map(card).join('') + '</div>').join('');
@@ -161,7 +118,7 @@ function card(e) {
     ((e.local || e.en) ? '<div class="loc" dir="auto">' + esc([e.local, e.en].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(' · ')) + '</div>' : '') +
     (e.address ? '<div class="loc" dir="auto">' + esc(e.address) + '</div>' : '') +
     (e.desc ? '<div class="ds">' + esc(e.desc) + '</div>' : '') +
-    '<div><span class="tag ' + ({ checked: 'ok', pending: 'pend', deleted: 'del' })[s] + '">' + ST[s] + '</span>' + (e.img ? '<span class="tag">' + (FROM[e.imgFrom] || '图片') + '</span>' : '') + (e.translated ? '<span class="tag warn">外文名是 AI 翻译的，待核对</span>' : '') + '</div>' +
+    '<div><span class="tag ' + ({ checked: 'ok', pending: 'pend', deleted: 'del' })[s] + '">' + ST[s] + '</span><span class="tag">' + TYPES[typeOf(e)] + '</span>' + (e.img ? '<span class="tag">' + (FROM[e.imgFrom] || '图片') + '</span>' : '') + (e.translated ? '<span class="tag warn">外文名是 AI 翻译的，待核对</span>' : '') + '</div>' +
     (e.img && c.license ? '<div class="loc" style="font-size:11px">图：' + esc(c.artist || '佚名') + ' · ' + esc(c.license) + '</div>' : '') +
     '<div class="ft"><span>更新于 ' + esc(e.updated || '') + '</span></div><div class="acts">' +
     (s === 'deleted' ? '<button type="button" data-act="st" data-s="pending">恢复</button>' :
@@ -180,6 +137,7 @@ async function post(places) {
   const r = await fetch(helper + '/dbsave', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ places }) });
   const j = await r.json(); if (!r.ok || !j.ok) throw new Error((j.error && j.error.message) || ('HTTP ' + r.status));
 }
+$('types').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { type = b.dataset.y; city = ''; history.replaceState(null, '', type ? '?type=' + type : 'library.html'); showType(); render(); } });
 $('cities').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { city = b.dataset.c; render(); } });
 $('list').addEventListener('click', async ev => {
   const b = ev.target.closest('button'); if (!b) return;

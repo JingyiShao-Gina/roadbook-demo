@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>我的路书 · 路书工作台</title>
+<link rel="stylesheet" href="assets/console.css?v=20261211">
+<style>
+.ai::before{display:none}
+.list{width:100%;border-collapse:collapse;margin-top:6px}
+.list th{font-size:12.5px;font-weight:400;color:var(--muted);text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.list td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13.5px}
+.list tr:hover td{background:var(--soft)}
+.list .nm a{font-weight:600;font-size:14.5px;text-decoration:none}
+.list .nm a:hover{text-decoration:underline}
+.list .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.list .note{font-size:12px;color:var(--err);margin-top:2px}
+.list .url{font-size:12px;margin-top:2px;word-break:break-all}.list .url a{color:var(--chili)}
+.list .ops{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.list .ops button{min-height:28px;font-size:12.5px;padding:0 10px}
+.list .ops .lk{border:0;background:none;color:var(--chili);padding:0 4px}
+.list .ops .lk.del{color:var(--muted)}
+.st{display:inline-block;font-size:12px;line-height:20px;padding:0 8px;border-radius:4px;background:var(--soft);color:var(--muted);box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
+.st.review{color:var(--warn);background:light-dark(#FDF1E4,#3A2A1A);box-shadow:none}.st.approved{color:var(--ok);background:light-dark(#E8F6EE,#183026);box-shadow:none}.st.published{color:var(--chili);background:color-mix(in srgb,var(--chili) 10%,transparent);box-shadow:none}
+.nums4{grid-template-columns:repeat(2,1fr)}
+.nums .r b{color:var(--warn)}.nums .a b{color:var(--ok)}.nums .u b{color:var(--chili)}
+.right .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.foot2{font-size:12.5px;color:var(--muted);padding:12px 0 0}
+@media(max-width:900px){.list thead{display:none}.list tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--line);padding:8px 0}.list td{border:0;padding:4px 6px}.list td.nm{grid-column:1/-1}.list td.ops-td{grid-column:1/-1}.list .ops{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="side pnl" aria-label="页面">
+  <div class="logo"><i>路</i>路书工作台</div>
+  <div id="sideNav"></div>
+  <div class="foot"><span class="ai" id="ai" title="说明">路书存在这台电脑的浏览器里</span></div>
+</nav>
+
+<main class="work pnl">
+  <div class="bar">
+    <div class="t"><h1>我的路书</h1><input id="q" type="search" placeholder="搜索路书名称" aria-label="搜索路书"></div>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="body">
+    <table class="list"><thead><tr><th>路书</th><th>模板</th><th>出发日期</th><th>状态</th><th>最后修改</th><th style="text-align:right">操作</th></tr></thead><tbody id="rows"></tbody></table>
+    <p class="empty" id="empty" hidden></p>
+    <p class="foot2" id="count"></p>
+  </div>
+</main>
+
+<aside class="right pnl" aria-label="概况">
+  <h3>概况</h3>
+  <div class="nums nums4"><div><small>草稿</small><b id="nD">–</b></div><div class="r"><small>待审核</small><b id="nR">–</b></div><div class="a"><small>已通过</small><b id="nA">–</b></div><div class="u"><small>已发布</small><b id="nP">–</b></div></div>
+  <h4>审核流程</h4>
+  <p class="stat" id="flow"></p>
+  <h4>备份</h4>
+  <p class="stat">路书只存在这台电脑的这个浏览器里。换电脑、换浏览器或清理浏览器数据会丢失，建议定期备份。</p>
+  <div class="row"><button type="button" id="bk">备份到文件</button><button type="button" id="rs">从备份恢复</button></div>
+  <input type="file" id="rsFile" accept=".json" hidden>
+  <p class="help">「复制成新团」：同一条线路换出发日期、换领队司机时用。会复制行程、景点、图片和模板，清空出发日期、人数、领队司机，生成一份新的草稿。</p>
+</aside>
+</div>
+<script src="assets/store.js?v=20261211"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TPL = { classic: '手机导航版', film: '大片', note: '手账', ink: '国风', sheet: '行程单' };
+let all = [], tab = '';
+RB.sideNav('mine');
+const S = RB.settings();
+$('flow').textContent = S.requireReview
+  ? '公司设置要求发布前必须审核：业务员点「提交审核」→ 主管看过预览文件后，在这里点「审核通过」→ 才能发布。审核后再改内容，要重新审核。'
+  : '目前不强制审核（可以在「公司设置」里打开）。想让主管先看，可以在生成器里点「提交审核」，主管同意后在这里点「审核通过」。';
+
+async function load() { try { all = await RB.books.list(); } catch (e) { all = []; $('empty').hidden = false; $('empty').textContent = '读取失败：' + (e.message || e); } render(); }
+function render() {
+  const q = $('q').value.trim().toLowerCase();
+  const cnt = k => all.filter(r => !k || r.status === k).length;
+  $('tabs').innerHTML = [['', '全部'], ['draft', '草稿'], ['review', '待审核'], ['approved', '已通过'], ['published', '已发布']].map(([k, t]) => '<button type="button" data-t="' + k + '" class="' + (k === tab ? 'on' : '') + '">' + t + '<em>' + cnt(k) + '</em></button>').join('');
+  $('nD').textContent = cnt('draft'); $('nR').textContent = cnt('review'); $('nA').textContent = cnt('approved'); $('nP').textContent = cnt('published');
+  const list = all.filter(r => (!tab || r.status === tab) && (!q || (r.title || '').toLowerCase().includes(q)));
+  $('rows').innerHTML = list.map(row).join('');
+  $('empty').hidden = !!list.length;
+  $('empty').textContent = all.length ? '这里没有路书。' : '还没有保存的路书。在「新建路书」里上传行程单，路书会自动存到这里；改动示例也会存成一份新路书。';
+  $('count').textContent = list.length ? '共 ' + list.length + ' 份' : '';
+}
+function row(r) {
+  const rv = r.review || {};
+  const ops = [];
+  ops.push('<button type="button" class="lk" data-a="open">打开</button>');
+  ops.push('<button type="button" class="lk" data-a="copy">复制成新团</button>');
+  if (r.status === 'draft') ops.push('<button type="button" data-a="submit">提交审核</button>');
+  if (r.status === 'review') ops.push('<button type="button" data-a="back">退回</button><button type="button" class="primary" data-a="ok">审核通过</button>');
+  ops.push('<button type="button" class="lk del" data-a="del">删除</button>');
+  return '<tr data-id="' + esc(r.id) + '"><td class="nm"><a href="./?id=' + encodeURIComponent(r.id) + '">' + esc(r.title || '未命名路书') + '</a>' +
+    '<div class="sub">' + (r.days ? r.days + ' 天' : '') + (r.copiedFrom ? ' · 复制自「' + esc(r.copiedFrom) + '」' : '') + ' · 创建于 ' + esc(r.created || '') + '</div>' +
+    (r.status === 'draft' && rv.note ? '<div class="note">退回意见：' + esc(rv.note) + '</div>' : '') +
+    (r.status === 'approved' || (r.status === 'published' && rv.by) ? '<div class="sub">审核人：' + esc(rv.by || '') + ' · ' + esc(rv.at || '') + '</div>' : '') +
+    (r.pubUrl ? '<div class="url"><a href="' + esc(r.pubUrl) + '" target="_blank" rel="noopener">' + esc(r.pubUrl) + '</a></div>' : '') + '</td>' +
+    '<td>' + esc(TPL[r.template] || r.template || '') + '</td><td>' + esc(r.startDate || '—') + '</td>' +
+    '<td><span class="st ' + esc(r.status) + '">' + esc(RB.STATUS[r.status] || '草稿') + '</span></td><td>' + esc(r.updated || '') + '</td>' +
+    '<td class="ops-td"><div class="ops">' + ops.join('') + '</div></td></tr>';
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.t; render(); } });
+$('q').addEventListener('input', render);
+$('rows').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const id = b.closest('tr').dataset.id, r = all.find(x => x.id === id); if (!r) return;
+  const a = b.dataset.a;
+  if (a === 'open') { location.href = './?id=' + encodeURIComponent(id); return; }
+  if (a === 'copy') {
+    const d = JSON.parse(JSON.stringify(r.data));
+    d.startDate = ''; d.pax = ''; delete d.pubUrl;
+    d.contacts = (d.contacts || []).map(c => c.role === '客服' ? c : { role: c.role, name: '', tel: '' });
+    const n = RB.record(d, { copiedFrom: r.title });
+    RB.log(n, '由「' + r.title + '」复制成新团');
+    await RB.books.put(n);
+    location.href = './?id=' + encodeURIComponent(n.id); return;
+  }
+  if (a === 'submit') { r.status = 'review'; r.review = { submitted: RB.now() }; RB.log(r, '提交审核'); }
+  if (a === 'ok') {
+    const by = (prompt('审核人姓名（会记录在这份路书上）') || '').trim(); if (!by) return;
+    r.status = 'approved'; r.review = Object.assign({}, r.review, { by, at: RB.now(), note: '' }); RB.log(r, by + ' 审核通过');
+  }
+  if (a === 'back') {
+    const note = (prompt('退回原因（业务员打开这份路书时会看到）') || '').trim(); if (!note) return;
+    r.status = 'draft'; r.review = Object.assign({}, r.review, { note, at: RB.now() }); RB.log(r, '退回：' + note);
+  }
+  if (a === 'del') {
+    if (!confirm('从「我的路书」里删除「' + r.title + '」？\n\n删除后不能恢复。' + (r.pubUrl ? '已经发布的网址不受影响，客人还能打开。' : ''))) return;
+    await RB.books.del(id); all = all.filter(x => x.id !== id); render(); return;
+  }
+  await RB.books.put(r); render();
+});
+// 备份：所有路书存成一个文件；恢复时按编号合并（同一份以较新的为准）
+$('bk').addEventListener('click', async () => {
+  const list = await RB.books.list();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ kind: 'roadbook-backup', at: RB.now(), books: list })], { type: 'application/json' }));
+  a.download = '路书备份-' + RB.now().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove();
+});
+$('rs').addEventListener('click', () => $('rsFile').click());
+$('rsFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const j = JSON.parse(await f.text()); if (j.kind !== 'roadbook-backup' || !Array.isArray(j.books)) throw new Error('这不是路书备份文件');
+    let n = 0;
+    for (const r of j.books) { if (!r || !r.id || !r.data) continue; const old = all.find(x => x.id === r.id); if (old && (old.updated || '') >= (r.updated || '')) continue; await RB.books.put(r); n++; }
+    await load(); alert('已恢复 ' + n + ' 份路书。');
+  } catch (err) { alert('恢复失败：' + err.message); }
+});
+load();
+}
+</script>
+</body>
+</html>

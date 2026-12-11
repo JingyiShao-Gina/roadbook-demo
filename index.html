@@ -43,7 +43,13 @@ a{color:inherit;text-underline-offset:3px}
 .bar .t{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .bar h1{font-size:18px;margin:0;font-weight:700}
 .bar .acts{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.bar .acts .lk{border:0;background:none;color:var(--muted);padding:0 6px;min-height:32px}
+.menu{position:relative}.menu summary{list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 14px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:13.5px}.menu summary::-webkit-details-marker{display:none}.menu summary::after{content:"";width:6px;height:6px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-2px)}
+.menu .mlist{position:absolute;right:0;top:calc(100% + 6px);z-index:6;min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:6px;display:grid}
+.menu .mlist button{border:0;background:none;text-align:left;border-radius:6px;min-height:34px}.menu .mlist button:hover{background:var(--soft)}.menu .mlist button[hidden]{display:none}
+.saved{font-size:12px;color:var(--muted)}
+.rec{font-size:12px;line-height:20px;padding:0 8px;border-radius:4px;background:var(--soft);color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.rec.review{color:light-dark(#B87503,#F0A35E);background:light-dark(#FDF1E4,#3A2A1A);box-shadow:none}.rec.approved{color:var(--ok);background:light-dark(#E8F6EE,#183026);box-shadow:none}.rec.published{color:var(--chili);background:color-mix(in srgb,var(--chili) 10%,transparent);box-shadow:none}
+.qrbox{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:12px}.qrbox svg{width:120px;height:120px;background:#fff;padding:4px;border:1px solid var(--line);border-radius:8px}.qrbox small{display:block;font-size:12.5px;color:var(--muted);margin-bottom:8px}
 .bar .acts .lk:hover{color:var(--ink)}
 .tabs{display:flex;gap:4px;margin-top:12px;overflow-x:auto}
 .tabs a{display:flex;align-items:center;gap:6px;padding:8px 12px 10px;font-size:14px;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
@@ -181,21 +187,15 @@ button.primary{background:var(--pri);border-color:var(--pri);color:var(--pri-ink
 <div class="app">
 <nav class="side card" aria-label="页面">
   <div class="logo"><i>路</i>路书工作台</div>
-  <h3>工作区</h3>
-  <a href="./" aria-current="page" title="新建路书"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>新建路书</a>
-  <a href="library.html" title="景点库"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v14H4zM14 5h6v14h-6z"/></svg>景点库</a>
-  <h3>示例</h3>
-  <a href="uae-7d-ai/" title="阿联酋 7 日"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg>阿联酋 7 日<small>AI 版</small></a>
-  <a href="istanbul-3d-ai/" title="伊斯坦布尔 3 日"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg>伊斯坦布尔 3 日</a>
-  <a href="dali-lijiang-5d-ai/" title="大理丽江 5 日"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg>大理丽江 5 日</a>
-  <a href="xian-3d/" title="西安 3 日"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg>西安 3 日<small>PDF</small></a>
+  <div id="sideNav"></div>
   <div class="foot"><div class="ai" id="aiBox" tabindex="0"><i id="aiDot"></i><b id="aiTitle">正在检查 AI…</b><small id="aiHint"></small><button type="button" id="aiRecheck">重新检查</button></div></div>
 </nav>
 
 <main class="work card">
   <div class="bar">
     <div class="t"><h1>新建路书</h1>
-      <div class="acts"><button type="button" class="lk" id="openNew">新窗口打开</button><button type="button" class="lk" id="download">下载 HTML</button><button type="button" id="printPdf" hidden>打印 / 存为 PDF</button><button type="button" id="savePng" hidden>保存为图片</button><button type="button" class="primary" id="publish">发布并生成网址</button></div>
+      <span class="rec" id="recState" hidden></span><small class="saved" id="saved"></small>
+      <div class="acts"><details class="menu" id="expMenu"><summary>导出</summary><div class="mlist"><button type="button" id="bundle">一键导出全套（压缩包）</button><button type="button" id="savePng" hidden>保存为图片</button><button type="button" id="printPdf" hidden>打印 / 存为 PDF</button><button type="button" id="download">下载 HTML 文件</button><button type="button" id="openNew">新窗口打开</button></div></details><button type="button" id="review">提交审核</button><button type="button" class="primary" id="publish">发布并生成网址</button></div>
     </div>
     <nav class="tabs" id="tabs" aria-label="步骤"><a href="#s-in" class="on"><b>1</b>导入行程</a><a href="#s-tpl"><b>2</b>选择模板</a><a href="#edit"><b>3</b>核对信息</a><a href="#s-pub"><b>4</b>发布</a></nav>
     <div class="status" id="status" role="status"></div>
@@ -229,8 +229,9 @@ button.primary{background:var(--pri);border-color:var(--pri);color:var(--pri-ink
         <b id="pubState">已发布</b>
         <div class="pubrow"><input id="pubUrl" readonly aria-label="路书网址"><button type="button" id="pubCopy">复制网址</button><a class="dl" id="pubOpen" target="_blank" rel="noopener">打开</a></div>
         <small id="pubHint"></small>
+        <div class="qrbox" id="qrBox" hidden><span id="qrSvg"></span><div><small>客人扫码就能打开路书。宣传长图和行程单导出时也会印上这个二维码。</small><button type="button" id="qrDl">下载二维码图片</button></div></div>
       </div>
-      <p class="hint">点右上角「发布并生成网址」。一键发布需要先启动 AI 助手。发布后的网址<b>任何人都能打开</b>，不要发布含客户个人信息或公司敏感内容的路书。</p>
+      <p class="hint">点右上角「发布并生成网址」。如果公司设置里打开了「发布前必须审核」，要先「提交审核」并在「我的路书」里审核通过。一键发布需要先启动 AI 助手。发布后的网址<b>任何人都能打开</b>，不要发布含客户个人信息或公司敏感内容的路书。</p>
       <p class="hint">也可以「下载 HTML」直接用微信发送。宣传长图可以「保存为图片」发朋友圈；行程单可以「打印 / 存为 PDF」，在打印窗口里把打印机选成「另存为 PDF」就能存成文件。</p>
     </section>
   </div>
@@ -245,7 +246,9 @@ button.primary{background:var(--pri);border-color:var(--pri);color:var(--pri-ink
 
 <script src="vendor/mammoth.browser.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
-<script src="assets/roadbook.js?v=20261211b"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="assets/store.js?v=20261211"></script>
+<script src="assets/roadbook.js?v=20261211c"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -493,7 +496,8 @@ async function load(name, buf, useAI) {
 let busy = false;
 /* ---------- 条款：退团、免责、海关这类合同条款不交给 AI（省时间），单独放进「条款说明」 ---------- */
 let TERMS_DEFAULT = '';
-fetch('assets/terms-default.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { TERMS_DEFAULT = t.trim(); }).catch(() => {});
+fetch('assets/terms-default.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { TERMS_DEFAULT = (RB.settings().terms || '').trim() || t.trim(); }).catch(() => {});
+if ((RB.settings().terms || '').trim()) TERMS_DEFAULT = RB.settings().terms.trim();
 // 通用条款（每条线路都一样）放进「条款说明」；签证材料、自费项目这类每条线路不同的，放进「本团说明」
 const LEGAL_HEAD = /^\s*(?:《?中国公民出境旅游文明公约|退团说明|退改说明|不可脱团|行程说明|机票说明|酒店说明|退费说明|补费说明|购物退税|海关入境|海关说明|游客责任|其他说明|免责|安全须知及免责|旅行社（盖章）|旅游者或旅游者代表)/;
 const SPECIAL_HEAD = /^\s*(?:签证材料|签证所需材料|签证资料|境外自费项目|自费项目|特别约定|特别说明)/;
@@ -527,18 +531,18 @@ async function useText(text, label, useAI) {
     try {
       data = await aiParse(text);
       say(label + '：AI 整理出 ' + data.days.length + ' 天行程、' + data.days.reduce((n, d) => n + d.places.length, 0) + ' 个地点，并补充了景点介绍。请在下面「核对信息」里核对。' + (AI.fromPdf && !lostNames ? '同一份行程如果也有 Word 版，建议用 Word 版：有些 PDF 里的景点名是图片或特殊字体，电脑读不出来，景点就会认错。' : '') + (lostNames ? '注意：这份 PDF 里有些景点名称读不出来（文件字体的问题），AI 是根据介绍判断的，请重点核对每天的景点名称；有 Word 版最好用 Word 版。' : ''), lostNames);
-      busy = false; setTerms(parts); afterData(); return;
+      busy = false; setTerms(parts); fresh(); afterData(); return;
     } catch (e) {
       busy = false;
       data = Roadbook.parseItinerary(text); setTerms(parts);
       say('AI 暂时不可用（' + e.message + '），已改用规则识别。可以稍后点「用 AI 重新整理」。', true);
-      afterData(); return;
+      fresh(); afterData(); return;
     }
   }
   data = Roadbook.parseItinerary(text); setTerms(parts);
   if (!data.days.length) { say(label + '，但没有找到“第一天 / D1”这样的每日行程标记，请检查格式或直接粘贴文字修改。', true); }
   else say(label + '：规则识别出 ' + data.days.length + ' 天行程、' + data.days.reduce((n, d) => n + d.places.length, 0) + ' 个地点。请在下面「核对信息」里核对。' + (AI.ok ? '想要更完整的内容，可以点「用 AI 重新整理」。' : ''));
-  afterData();
+  fresh(); afterData();
 }
 
 /* ---------- 图片位置：封面、景点、联系人照片 ---------- */
@@ -843,6 +847,8 @@ function onEdit(e) {
       }
     }
   }
+  autosave = true;
+  if (rec && (rec.status === 'review' || rec.status === 'approved')) { RB.log(rec, '审核后又修改了内容，需要重新提交审核'); rec.status = 'draft'; rec.review = null; showRec(); say('内容改动了，审核状态已退回「草稿」，需要重新提交审核。', true); }
   clearTimeout(timer); timer = setTimeout(refresh, 250);
 }
 
@@ -871,7 +877,7 @@ function drawTpls() {
 }
 $('tpls').addEventListener('click', e => {
   const b = e.target.closest('.tpl'); if (!b || !data) return;
-  data.template = b.dataset.t; localStorage.setItem(TPL_KEY, data.template);
+  data.template = b.dataset.t; localStorage.setItem(TPL_KEY, data.template); autosave = true;
   $('tpls').querySelectorAll('.tpl').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   const cur = Roadbook.templates.find(t => t.key === data.template);
   $('tplName').textContent = cur ? '模板：' + cur.name : '';
@@ -892,6 +898,7 @@ function refresh() {
   const kind = ((Roadbook.templates || []).find(t => t.key === data.template) || {}).kind;
   $('savePng').hidden = kind !== 'poster' && kind !== 'sheet';
   $('printPdf').hidden = kind !== 'sheet';
+  saveSoon();
 }
 
 // 路书主色从封面照片里取；换了封面就重新取，业务员也可以在取出的几种颜色里换
@@ -942,6 +949,7 @@ async function demo() {
     const d = await r.json();
     const abs = x => { if (Array.isArray(x)) x.forEach(abs); else if (x && typeof x === 'object') for (const k in x) { const v = x[k]; if (typeof v === 'string' && v.startsWith('samples/uae-7d/img/')) x[k] = new URL(v, location.href).href; else abs(v); } };
     abs(d);
+    RB.applySettings(d);
     window.__roadbook.use(d);
     say('默认示例：「北京EK悦享阿联酋5晚7日」真实行程单（Word 版），由 AI 整理生成，右边就是客人手机上看到的路书。点上面的示例按钮可以看 AI 现场整理的过程，也可以上传你自己的行程单。');
   } catch (e) { sample('samples/dali-lijiang-5d.docx', '大理丽江5日行程.docx', false); }
@@ -1002,15 +1010,13 @@ function loadFrame(src, w, h) {
     f.srcdoc = src; document.body.appendChild(f);
   });
 }
-async function exportPng(btn) {
-  const kind = ((Roadbook.templates || []).find(t => t.key === data.template) || {}).kind;
+// 把一份路书页面画成一张长图，返回 PNG 文件
+async function drawPng(src0, kind) {
   const W = kind === 'sheet' ? 820 : 390, VH = 844;  // 行程单按电脑上的表格版式出图
-  const old = btn.textContent; btn.disabled = true; btn.textContent = '正在生成图片…';
-  say('正在把路书画成一张长图，图片多的话要等十几秒…', false, true);
   let fr;
   try {
     // 去掉脚本；屏幕高度单位换成手机屏幕的固定高度，否则整张长图会被当成一屏
-    let src = html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/\sloading="lazy"/g, '')
+    let src = src0.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/\sloading="lazy"/g, '')
       .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, m => m.replace(/(\d*\.?\d+)(?:s|d|l)?vh\b/g, (_, n) => (n * VH / 100).toFixed(1) + 'px'));
     const urls = new Set();
     src.replace(/\ssrc="([^"]+)"/g, (_, u) => urls.add(u));
@@ -1026,7 +1032,8 @@ async function exportPng(btn) {
     const doc = fr.contentDocument;
     doc.querySelectorAll('img[data-gone]').forEach(i => i.remove());
     // 竖排文字画成图片时浏览器会按别的方式排版，先把它们在页面里的实际大小固定下来
-    const vert = [...doc.body.querySelectorAll('*')].filter(el => /^vertical|^sideways/.test(fr.contentWindow.getComputedStyle(el).writingMode) && !/^vertical|^sideways/.test(fr.contentWindow.getComputedStyle(el.parentElement).writingMode));
+    const cs = el => fr.contentWindow.getComputedStyle(el).writingMode;
+    const vert = [...doc.body.querySelectorAll('*')].filter(el => /^vertical|^sideways/.test(cs(el)) && !/^vertical|^sideways/.test(cs(el.parentElement)));
     vert.map(el => [el, el.getBoundingClientRect()]).forEach(([el, r]) => { el.style.boxSizing = 'border-box'; el.style.width = r.width + 'px'; el.style.height = r.height + 'px'; el.style.maxHeight = 'none'; el.style.flex = 'none'; });
     const H = Math.ceil(Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight));
     const scale = Math.max(1, Math.min(kind === 'sheet' ? 2 : 3, Math.floor(32000 / H * 10) / 10));
@@ -1041,17 +1048,24 @@ async function exportPng(btn) {
     const g = c.getContext('2d');
     g.fillStyle = getComputedStyle(doc.body).backgroundColor || '#fff'; g.fillRect(0, 0, c.width, c.height);
     g.drawImage(img, 0, 0, c.width, c.height);
-    const blob = await new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('图片太大，浏览器画不出来')), 'image/png'));
-    const tpl = ((Roadbook.templates || []).find(t => t.key === data.template) || {}).name || '';
-    const name = fileBase() + (tpl ? '-' + tpl : '') + '.png';
+    const jpg = kind !== 'sheet';
+    const blob = await new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('图片太大，浏览器画不出来')), jpg ? 'image/jpeg' : 'image/png', 0.9));
+    return { blob, miss, ext: jpg ? '.jpg' : '.png' };
+  } finally { if (fr) fr.remove(); }
+}
+const tplInfo = k => (Roadbook.templates || []).find(t => t.key === k) || {};
+async function exportPng(btn) {
+  const old = btn.textContent; btn.disabled = true; btn.textContent = '正在生成图片…';
+  say('正在把路书画成一张长图，图片多的话要等十几秒…', false, true);
+  try {
+    const { blob, miss, ext } = await drawPng(html, tplInfo(data.template).kind);
+    const tpl = tplInfo(data.template).name || '';
+    const name = fileBase() + (tpl ? '-' + tpl : '') + ext;
     saveBlob(blob, name);
     say('已保存图片「' + name + '」' + (miss ? '。有 ' + miss + ' 张照片下载不到，图里没有它们。' : '。'), !!miss);
   } catch (e) {
     say('保存图片失败：' + (e && e.message || e) + '。可以换用 Edge 或 Chrome 浏览器再试，或者先「下载 HTML 文件」。', true);
-  } finally {
-    if (fr) fr.remove();
-    btn.disabled = false; btn.textContent = old;
-  }
+  } finally { btn.disabled = false; btn.textContent = old; }
 }
 $('savePng').addEventListener('click', e => { if (!html) { say('请先导入行程资料。', true); return; } exportPng(e.currentTarget); });
 $('printPdf').addEventListener('click', async e => {
@@ -1070,23 +1084,127 @@ $('printPdf').addEventListener('click', async e => {
 let pubSlug = '', pubFor = null;
 $('publish').addEventListener('click', async () => {
   if (!html || !data) { say('请先导入行程资料。', true); return; }
+  if (RB.settings().requireReview && !(rec && (rec.status === 'approved' || rec.status === 'published'))) {
+    say('公司设置要求发布前先审核：请先点「提交审核」，审核人在「我的路书」里点「审核通过」后再发布。', true); return;
+  }
   if (!await checkAI()) { say('一键发布需要先启动 AI 助手：双击「文档 › AI路书MVP › AI助手 › 启动AI助手.bat」，再点「重新检查」。', true); return; }
-  const again = pubFor === data && pubSlug;
+  const again = !!(rec && rec.pubUrl);
   if (!confirm((again ? '更新已发布的网址？\n\n' : '发布成网址？\n\n') + '发布后，任何拿到网址的人都能打开这份路书。\n请确认里面没有客户姓名、身份证号等个人信息，也没有不能公开的公司资料。')) return;
   const btn = $('publish'); btn.disabled = true;
   say(again ? '正在更新已发布的路书…' : '正在发布到网上…', false, true);
+  // 网址先定下来，这样宣传长图和行程单里能印上二维码
+  autosave = true; ensureRec();
+  if (!rec.pubSlug) rec.pubSlug = RB.newSlug();
+  data.pubUrl = RB.SITE + 'r/' + rec.pubSlug + '/';
+  refresh();
   try {
-    const r = await fetch(AI.url + '/publish', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ html, slug: again ? pubSlug : '', title: data.title || '', places: placesForDb() }) });
+    const r = await fetch(AI.url + '/publish', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ html, slug: rec.pubSlug, title: data.title || '', places: placesForDb() }) });
     const j = await r.json();
     if (!r.ok || !j.ok) throw new Error((j.error && j.error.message) || ('HTTP ' + r.status));
     pubSlug = j.slug; pubFor = data;
-    $('pubBox').hidden = false; $('pubUrl').value = j.url; $('pubOpen').href = j.url;
+    if (j.slug !== rec.pubSlug) { rec.pubSlug = j.slug; data.pubUrl = j.url; refresh(); }
+    rec.pubUrl = j.url; rec.status = 'published'; rec.publishedAt = RB.now(); RB.log(rec, again ? '更新了已发布的网址' : '发布：' + j.url);
+    await saveNow(); showRec(); showPub();
     $('pubState').textContent = '已上传，网址正在生效（大约 1 分钟）…';
-    $('pubHint').textContent = '修改内容后再点「一键发布成网址」，会更新这个网址，不会生成新网址。';
-    btn.textContent = '更新已发布的网址';
     say('上传成功。网址大约 1 分钟后可以打开。');
     waitLive(j.url);
-  } catch (e) { say('发布失败：' + e.message, true); }
+  } catch (e) {
+    if (!again) { delete data.pubUrl; refresh(); }
+    say('发布失败：' + e.message, true);
+  }
+  btn.disabled = false;
+});
+function showPub() {
+  const url = rec && rec.pubUrl;
+  $('pubBox').hidden = !url;
+  $('publish').textContent = url ? '更新已发布的网址' : '发布并生成网址';
+  if (!url) return;
+  $('pubUrl').value = url; $('pubOpen').href = url;
+  $('pubState').textContent = '已发布';
+  $('pubHint').textContent = '修改内容后再点「更新已发布的网址」，会更新这个网址，不会生成新网址。';
+  try { const q = qrcode(0, 'M'); q.addData(url); q.make(); $('qrSvg').innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); $('qrBox').hidden = false; } catch (e) { $('qrBox').hidden = true; }
+}
+function qrPng(url) {
+  const q = qrcode(0, 'M'); q.addData(url); q.make();
+  const n = q.getModuleCount(), cell = 12, m = 4, c = document.createElement('canvas');
+  c.width = c.height = (n + m * 2) * cell;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#000';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) g.fillRect((x + m) * cell, (y + m) * cell, cell, cell);
+  return new Promise(ok => c.toBlob(ok, 'image/png'));
+}
+$('qrDl').addEventListener('click', async () => { if (rec && rec.pubUrl) saveBlob(await qrPng(rec.pubUrl), fileBase() + '-二维码.png'); });
+
+/* ---------- 我的路书：自动保存在这台电脑上 ---------- */
+let rec = null, autosave = false, saveT = 0;
+function fresh() { rec = null; autosave = true; pubSlug = ''; pubFor = null; delete data.pubUrl; RB.applySettings(data); showRec(); showPub(); }
+function ensureRec() { if (!rec) { rec = RB.record(data); RB.log(rec, '新建'); history.replaceState(null, '', '?id=' + rec.id); } return rec; }
+async function saveNow() {
+  if (!autosave || !data) return;
+  ensureRec(); RB.sync(rec, data);
+  try { await RB.books.put(rec); showRec(); $('saved').textContent = '已自动保存 ' + rec.updated.slice(11); }
+  catch (e) { $('saved').textContent = '保存失败：' + (e.message || e); }
+}
+function saveSoon() { clearTimeout(saveT); saveT = setTimeout(saveNow, 800); }
+function showRec() {
+  const el = $('recState');
+  el.hidden = !rec; if (!rec) { $('saved').textContent = autosave ? '' : '示例（改动后会自动存进「我的路书」）'; return; }
+  el.textContent = RB.STATUS[rec.status] || '草稿'; el.className = 'rec ' + rec.status;
+  $('review').hidden = rec.status === 'review' || rec.status === 'approved' || rec.status === 'published';
+}
+$('review').addEventListener('click', async () => {
+  if (!data) { say('请先导入行程资料。', true); return; }
+  autosave = true; ensureRec();
+  rec.status = 'review'; rec.review = { submitted: RB.now() }; RB.log(rec, '提交审核');
+  await saveNow(); showRec();
+  saveBlob(new Blob([html], { type: 'text/html;charset=utf-8' }), '待审核-' + fileBase() + '.html');
+  say('已提交审核，并下载了「待审核」预览文件，用微信发给主管看。主管同意后，在左边「我的路书」里点这份路书的「审核通过」，然后就能发布。');
+});
+
+/* ---------- 一键导出全套：手机版、宣传长图、行程单、二维码打成一个压缩包 ---------- */
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zip(files) {   // 不压缩的 zip（照片本来就压缩过），文件名用 UTF-8
+  const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+  const d = new Date(), dt = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate(), tm = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  for (const f of files) {
+    const name = enc.encode(f.name), b = f.data, crc = crc32(b);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true); h.setUint16(10, tm, true); h.setUint16(12, dt, true);
+    h.setUint32(14, crc, true); h.setUint32(18, b.length, true); h.setUint32(22, b.length, true); h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+    parts.push(new Uint8Array(h.buffer), name, b);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true); c.setUint16(12, tm, true); c.setUint16(14, dt, true);
+    c.setUint32(16, crc, true); c.setUint32(20, b.length, true); c.setUint32(24, b.length, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+    cen.push(new Uint8Array(c.buffer), name);
+    off += 30 + name.length + b.length;
+  }
+  const size = cen.reduce((n, x) => n + x.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, size, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...cen, new Uint8Array(e.buffer)], { type: 'application/zip' });
+}
+$('bundle').addEventListener('click', async () => {
+  if (!data) { say('请先导入行程资料。', true); return; }
+  $('expMenu').open = false;
+  const btn = $('bundle'); btn.disabled = true;
+  const enc = new TextEncoder(), files = [], miss = [];
+  const page = k => Roadbook.renderRoadbook(Object.assign({}, data, { template: k }));
+  const bytes = async b => new Uint8Array(await b.arrayBuffer());
+  try {
+    files.push({ name: '1-手机导航版路书.html', data: enc.encode(page('classic')) });
+    files.push({ name: '2-行程单（用浏览器打开后打印或另存为PDF）.html', data: enc.encode(page('sheet')) });
+    const jobs = [['sheet', '3-行程单.png']].concat((Roadbook.templates || []).filter(t => t.kind === 'poster').map((t, i) => [t.key, (4 + i) + '-宣传长图-' + t.name]));
+    for (let i = 0; i < jobs.length; i++) {
+      say('正在导出全套：第 ' + (i + 1) + ' / ' + jobs.length + ' 张图片…（导出时不要切到别的标签页，不然会暂停）', false, true);
+      const r = await drawPng(page(jobs[i][0]), tplInfo(jobs[i][0]).kind);
+      files.push({ name: jobs[i][1].replace(/\.png$/, '') + r.ext, data: await bytes(r.blob) }); if (r.miss) miss.push(jobs[i][1]);
+    }
+    if (data.pubUrl) {
+      files.push({ name: '二维码.png', data: await bytes(await qrPng(data.pubUrl)) });
+      files.push({ name: '网址.txt', data: enc.encode(data.title + '\r\n' + data.pubUrl + '\r\n') });
+    }
+    saveBlob(zip(files), fileBase() + '-全套.zip');
+    say('已导出全套「' + fileBase() + '-全套.zip」，共 ' + files.length + ' 个文件。' + (data.pubUrl ? '' : '还没发布，所以里面没有二维码和网址；发布后再导出一次就有了。') + (miss.length ? '有些照片下载不到，' + miss.join('、') + ' 里缺了几张。' : ''), !!miss.length);
+  } catch (e) { say('导出全套失败：' + (e && e.message || e), true); }
   btn.disabled = false;
 });
 async function waitLive(url) {
@@ -1107,8 +1225,18 @@ $('pubCopy').addEventListener('click', async () => {
   addEventListener('scroll', mark, { passive: true }); mark();
 }
 window.__roadbook = { get html() { return html; }, get data() { return data; }, use(d) { media.pool = []; data = d; afterData(); }, file(n, b, ai) { return load(n, b, ai); }, get pool() { return media.pool; }, places() { return placesForDb(); } };
+RB.sideNav('new');
 checkAI();
-demo();
+(async () => {
+  const id = new URLSearchParams(location.search).get('id');
+  const r = id ? await RB.books.get(id).catch(() => null) : null;
+  if (!r) { if (id) history.replaceState(null, '', './'); demo(); showRec(); return; }
+  rec = r; autosave = true; data = r.data; media.pool = [];
+  pubSlug = r.pubSlug || ''; pubFor = data;
+  if (r.pubUrl) data.pubUrl = r.pubUrl;
+  afterData(); showRec(); showPub();
+  say('已打开「' + r.title + '」（' + (RB.STATUS[r.status] || '草稿') + '，最后修改 ' + r.updated + '）。改动会自动保存。' + (r.review && r.review.note ? '审核意见：' + r.review.note : ''), r.status === 'draft' && !!(r.review && r.review.note));
+})();
 }
 </script>
 </body>
