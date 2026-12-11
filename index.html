@@ -113,6 +113,24 @@ textarea{resize:vertical;line-height:1.55}
 .daybox .dt{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:10px;align-items:center;margin-bottom:8px}
 .daybox .dt b{font:italic 400 22px "Songti SC","STSong",serif;color:var(--chili)}
 .daybox textarea{min-height:120px}
+.fsec{border:1px solid var(--line);border-radius:10px;margin-top:10px;background:var(--panel)}
+.fsec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px}
+.fsec>summary::-webkit-details-marker{display:none}
+.fsec>summary:hover{background:var(--soft)}
+.fsec[open]>summary{border-bottom:1px solid var(--line);border-radius:10px 10px 0 0}
+.fsec>summary b{font-size:14.5px;flex:none}
+.fsec>summary .dn{display:inline-grid;place-items:center;min-width:34px;height:24px;border-radius:6px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);font-size:12.5px;color:var(--ink)}
+.fsec[open]>summary .dn{background:var(--pri);color:var(--pri-ink);box-shadow:none}
+.fsec>summary .dtt{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+.fsec>summary .fmeta{margin-left:auto;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;text-align:right}
+.fsec>summary .fmeta em{font-style:normal;color:var(--err);margin-left:8px}
+.fsec>summary i{width:7px;height:7px;flex:none;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+.fsec[open]>summary i{transform:rotate(-135deg) translate(-2px,-2px)}
+.fbody{padding:14px}
+.fbody textarea{min-height:110px}
+.fdays{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 0;font-size:13px;color:var(--muted)}
+.flk{border:0;background:none;color:var(--chili);min-height:0;padding:0;font-size:13px}
+@media(max-width:600px){.fsec>summary{flex-wrap:wrap}.fsec>summary .fmeta{margin-left:0;flex-basis:100%;text-align:left;order:3}}
 .pinfo details{margin-top:8px}
 .prow{display:grid;grid-template-columns:minmax(6em,auto) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}
 .prow b{font-size:14px}
@@ -766,37 +784,54 @@ $('imgFile').addEventListener('change', async e => {
   } catch (err) { imgSay('这张图片打不开，请换一张 JPG 或 PNG。'); }
 });
 
+// 每一块折叠成一行，点开再改；重画表单时保留展开的那几块
+function sec(key, head, meta, body, open) {
+  return '<details class="fsec" data-sec="' + key + '"' + (open ? ' open' : '') + '><summary>' + head + '<small class="fmeta"' + (key[0] === 'd' ? ' id="' + key + '-meta"' : '') + '>' + meta + '</small><i></i></summary><div class="fbody">' + body + '</div></details>';
+}
+function dayMeta(d) {
+  const n = d.places.length, miss = d.places.filter(p => needsLocal(d, p)).length, ph = (d.photos || []).length;
+  return [n ? n + ' 个地点' : '没有地点', ph ? ph + ' 张照片' : '', d.tip ? '有提示' : ''].filter(Boolean).join(' · ') + (miss ? '<em>' + miss + ' 个缺外文名</em>' : '');
+}
 function buildForm() {
   if (!data) return;
   while (data.contacts.length < 2) data.contacts.push({ role: data.contacts.length ? '司机' : '导游', name: '', tel: '' });
   const f = $('form');
+  const was = new Set([...f.querySelectorAll('details.fsec[open]')].map(x => x.dataset.sec));
+  const first = !f.querySelector('details.fsec');
+  const op = k => first ? k === 'base' : was.has(k);
+  const ct = data.contacts.filter(c => c.name || c.tel);
   f.innerHTML =
-    '<div class="fields">' + imgLine('cover') +
-    '<div style="grid-column:1/-1"><label class="f" for="f-title">路书标题</label><input id="f-title" data-k="title" value="' + esc(data.title) + '"></div>' +
-    '<div><label class="f" for="f-org">旅行社名称</label><input id="f-org" data-k="org" value="' + esc(data.org) + '"></div>' +
-    '<div><label class="f" for="f-start">出发日期</label><input id="f-start" type="date" data-k="startDate" value="' + esc(data.startDate) + '"></div>' +
-    '<div><label class="f" for="f-pax">人数</label><input id="f-pax" data-k="pax" inputmode="numeric" value="' + esc(data.pax) + '"></div>' +
-    '<div><label class="f" for="f-city">导航城市（多城市可留空）</label><input id="f-city" data-k="city" value="' + esc(data.city) + '"></div>' +
-    '<div><label class="f" for="f-country">目的地国家（出境线路填写）</label><input id="f-country" data-k="country" placeholder="例如 土耳其" value="' + esc(data.country || '') + '"></div></div>' +
-    '<div class="daybox"><label class="f">联系人（会出现在路书底部，客户可一键拨打）</label>' +
-    data.contacts.map((c, i) => '<div class="contact"><input aria-label="角色" data-c="' + i + '" data-ck="role" value="' + esc(c.role) + '"><input aria-label="姓名" data-c="' + i + '" data-ck="name" placeholder="姓名" value="' + esc(c.name) + '"><input aria-label="电话" data-c="' + i + '" data-ck="tel" placeholder="电话" inputmode="tel" value="' + esc(c.tel) + '"></div>' + imgLine('c:' + i)).join('') + '</div>' +
-    data.days.map((d, i) =>
-      '<div class="daybox" data-day="' + i + '"><div class="dt"><b>D' + (i + 1) + '</b><input aria-label="第' + (i + 1) + '天标题" data-dk="title" value="' + esc(d.title) + '"></div>' +
-      '<label class="f" for="d' + i + '-text">行程（一行一项，行首可写时间，如 14:00）</label><textarea id="d' + i + '-text" data-dk="text">' + esc(d.text) + '</textarea>' +
+    sec('base', '<b>基本信息</b>', esc([data.startDate, data.pax ? data.pax + ' 人' : '', data.org].filter(Boolean).join(' · ') || '标题、出发日期、封面'),
+      '<div class="fields">' + imgLine('cover') +
+      '<div style="grid-column:1/-1"><label class="f" for="f-title">路书标题</label><input id="f-title" data-k="title" value="' + esc(data.title) + '"></div>' +
+      '<div><label class="f" for="f-org">旅行社名称</label><input id="f-org" data-k="org" value="' + esc(data.org) + '"></div>' +
+      '<div><label class="f" for="f-start">出发日期</label><input id="f-start" type="date" data-k="startDate" value="' + esc(data.startDate) + '"></div>' +
+      '<div><label class="f" for="f-pax">人数</label><input id="f-pax" data-k="pax" inputmode="numeric" value="' + esc(data.pax) + '"></div>' +
+      '<div><label class="f" for="f-city">导航城市（多城市可留空）</label><input id="f-city" data-k="city" value="' + esc(data.city) + '"></div>' +
+      '<div><label class="f" for="f-country">目的地国家（出境线路填写）</label><input id="f-country" data-k="country" placeholder="例如 土耳其" value="' + esc(data.country || '') + '"></div></div>', op('base')) +
+    sec('contact', '<b>联系人</b>', ct.length ? esc(ct.map(c => c.role + (c.name ? ' ' + c.name : '')).join('、')) : '还没填，会出现在路书底部，客人可一键拨打',
+      data.contacts.map((c, i) => '<div class="contact"><input aria-label="角色" data-c="' + i + '" data-ck="role" value="' + esc(c.role) + '"><input aria-label="姓名" data-c="' + i + '" data-ck="name" placeholder="姓名" value="' + esc(c.name) + '"><input aria-label="电话" data-c="' + i + '" data-ck="tel" placeholder="电话" inputmode="tel" value="' + esc(c.tel) + '"></div>' + imgLine('c:' + i)).join(''), op('contact')) +
+    '<div class="fdays"><span>每日行程（' + data.days.length + ' 天，点开修改）</span><button type="button" class="flk" id="fAll">全部展开</button></div>' +
+    data.days.map((d, i) => sec('d' + i, '<b class="dn">D' + (i + 1) + '</b><span class="dtt" id="d' + i + '-sum">' + esc(d.title || '（没有标题）') + '</span>', dayMeta(d),
+      '<div data-day="' + i + '">' +
+      '<label class="f" for="d' + i + '-title">当天标题</label><input id="d' + i + '-title" data-dk="title" value="' + esc(d.title) + '">' +
+      '<label class="f" for="d' + i + '-text" style="margin-top:10px">行程（一行一项，行首可写时间，如 14:00）</label><textarea id="d' + i + '-text" data-dk="text">' + esc(d.text) + '</textarea>' +
       '<label class="f" for="d' + i + '-places" style="margin-top:8px">可导航的地点（用逗号分隔，可增删）</label><input id="d' + i + '-places" data-dk="places" value="' + esc(d.places.join('，')) + '">' +
       '<div class="found" id="d' + i + '-chips">' + d.chips.map(c => '<span>' + esc(c) + '</span>').join('') + '</div>' +
       '<div id="d' + i + '-ph">' + dayPhotos(d, i) + '</div>' +
       '<div class="pinfo" id="d' + i + '-pinfo">' + placeRows(d) + '</div>' +
-      '<label class="f" for="d' + i + '-tip" style="margin-top:8px">当日提示（选填）</label><input id="d' + i + '-tip" data-dk="tip" value="' + esc(d.tip) + '"></div>').join('') +
-    '<div class="daybox fields">' +
-    '<div><label class="f" for="f-inc">费用包含（一行一项）</label><textarea id="f-inc" rows="5" data-l="include">' + esc(data.include.join('\n')) + '</textarea></div>' +
-    '<div><label class="f" for="f-exc">费用不含（一行一项）</label><textarea id="f-exc" rows="5" data-l="exclude">' + esc(data.exclude.join('\n')) + '</textarea></div>' +
-    '<div style="grid-column:1/-1"><label class="f" for="f-notes">出行提示（一行一项）</label><textarea id="f-notes" rows="4" data-l="notes">' + esc(data.notes.join('\n')) + '</textarea></div>' +
-    '<div style="grid-column:1/-1"><details><summary>条款说明（' + (data.termsFromDoc ? '来自上传的文件' : '公司默认条款') + '，在路书里默认收起，客人可以点开看；可以直接修改）</summary>' +
-    '<textarea id="f-terms" rows="12" data-k="terms" style="margin-top:8px">' + esc(data.terms || '') + '</textarea>' +
-    '<div class="row"><button type="button" id="termsReset">恢复公司默认条款</button></div></details>' +
-    '<details style="margin-top:10px"' + (data.special ? ' open' : '') + '><summary>本团说明（签证材料、自费项目等这条线路自己的内容；路书里单独一栏，默认收起；没有就留空）</summary>' +
-    '<textarea id="f-special" rows="8" data-k="special" style="margin-top:8px" placeholder="例如：签证材料、境外自费项目及价格">' + esc(data.special || '') + '</textarea></details></div></div>';
+      '<label class="f" for="d' + i + '-tip" style="margin-top:8px">当日提示（选填）</label><input id="d' + i + '-tip" data-dk="tip" value="' + esc(d.tip) + '"></div>', op('d' + i))).join('') +
+    sec('fees', '<b>费用和提示</b>', '包含 ' + data.include.length + ' 项 · 不含 ' + data.exclude.length + ' 项 · 提示 ' + data.notes.length + ' 条',
+      '<div class="fields">' +
+      '<div><label class="f" for="f-inc">费用包含（一行一项）</label><textarea id="f-inc" rows="5" data-l="include">' + esc(data.include.join('\n')) + '</textarea></div>' +
+      '<div><label class="f" for="f-exc">费用不含（一行一项）</label><textarea id="f-exc" rows="5" data-l="exclude">' + esc(data.exclude.join('\n')) + '</textarea></div>' +
+      '<div style="grid-column:1/-1"><label class="f" for="f-notes">出行提示（一行一项）</label><textarea id="f-notes" rows="4" data-l="notes">' + esc(data.notes.join('\n')) + '</textarea></div></div>', op('fees')) +
+    sec('terms', '<b>条款和本团说明</b>', (data.termsFromDoc ? '条款来自上传的文件' : '公司默认条款') + (data.special ? ' · 有本团说明' : ''),
+      '<label class="f" for="f-terms">条款说明（在路书里默认收起，客人可以点开看）</label>' +
+      '<textarea id="f-terms" rows="12" data-k="terms">' + esc(data.terms || '') + '</textarea>' +
+      '<div class="row"><button type="button" id="termsReset">恢复公司默认条款</button></div>' +
+      '<label class="f" for="f-special" style="margin-top:12px">本团说明（签证材料、自费项目等这条线路自己的内容；路书里单独一栏；没有就留空）</label>' +
+      '<textarea id="f-special" rows="8" data-k="special" placeholder="例如：签证材料、境外自费项目及价格">' + esc(data.special || '') + '</textarea>', op('terms'));
 }
 
 function placeRows(d) {
@@ -830,6 +865,7 @@ function onEdit(e) {
     const row = t.closest('.prow'), w = row.querySelector('.warn');
     if (needsLocal(d, t.dataset.pn)) { if (!w) row.insertAdjacentHTML('beforeend', '<small class="warn">出境地点缺少外文名称：导航只能用中文名搜索，也不会显示「给司机看」。请填写当地语言或英文名称</small>'); }
     else if (w) w.remove();
+    const pm = $('d' + i + '-meta'); if (pm) pm.innerHTML = dayMeta(d);
     clearTimeout(timer); timer = setTimeout(refresh, 250); return;
   }
   if (t.dataset.k) data[t.dataset.k] = t.value;
@@ -847,6 +883,8 @@ function onEdit(e) {
         $('d' + i + '-pinfo').innerHTML = placeRows(d);
       }
     }
+    $('d' + i + '-sum').textContent = d.title || '（没有标题）';
+    $('d' + i + '-meta').innerHTML = dayMeta(d);
   }
   autosave = true;
   if (rec && (rec.status === 'review' || rec.status === 'approved')) { RB.log(rec, '审核后又修改了内容，需要重新提交审核'); rec.status = 'draft'; rec.review = null; showRec(); say('内容改动了，审核状态已退回「草稿」，需要重新提交审核。', true); }
@@ -929,6 +967,11 @@ $('pal').addEventListener('click', e => {
 
 $('form').addEventListener('input', onEdit);
 $('form').addEventListener('click', onImgClick);
+$('form').addEventListener('click', e => {
+  if (e.target.id !== 'fAll') return;
+  const ds = [...$('form').querySelectorAll('details.fsec[data-sec^="d"]')], open = !ds.every(x => x.open);
+  ds.forEach(x => { x.open = open; }); e.target.textContent = open ? '全部收起' : '全部展开';
+});
 $('form').addEventListener('click', e => { if (e.target.id === 'termsReset' && data) { data.terms = TERMS_DEFAULT; data.termsFromDoc = false; $('f-terms').value = TERMS_DEFAULT; refresh(); } });
 $('file').addEventListener('change', async e => { const f = e.target.files[0]; if (f) load(f.name, await f.arrayBuffer()); e.target.value = ''; });
 const drop = $('drop');
