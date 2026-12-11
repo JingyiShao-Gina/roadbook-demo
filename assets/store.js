@@ -11,6 +11,7 @@
     bed: '<path d="M3 18V7M3 13h18v5M21 18v-5a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10.5" r="1.5"/>',
     cup: '<path d="M5 8h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V8zM16 9h2a2 2 0 0 1 0 4h-2M8 3v2M11 3v2"/>',
     phone: '<path d="M7 3h10v18H7zM11 18h2"/>',
+    folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>'
   };
   var NAV = [
@@ -26,7 +27,7 @@
     };
     el.innerHTML = NAV.map(function (g) {
       // 示例默认收起，点标题展开；展开状态记在这台电脑上
-      if (g[0] === '示例') return '<details class="fold" id="navFold"' + (localStorage.getItem('roadbook.navSamples') === '1' ? ' open' : '') + '><summary><h3>' + g[0] + '</h3></summary>' + g[1].map(link).join('') + '</details>';
+      if (g[0] === '示例') return '<details class="fold" id="navFold"' + (localStorage.getItem('roadbook.navSamples') === '1' ? ' open' : '') + '><summary title="示例路书"><svg viewBox="0 0 24 24" aria-hidden="true">' + I.folder + '</svg>示例路书<small>' + g[1].length + '</small><i></i></summary><div class="sub">' + g[1].map(link).join('') + '</div></details>';
       return '<h3>' + g[0] + '</h3>' + g[1].map(link).join('');
     }).join('');
     var f = document.getElementById('navFold');

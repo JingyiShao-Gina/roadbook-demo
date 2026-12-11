@@ -28,7 +28,7 @@ a{color:inherit;text-underline-offset:3px}
 .side a svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;color:var(--muted)}
 .side a[aria-current] svg{color:var(--ink)}
 .side a small{margin-left:auto;font-size:12px;color:var(--muted)}
-.fold summary{list-style:none;cursor:pointer;display:flex;align-items:center;border-radius:8px}.fold summary::-webkit-details-marker{display:none}.fold summary h3{flex:1}.fold summary::after{content:"";width:6px;height:6px;margin-right:12px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);transition:transform .15s}.fold[open] summary::after{transform:rotate(45deg)}.fold summary:hover h3{color:var(--ink)}@media(max-width:1180px){.fold summary::after{margin:0 auto}.fold summary h3{flex:0}}
+.side{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin}.fold{margin-top:16px}.fold summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:14px;color:var(--ink)}.fold summary::-webkit-details-marker{display:none}.fold summary:hover{background:var(--soft)}.fold summary svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;color:var(--muted)}.fold summary small{margin-left:auto;font-size:12px;color:var(--muted)}.fold summary i{width:6px;height:6px;flex:none;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);transition:transform .15s;margin-right:2px}.fold[open] summary i{transform:rotate(45deg)}.fold .sub a{padding-left:22px;font-size:13.5px}.fold .sub a svg{display:none}@media(max-width:1180px){.fold{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}.fold summary{font-size:0;justify-content:center;padding:10px 0;gap:0}.fold summary small,.fold summary i{display:none}.fold summary svg{width:18px;height:18px}.fold .sub a{padding:10px 0;font-size:0}.fold .sub a svg{display:block;width:16px;height:16px}.side{scrollbar-width:none}}
 .side .foot{margin-top:auto;border-top:1px solid var(--line);padding:12px 8px 0}
 .ai{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px;color:var(--muted)}
 .ai i{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
@@ -248,7 +248,7 @@ button.primary{background:var(--pri);border-color:var(--pri);color:var(--pri-ink
 <script src="vendor/mammoth.browser.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
 <script src="vendor/qrcode.js"></script>
-<script src="assets/store.js?v=20261211b"></script>
+<script src="assets/store.js?v=20261211c"></script>
 <script src="assets/roadbook.js?v=20261211c"></script>
 <script>
 {
