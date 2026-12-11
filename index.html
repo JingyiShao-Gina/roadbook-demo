@@ -153,13 +153,13 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none}
 
     <div class="step">
       <h2>发布</h2>
-      <div class="row" style="margin-top:0"><button type="button" class="primary" id="publish">发布并生成网址</button><button type="button" id="download">下载 HTML 文件</button><button type="button" id="openNew">新窗口打开</button></div>
+      <div class="row" style="margin-top:0"><button type="button" class="primary" id="publish">发布并生成网址</button><button type="button" id="savePng" hidden>保存为图片</button><button type="button" id="printPdf" hidden>打印 / 存为 PDF</button><button type="button" id="download">下载 HTML 文件</button><button type="button" id="openNew">新窗口打开</button></div>
       <div class="pub" id="pubBox" hidden>
         <b id="pubState">已发布</b>
         <div class="pubrow"><input id="pubUrl" readonly aria-label="路书网址"><button type="button" id="pubCopy">复制网址</button><a class="dl" id="pubOpen" target="_blank" rel="noopener">打开</a></div>
         <small id="pubHint"></small>
       </div>
-      <p class="hint">一键发布需要先启动 AI 助手。发布后的网址<b>任何人都能打开</b>，不要发布含客户个人信息或公司敏感内容的路书。也可以下载 .html 文件直接用微信发送。</p>
+      <p class="hint">一键发布需要先启动 AI 助手。发布后的网址<b>任何人都能打开</b>，不要发布含客户个人信息或公司敏感内容的路书。也可以下载 .html 文件直接用微信发送。宣传长图可以「保存为图片」发朋友圈；行程单可以「打印 / 存为 PDF」，在打印窗口里把打印机选成「另存为 PDF」就能存成文件。</p>
       <p class="hint">已生成的示例路书：<a href="uae-7d-ai/"><b>北京EK悦享阿联酋 5 晚 7 日 · 真实行程 AI 版</b></a> · <a href="istanbul-3d-ai/">伊斯坦布尔 3 日 · 出境 AI 版</a> · <a href="dali-lijiang-5d-ai/">大理丽江 5 日 · AI 版</a> · <a href="dali-lijiang-5d/">大理丽江 5 日 · 规则版（来自 Word）</a> · <a href="xian-3d/">西安 3 日（来自 PDF）</a> · <a href="chengdu-4d/">成都 4 日（设计样稿）</a></p>
     </div>
   </main>
@@ -173,7 +173,7 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none}
 
 <script src="vendor/mammoth.browser.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
-<script src="assets/roadbook.js?v=20261211"></script>
+<script src="assets/roadbook.js?v=20261211b"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -817,6 +817,9 @@ function refresh() {
   $('frame').srcdoc = html;
   clearTimeout(tplTimer); tplTimer = setTimeout(drawTpls, 1500);
   coverPalette();
+  const kind = ((Roadbook.templates || []).find(t => t.key === data.template) || {}).kind;
+  $('savePng').hidden = kind !== 'poster' && kind !== 'sheet';
+  $('printPdf').hidden = kind !== 'sheet';
 }
 
 // 路书主色从封面照片里取；换了封面就重新取，业务员也可以在取出的几种颜色里换
@@ -888,6 +891,109 @@ $('openNew').addEventListener('click', () => {
   w.document.open();
   w.document.write(html);
   w.document.close();
+});
+// ---------- 导出：宣传长图 / 行程单存成图片，行程单打印或存 PDF ----------
+const fileBase = () => ((data && data.title) || '路书').replace(/[\\/:*?"<>|]+/g, ' ').trim().slice(0, 60) || '路书';
+function saveBlob(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+// 图片转成内嵌数据（太大的缩到 1400 像素宽），这样整页画成一张图时不会缺图
+async function toDataUrl(u) {
+  if (/^data:/.test(u)) return u;
+  const r = await fetch(new URL(u, location.href).href, { mode: 'cors' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const b = await r.blob();
+  try {
+    const bm = await createImageBitmap(b);
+    const k = Math.min(1, 1400 / bm.width), c = document.createElement('canvas');
+    c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k);
+    c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.86);
+  } catch (e) {
+    return await new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = no; f.readAsDataURL(b); });
+  }
+}
+function loadFrame(src, w, h) {
+  return new Promise(ok => {
+    const f = document.createElement('iframe');
+    f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+    f.style.cssText = 'position:fixed;left:-10000px;top:0;width:' + w + 'px;height:' + h + 'px;border:0;visibility:hidden';
+    f.onload = async () => {
+      const d = f.contentDocument;
+      await Promise.all([...d.images].map(i => i.decode().catch(() => {})));
+      try { await d.fonts.ready; } catch (e) {}
+      ok(f);
+    };
+    f.srcdoc = src; document.body.appendChild(f);
+  });
+}
+async function exportPng(btn) {
+  const kind = ((Roadbook.templates || []).find(t => t.key === data.template) || {}).kind;
+  const W = kind === 'sheet' ? 820 : 390, VH = 844;  // 行程单按电脑上的表格版式出图
+  const old = btn.textContent; btn.disabled = true; btn.textContent = '正在生成图片…';
+  say('正在把路书画成一张长图，图片多的话要等十几秒…', false, true);
+  let fr;
+  try {
+    // 去掉脚本；屏幕高度单位换成手机屏幕的固定高度，否则整张长图会被当成一屏
+    let src = html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/\sloading="lazy"/g, '')
+      .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, m => m.replace(/(\d*\.?\d+)(?:s|d|l)?vh\b/g, (_, n) => (n * VH / 100).toFixed(1) + 'px'));
+    const urls = new Set();
+    src.replace(/\ssrc="([^"]+)"/g, (_, u) => urls.add(u));
+    src.replace(/url\((['"]?)([^'")]+)\1\)/g, (_, q, u) => { if (!/^(data:|#)/.test(u)) urls.add(u); });
+    let miss = 0;
+    const map = new Map();
+    await Promise.all([...urls].map(async u => {
+      try { map.set(u, await toDataUrl(u.replace(/&amp;/g, '&'))); } catch (e) { miss++; map.set(u, ''); }
+    }));
+    src = src.replace(/(\ssrc=")([^"]+)"/g, (m, a, u) => map.has(u) ? (map.get(u) ? a + map.get(u) + '"' : ' data-gone="1"') : m)
+      .replace(/url\((['"]?)([^'")]+)\1\)/g, (m, q, u) => map.get(u) ? 'url("' + map.get(u) + '")' : m);
+    fr = await loadFrame(src, W, VH);
+    const doc = fr.contentDocument;
+    doc.querySelectorAll('img[data-gone]').forEach(i => i.remove());
+    // 竖排文字画成图片时浏览器会按别的方式排版，先把它们在页面里的实际大小固定下来
+    const vert = [...doc.body.querySelectorAll('*')].filter(el => /^vertical|^sideways/.test(fr.contentWindow.getComputedStyle(el).writingMode) && !/^vertical|^sideways/.test(fr.contentWindow.getComputedStyle(el.parentElement).writingMode));
+    vert.map(el => [el, el.getBoundingClientRect()]).forEach(([el, r]) => { el.style.boxSizing = 'border-box'; el.style.width = r.width + 'px'; el.style.height = r.height + 'px'; el.style.maxHeight = 'none'; el.style.flex = 'none'; });
+    const H = Math.ceil(Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight));
+    const scale = Math.max(1, Math.min(kind === 'sheet' ? 2 : 3, Math.floor(32000 / H * 10) / 10));
+    doc.documentElement.style.height = 'auto';
+    const xhtml = new XMLSerializer().serializeToString(doc.documentElement);
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + Math.round(W * scale) + '" height="' + Math.round(H * scale) + '" viewBox="0 0 ' + W + ' ' + H + '"><foreignObject x="0" y="0" width="' + W + '" height="' + H + '">' + xhtml + '</foreignObject></svg>';
+    const img = new Image();
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    await img.decode();
+    const c = document.createElement('canvas');
+    c.width = Math.round(W * scale); c.height = Math.round(H * scale);
+    const g = c.getContext('2d');
+    g.fillStyle = getComputedStyle(doc.body).backgroundColor || '#fff'; g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('图片太大，浏览器画不出来')), 'image/png'));
+    const tpl = ((Roadbook.templates || []).find(t => t.key === data.template) || {}).name || '';
+    const name = fileBase() + (tpl ? '-' + tpl : '') + '.png';
+    saveBlob(blob, name);
+    say('已保存图片「' + name + '」' + (miss ? '。有 ' + miss + ' 张照片下载不到，图里没有它们。' : '。'), !!miss);
+  } catch (e) {
+    say('保存图片失败：' + (e && e.message || e) + '。可以换用 Edge 或 Chrome 浏览器再试，或者先「下载 HTML 文件」。', true);
+  } finally {
+    if (fr) fr.remove();
+    btn.disabled = false; btn.textContent = old;
+  }
+}
+$('savePng').addEventListener('click', e => { if (!html) { say('请先导入行程资料。', true); return; } exportPng(e.currentTarget); });
+$('printPdf').addEventListener('click', async e => {
+  if (!html) { say('请先导入行程资料。', true); return; }
+  const btn = e.currentTarget; btn.disabled = true;
+  say('正在准备打印…');
+  const fr = await loadFrame(html.replace(/<title>[\s\S]*?<\/title>/i, '<title>' + fileBase().replace(/[<&]/g, '') + '</title>'), 794, 1123);
+  btn.disabled = false;
+  const w = fr.contentWindow;
+  const done = () => setTimeout(() => fr.remove(), 500);
+  w.addEventListener('afterprint', done);
+  setTimeout(done, 10 * 60 * 1000);
+  w.focus(); w.print();
+  say('已打开打印窗口。要存成 PDF 文件，把打印机选成「另存为 PDF」或「Microsoft Print to PDF」。');
 });
 let pubSlug = '', pubFor = null;
 $('publish').addEventListener('click', async () => {
