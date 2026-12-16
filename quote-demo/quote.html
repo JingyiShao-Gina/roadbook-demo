@@ -27,6 +27,8 @@ else (function () {
   document.title = title;
   var li = function (xs) { return '<ul>' + xs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
   var h = '<h1>' + esc(title) + '</h1><div class="meta">报价状态：<span class="st ' + ({ '参考价': 'ref', '待核价': 'miss' }[q.status] || '') + '">' + esc(st) + '</span>　|　版本：第 ' + v.no + ' 版　|　报价日期：' + esc(v.created.slice(0, 10)) + '　|　有效期至：' + esc(q.valid_until) + '</div>';
+  var par = v.parent_id ? (YKB.API.version(v.parent_id) || {}).v : null;
+  if (par && par.quote.per_head && q.per_head) { var dd = q.per_head - par.quote.per_head; h += '<div class="meta" style="margin-top:6px;color:#1f2329"><b>比第 ' + par.no + ' 版：每人 ' + (dd >= 0 ? '+' : '-') + m(Math.abs(dd)) + '，全团 ' + (dd >= 0 ? '+' : '-') + m(Math.abs(dd) * q.pax) + '</b>（' + esc(v.request || '') + '）</div>'; }
   h += '<table style="margin-top:14px"><tr><th>出发日期</th><th>人数</th><th>每人价格</th><th>全团总价</th></tr><tr class="sum"><td>' + esc(n.date || '待定') + '</td><td>' + q.pax + ' 人</td><td>' + (q.per_head ? m(q.per_head) : '待核价') + '</td><td>' + (q.price ? m(q.price) : '待核价') + '</td></tr></table>';
   h += '<h2>方案特点</h2>' + li(sel.highlights || []);
   h += '<h2>行程安排</h2><table><tr><th style="width:42px">天</th><th>行程</th><th style="width:150px">用餐</th><th style="width:190px">住宿</th></tr>';

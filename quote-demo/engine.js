@@ -224,8 +224,13 @@
   }
   function full(id) { var q = clone(inq(id)); q.versions = st.versions.filter(function (v) { return v.inquiry_id === id; }).sort(function (a, b) { return a.tier.localeCompare(b.tier) || a.no - b.no; }); return q; }
 
+  var KIND_CN = { price: '请销售核价', order: '下单申请' };
+  function closeReq(iid, kind, result) {
+    (inq(iid).todo || []).forEach(function (t) { if (t.status === 'open' && t.kind === kind) { t.status = 'done'; t.result = result; t.done_at = now(); } });
+    save();
+  }
   var API = {
-    list: function () { return st.inquiries.slice().reverse().map(function (q) { return { id: q.id, raw: q.raw, created: q.created, deal: !!q.deal, has_plans: !!q.route }; }); },
+    list: function () { return st.inquiries.slice().reverse().map(function (q) { return { id: q.id, raw: q.raw, created: q.created, deal: !!q.deal, has_plans: !!q.route, todo: (q.todo || []).filter(function (t) { return t.status === 'open'; }).map(function (t) { return t.kind_cn; }) }; }); },
     get: function (id) { return full(id); },
     create: function (raw) {
       var q = { id: st.seq++, raw: raw, replies: [], extract: clone(D.extract1), needs: needsFrom(D.extract1), route: null, common: null, plans: null, deal: null, created: now() };
@@ -234,7 +239,10 @@
     reply: function (id, text) { var q = inq(id); q.replies.push(text); q.extract = clone(D.extract2); q.needs = needsFrom(D.extract2); save(); return full(id); },
     needs: function (id, ch) { var q = inq(id); Object.assign(q.needs, ch); if ('date' in ch) q.needs.date = ch.date ? normDate(ch.date) : null; save(); return full(id); },
     plans: function (id) {
-      var q = inq(id), n = assumptions(q.needs);
+      var q = inq(id);
+      var miss = [['destination', '目的地'], ['pax', '人数']].filter(function (k) { return !(q.needs || {})[k[0]]; }).map(function (k) { return k[1]; });
+      if (miss.length) throw new Error('还不能出方案：缺' + miss.join('、') + '，请先问客户（或在「核对 / 修改 AI 提取的信息」里填上）');
+      var n = assumptions(q.needs);
       st.versions = st.versions.filter(function (v) { return v.inquiry_id !== id; });
       q.route = clone(D.route); q.common = clone(D.common); q.plans = { model: D.plans_model }; q.deal = null;
       ['A', 'B', 'C'].forEach(function (t) {
@@ -273,7 +281,8 @@
         addPrice({ category: l.category || '其他', city: r.city || l.city || '全程', resourceName: r.name || ((l.city || '') + (l.level || '') + (l.category || '') + '（销售核价）'), serviceLevel: l.level, unit: unit, baseMin: price });
         done.push(l.label + '：销售核价 ¥' + fmt(price) + '/' + unit + '，已存进资源库');
       });
-      save(); return API.reprice(vid, 'refill', '销售补价后重新核价', done);
+      save(); var res = API.reprice(vid, 'refill', '销售补价后重新核价', done), nv = ver(res.new_version);
+      closeReq(v.inquiry_id, 'price', '已补价，生成' + nv.sel.name + ' 第 ' + nv.no + ' 版（' + nv.quote.status + '）'); res.inquiry = full(v.inquiry_id); return res;
     },
     adjust: function (vid, per) {
       var v = ver(vid), q = clone(v.quote); if (q.cost == null) throw new Error('还有待核价项，没有总价，不能改价');
@@ -284,6 +293,13 @@
       var v = ver(vid), res = checkOrder(v.quote, v.budget), exp = v.quote.valid_until, expired = !!(exp && exp < today());
       res.expired = expired;
       res.rules.unshift(expired ? { rule: '报价在有效期内', ok: false, detail: '有效期到 ' + exp + '，已过期：请先「重新核价」，价格有变要找客户确认' } : { rule: '报价在有效期内', ok: true, detail: '有效期到 ' + exp });
+      if (!expired && v.quote.cost != null) {
+        var q = inq(v.inquiry_id), now = priceSel(assumptions(q.needs), v.tier, v.sel, v.overrides, q.route, q.common)[0], rr;
+        if (now.cost == null) rr = { rule: '下单前复查资源库', ok: false, detail: '有价格已失效或下架，请重新核价' };
+        else if (now.cost > v.quote.cost) rr = { rule: '下单前复查资源库', ok: false, detail: '成本比报价时涨了 ¥' + fmt(now.cost - v.quote.cost) + '（全团）：请重新核价，或主管批准按原价接单（差价公司承担）' };
+        else rr = { rule: '下单前复查资源库', ok: true, detail: '资源库价格没有上涨' };
+        res.rules.splice(1, 0, rr); if (!rr.ok) res.can_order = false;
+      }
       if (expired) res.can_order = false;
       return res;
     },
@@ -292,7 +308,17 @@
       if (!chk.can_order && (chk.expired || !approver || v.quote.price == null))
         return { ok: false, check: chk, msg: '不能下单：' + (chk.expired ? '报价已过期，请先重新核价' : v.quote.price == null ? '还有待核价项，没有总价' : '需要主管批准（填写批准人和原因）'), inquiry: full(v.inquiry_id) };
       inq(v.inquiry_id).deal = { version_id: vid, label: v.sel.name + ' 第 ' + v.no + ' 版', price: v.quote.price, per_head: v.quote.per_head, cost: v.quote.cost, at: now(), approver: approver || null, reason: reason || null, check: chk, note: '定制团，没有对应产品，用报价快照下单' };
+      closeReq(v.inquiry_id, 'order', '销售已确认成交：' + v.sel.name + ' 第 ' + v.no + ' 版');
       save(); return { ok: true, inquiry: full(v.inquiry_id) };
+    },
+    request: function (vid, kind, note) {
+      var v = ver(vid), q = inq(v.inquiry_id); q.todo = q.todo || [];
+      if (!q.todo.some(function (t) { return t.status === 'open' && t.kind === kind && t.version_id === vid; })) {
+        if (kind === 'order') { var c = API.check(vid); note = (note ? note + '；' : '') + (c.can_order ? '下单检查已通过' : '下单检查未通过：' + c.rules.filter(function (r) { return !r.ok; }).map(function (r) { return r.rule; }).join('、')); }
+        q.todo.push({ id: q.todo.length + 1, kind: kind, kind_cn: KIND_CN[kind], version_id: vid, label: v.sel.name + ' 第 ' + v.no + ' 版', note: note || '', at: now(), status: 'open' });
+        save();
+      }
+      return { ok: true, inquiry: full(v.inquiry_id) };
     },
     settings: function () { return clone(st.settings); },
     saveSettings: function (c) { Object.keys(c).forEach(function (k) { st.settings[k] = (c[k] && typeof c[k] === 'object' && st.settings[k]) ? Object.assign(st.settings[k], c[k]) : c[k]; }); save(); return clone(st.settings); },
