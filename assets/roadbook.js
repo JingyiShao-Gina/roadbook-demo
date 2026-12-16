@@ -104,7 +104,7 @@
 
   function parseItinerary(raw) {
     var lines = String(raw || '').replace(/\r/g, '').split('\n').map(function (l) { return l.replace(/ /g, ' ').trim(); }).filter(Boolean);
-    var data = { title: '', org: '示例旅行社', startDate: '', pax: '', city: '', contacts: [], days: [], include: [], exclude: [], notes: [] };
+    var data = { title: '', org: '领航国际旅游集团', startDate: '', pax: '', city: '', contacts: [], days: [], include: [], exclude: [], notes: [] };
     var meta = [], cur = null, section = null;
     lines.forEach(function (line, i) {
       var dm = line.match(DAY_RE);
