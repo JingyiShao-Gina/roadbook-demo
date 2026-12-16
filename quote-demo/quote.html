@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>报价单</title>
+<style>
+body{margin:0;background:#f2f3f5;font:14px/1.6 "Microsoft YaHei",system-ui,sans-serif;color:#1f2329}
+.bar{position:sticky;top:0;background:#fff;border-bottom:1px solid #e3e5e8;padding:10px 20px;display:flex;gap:8px;align-items:center}
+.bar b{flex:1}.bar button{border:1px solid #d0d3d6;background:#fff;border-radius:8px;padding:6px 14px;cursor:pointer;font:inherit;font-size:13px}.bar button.pri{background:#1f2329;color:#fff;border-color:#1f2329}
+.page{max-width:820px;margin:20px auto;background:#fff;padding:48px 56px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:16px;margin:22px 0 8px;padding-bottom:4px;border-bottom:2px solid #1f2329}
+.meta{color:#646a73;font-size:12.5px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid #d0d3d6;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f2f3f5}
+.sum td{font-weight:700;font-size:15px}ul{margin:4px 0;padding-left:20px}
+.st{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:#e3f5ea;color:#1a7f45}.st.ref{background:#fff3dc;color:#a35f00}.st.miss{background:#fde7e7;color:#c23030}
+@media print{body{background:#fff}.bar{display:none}.page{margin:0;box-shadow:none;padding:0}}
+</style></head><body>
+<div class="bar"><b>报价单（给客户看，不含采购单价）</b><button onclick="print()">打印 / 存为 PDF</button><button class="pri" onclick="toWord()">下载 Word</button></div>
+<div class="page" id="doc">正在生成…</div>
+<script src="data.js"></script><script src="engine.js"></script>
+<script>
+var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+var r = YKB.API.version(+new URLSearchParams(location.search).get('v')), fileName = '报价单';
+if (!r) document.getElementById('doc').textContent = '找不到这一版。演示数据只存在打开演示页的那个浏览器里，请回到演示页重新点导出。';
+else (function () {
+  var v = r.v, inq = r.inq, q = v.quote, sel = v.sel, n = inq.needs, io = YKB.includeList(q, n), m = function (x) { return '¥' + YKB.fmt(x); };
+  var title = (n.departure_city || '') + '出发 · ' + (n.destination || '') + ' ' + n.days + ' 天 ' + n.nights + ' 晚 · ' + sel.name;
+  var st = { '正式价': '正式报价', '参考价': '参考价，以最终核价为准', '待核价': '部分项目待核价，暂不出总价' }[q.status] || q.status;
+  if (q.draft) st = '草案（出发日期未定）· ' + st;
+  fileName = title.replace(/[\\/:*?"<>|· ]+/g, '') + '-第' + v.no + '版';
+  document.title = title;
+  var li = function (xs) { return '<ul>' + xs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
+  var h = '<h1>' + esc(title) + '</h1><div class="meta">报价状态：<span class="st ' + ({ '参考价': 'ref', '待核价': 'miss' }[q.status] || '') + '">' + esc(st) + '</span>　|　版本：第 ' + v.no + ' 版　|　报价日期：' + esc(v.created.slice(0, 10)) + '　|　有效期至：' + esc(q.valid_until) + '</div>';
+  h += '<table style="margin-top:14px"><tr><th>出发日期</th><th>人数</th><th>每人价格</th><th>全团总价</th></tr><tr class="sum"><td>' + esc(n.date || '待定') + '</td><td>' + q.pax + ' 人</td><td>' + (q.per_head ? m(q.per_head) : '待核价') + '</td><td>' + (q.price ? m(q.price) : '待核价') + '</td></tr></table>';
+  h += '<h2>方案特点</h2>' + li(sel.highlights || []);
+  h += '<h2>行程安排</h2><table><tr><th style="width:42px">天</th><th>行程</th><th style="width:150px">用餐</th><th style="width:190px">住宿</th></tr>';
+  YKB.dayPlan(inq.route, q).forEach(function (d) {
+    var meal = [d.meals.l && '午 ' + d.meals.l, d.meals.d && '晚 ' + d.meals.d].filter(Boolean).join('　') || '—';
+    h += '<tr><td>D' + d.day + '</td><td>' + esc(d.title + (d.sights.length ? '：' + d.sights.join('、') : '')) + '</td><td>' + esc(meal) + '</td><td>' + esc(d.hotel || (d.overnight === '返程' ? '返程' : '—')) + '</td></tr>';
+  });
+  h += '</table><h2>费用包含</h2>' + li(io[0]) + '<h2>费用不含</h2>' + li(io[1]);
+  if ((sel.optional_extras || []).length) h += '<h2>可选自费</h2><p>' + esc(sel.optional_extras.join('、')) + '</p>';
+  var notes = ['报价有效期 ' + ((q.settings_used || {}).quote_valid_days || 3) + ' 天，过期需重新核价。'].concat(q.assumptions || []);
+  if (q.status !== '正式价') notes.push('本报价含参考价或待核价项目，最终价格以销售核价确认为准。');
+  notes.push('本报价由游客邦询报价 MVP 演示版生成，资源价格为测试数据。');
+  h += '<h2>说明</h2>' + li(notes);
+  document.getElementById('doc').innerHTML = h;
+})();
+function toWord() {
+  var css = 'body{font-family:"Microsoft YaHei";font-size:10.5pt}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:4px 6px}th{background:#eee}h1{font-size:18pt}h2{font-size:13pt}.meta{color:#666;font-size:9pt}';
+  var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>' + css + '</style></head><body>' + document.getElementById('doc').innerHTML + '</body></html>';
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + html], { type: 'application/msword' }));
+  a.download = fileName + '.doc'; document.body.appendChild(a); a.click(); a.remove();
+}
+</script></body></html>

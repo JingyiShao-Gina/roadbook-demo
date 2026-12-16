@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>行程单</title></head><body>
+<p id="msg" style="font:14px sans-serif;padding:20px">正在生成…</p>
+<script src="data.js"></script><script src="engine.js"></script><script src="../assets/roadbook.js"></script>
+<script>
+window.addEventListener("load", function () {
+  var q = new URLSearchParams(location.search), tpl = q.get('tpl') || 'sheet', r = YKB.API.version(+q.get('v'));
+  if (!r) { document.getElementById('msg').textContent = '找不到这一版。演示数据只存在打开演示页的那个浏览器里，请回到演示页重新点导出。'; return; }
+  var v = r.v, inq = r.inq, qt = v.quote, sel = v.sel, n = inq.needs, io = YKB.includeList(qt, n);
+  var days = YKB.dayPlan(inq.route, qt).map(function (d) {
+    return { title: d.city || d.title, text: d.title + (d.sights.length ? '。游览：' + d.sights.join('、') + '。' : '。'), hotel: d.hotel,
+      meals: { b: d.day > 1 ? '酒店早餐' : '', l: d.meals.l, d: d.meals.d },
+      items: [{ t: '', w: d.sights.length ? '游览：' + d.sights.join('、') : (d.title || '自由活动'), p: d.sights }],
+      places: d.sights.map(function (s) { return { name: s }; }) };
+  });
+  var obj = { title: (n.destination || '') + n.days + '天' + n.nights + '晚 · ' + sel.name, startDate: n.date || '', pax: String(qt.pax), country: n.destination || '',
+    days: days, include: io[0], exclude: io[1], org: '游客邦',
+    notes: ['报价：' + (qt.per_head ? '每人 ¥' + YKB.fmt(qt.per_head) : '待核价') + '（' + qt.status + '）'].concat(sel.highlights || []) };
+  var dateText = n.date ? (+n.date.slice(5, 7)) + '月' + (+n.date.slice(8, 10)) + '日' : '';
+  var data = Roadbook.fromAI(obj, dateText);
+  data.org = obj.org; data.country = obj.country; data.template = tpl;
+  var html = Roadbook.renderRoadbook(data);
+  document.open(); document.write(html); document.close();
+});
+</script></body></html>

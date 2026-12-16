@@ -1,0 +1,249 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>游客邦 · 询报价 MVP（网上演示版）</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.55 "Microsoft YaHei",system-ui,sans-serif;color:#1f2329;background:#f2f3f5}
+.app{display:grid;grid-template-columns:230px 1fr;height:100vh}
+aside{background:#fff;border-right:1px solid #e3e5e8;display:flex;flex-direction:column;min-height:0}
+.brand{padding:16px 16px 10px;font-weight:700;font-size:16px}.brand small{display:block;font-weight:400;color:#8f959e;font-size:12px}
+.nav{padding:0 8px}.nav a{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:8px;color:#1f2329;text-decoration:none;cursor:pointer}
+.nav a:hover{background:#f2f3f5}.nav a.on{background:#eef3ff;color:#245bdb;font-weight:600}
+.sect{font-size:12px;color:#8f959e;padding:14px 18px 4px}
+.list{flex:1;overflow:auto;padding:0 8px 12px}.list a{display:block;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px;color:#373c43}
+.list a:hover{background:#f2f3f5}.list a.on{background:#eef3ff}.list a b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.list a span{font-size:12px;color:#8f959e}
+main{overflow:auto;min-width:0}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e3e5e8;padding:10px 24px;display:flex;align-items:center;gap:12px}
+.top h1{font-size:17px;margin:0;flex:1}
+.role{display:flex;background:#f2f3f5;border-radius:8px;padding:3px}.role button{border:0;background:none;padding:5px 12px;border-radius:6px;cursor:pointer;font:inherit;font-size:13px;color:#646a73}
+.role button.on{background:#fff;color:#1f2329;box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:600}
+.body{padding:18px 24px 60px;max-width:1280px}
+.card{background:#fff;border:1px solid #e3e5e8;border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}.card h2 .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1f2329;color:#fff;font-size:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:1100px){.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+textarea,input,select{font:inherit;border:1px solid #d0d3d6;border-radius:8px;padding:8px 10px;width:100%;background:#fff}
+textarea{min-height:84px;resize:vertical}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #d0d3d6;background:#fff;border-radius:8px;padding:7px 14px;cursor:pointer;font:inherit;font-size:13px;color:#1f2329;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#f7f8fa}.btn.pri{background:#1f2329;border-color:#1f2329;color:#fff}.btn.pri:hover{background:#373c43}
+.btn.warn{border-color:#f5a623;color:#a35f00}.btn.sm{padding:4px 10px;font-size:12px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted{color:#8f959e;font-size:12px}.quote{background:#f7f8fa;border-left:3px solid #3370ff;padding:8px 12px;border-radius:0 8px 8px 0;white-space:pre-wrap}
+ul.k{margin:4px 0;padding-left:18px}ul.k li{margin:2px 0}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:#eef0f2;color:#646a73;font-weight:500}
+.tag.ok{background:#e3f5ea;color:#1a7f45}.tag.ref{background:#fff3dc;color:#a35f00}.tag.miss{background:#fde7e7;color:#c23030}.tag.blue{background:#eef3ff;color:#245bdb}
+.plan{border:1px solid #e3e5e8;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.plan.sel{border-color:#3370ff;box-shadow:0 0 0 2px #dbe5ff}
+.plan h3{margin:0;font-size:15px;display:flex;align-items:center;gap:6px;justify-content:space-between}
+.price{font-size:24px;font-weight:700}.price small{font-size:13px;font-weight:400;color:#646a73}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px}.kv span:nth-child(odd){color:#8f959e}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid #eef0f2;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f7f8fa;font-weight:600;color:#646a73}
+td.num{text-align:right;white-space:nowrap}
+.fields{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 12px}.fields label{font-size:12px;color:#646a73}
+@media(max-width:1100px){.fields{grid-template-columns:1fr 1fr}}
+.banner{padding:8px 12px;border-radius:8px;font-size:13px;margin:6px 0}.banner.miss{background:#fde7e7;color:#a32020}.banner.ref{background:#fff3dc;color:#8a5200}.banner.ok{background:#e3f5ea;color:#16683a}.banner.info{background:#eef3ff;color:#1d4fc2}
+.vers{display:flex;gap:6px;flex-wrap:wrap}.vers button{border:1px solid #d0d3d6;background:#fff;border-radius:14px;padding:2px 10px;font:inherit;font-size:12px;cursor:pointer}.vers button.on{background:#1f2329;color:#fff;border-color:#1f2329}
+#busy{position:fixed;inset:0;background:rgba(255,255,255,.7);display:none;place-items:center;z-index:50}#busy div{background:#1f2329;color:#fff;padding:14px 22px;border-radius:10px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#c23030;color:#fff;padding:10px 18px;border-radius:8px;display:none;z-index:60;max-width:80vw}
+.empty{text-align:center;color:#8f959e;padding:60px 0}
+.sales{display:none}body.is-sales .sales{display:revert}body.is-sales .dist{display:none}
+.chk li{list-style:none;margin:3px 0}.chk{padding-left:0}
+.demo-note{margin:8px;padding:10px;border-radius:8px;background:#fff8e6;color:#7a5200;font-size:12px;line-height:1.6}.demo-note a{display:block;margin-top:4px;color:#245bdb;cursor:pointer;text-decoration:underline}
+.deal{background:#e3f5ea;border:1px solid #bfe6cd}
+</style></head><body>
+<div class="app">
+<aside>
+  <div class="brand">游客邦 · 询报价<small>MVP 网上演示版 · 测试数据</small></div>
+  <div class="nav"><a id="navNew" onclick="go('new')">＋ 新建询价</a><a id="navSet" onclick="go('settings')">⚙ 核价设置</a><a id="navRes" onclick="go('res')">▦ 资源库</a></div>
+  <div class="sect">询价记录</div>
+  <div class="list" id="list"></div>
+  <div class="demo-note">演示版：不连 AI，用的是真实跑过一次的 AI 结果；改需求用简单规则代替 AI。价格是测试数据。数据只存在你自己的浏览器里。
+    <a onclick="resetDemo()">清空演示数据</a></div>
+</aside>
+<main>
+  <div class="top"><h1 id="title">新建询价</h1>
+    <div class="role"><button id="rDist" class="on" onclick="setRole('dist')">分销商视角</button><button id="rSales" onclick="setRole('sales')">销售视角</button></div></div>
+  <div class="body" id="view"></div>
+</main>
+</div>
+<div id="busy"><div id="busyText">处理中…</div></div><div id="toast"></div>
+<script src="data.js"></script><script src="engine.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money = x => x == null ? '—' : '¥' + Number(x).toLocaleString('zh-CN');
+const TAG = {'已核价':'ok','正式价':'ok','参考价':'ref','待核价':'miss','在预算内':'ok','超预算':'miss','无法比较':'','已成交':'ok'};
+const tag = t => `<span class="tag ${TAG[t]||''}">${esc(t)}</span>`;
+let S = { page:'new', inq:null, sel:{}, focus:null, role: localStorage.ykbRole || 'dist' };
+
+async function api(path, body, busyText) {
+  if (busyText) { $('#busyText').textContent = busyText.replace(/（约.*?）/, ''); $('#busy').style.display = 'grid'; await new Promise(r => setTimeout(r, 500)); }
+  try { const r = route(path, body); return JSON.parse(JSON.stringify(r)); }
+  catch (e) { toast(e.message); throw e; }
+  finally { $('#busy').style.display = 'none'; }
+}
+function route(p, b) {
+  const A = YKB.API; let m;
+  if (p === '/api/inquiries') return b === undefined ? A.list() : A.create(b.raw);
+  if ((m = p.match(/^\/api\/inquiries\/(\d+)$/))) return A.get(+m[1]);
+  if ((m = p.match(/^\/api\/inquiries\/(\d+)\/(reply|needs|plans)$/))) return m[2] === 'reply' ? A.reply(+m[1], b.reply) : m[2] === 'needs' ? A.needs(+m[1], b) : A.plans(+m[1]);
+  if ((m = p.match(/^\/api\/versions\/(\d+)\/(\w+)$/))) { const id = +m[1];
+    return ({ revise: () => A.revise(id, b.request), reprice: () => A.reprice(id), adjust: () => A.adjust(id, b.per_head), fill: () => A.fill(id, b.fills),
+      check: () => A.check(id), order: () => A.order(id, b.approver, b.reason) })[m[2]](); }
+  if (p === '/api/settings') return b === undefined ? A.settings() : A.saveSettings(b);
+  if (p === '/api/resources') return A.resources();
+  throw new Error('未知操作 ' + p);
+}
+function resetDemo(){ if(!confirm('清空这个浏览器里的演示数据（询价、版本、补的价、设置），从头再来？')) return; YKB.API.reset(); S.inq=null; go('new'); toast('已清空'); }
+function toast(m){ const t=$('#toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none',6000); }
+function setRole(r){ S.role=r; localStorage.ykbRole=r; document.body.classList.toggle('is-sales', r==='sales'); $('#rDist').classList.toggle('on', r==='dist'); $('#rSales').classList.toggle('on', r==='sales'); }
+async function loadList(){
+  const xs = await api('/api/inquiries');
+  $('#list').innerHTML = xs.map(x => `<a class="${S.inq && S.inq.id===x.id?'on':''}" onclick="openInq(${x.id})"><b>${esc(x.raw)}</b><span>#${x.id} · ${esc(x.created)} ${x.deal?'· 已成交':x.has_plans?'· 已出方案':'· 待出方案'}</span></a>`).join('') || '<div class="muted" style="padding:8px 10px">还没有询价</div>';
+}
+function go(p){ S.page=p; S.inq=null; ['navNew','navSet','navRes'].forEach(id=>$('#'+id).classList.remove('on')); ({new:'navNew',settings:'navSet',res:'navRes'})[p] && $('#'+({new:'navNew',settings:'navSet',res:'navRes'})[p]).classList.add('on'); render(); loadList(); }
+async function openInq(id){ S.inq = await api('/api/inquiries/'+id); S.page='inq'; ['navNew','navSet','navRes'].forEach(i=>$('#'+i).classList.remove('on')); render(); loadList(); }
+function setInq(q){ S.inq=q; render(); loadList(); }
+
+function render(){
+  const v = $('#view');
+  if (S.page==='new'){ $('#title').textContent='新建询价'; v.innerHTML = `
+    <div class="card"><h2><span class="n">1</span>贴入客户询价</h2>
+      <p class="muted">把客户的微信原话贴进来，或直接写需求。AI 会整理出已明确的信息、需要追问的问题，并写好一条可以直接转发的追问微信。</p>
+      <div class="banner info">演示版：不连 AI。不管贴什么，都按「埃及询价」这条真实跑过的 AI 结果来演示。</div>
+      <textarea id="raw">9月中旬，北京出发，20人，埃及8天，四星酒店含签证。希望性价比高</textarea>
+      <div class="row" style="margin-top:10px"><button class="btn pri" onclick="submitNew()">提交询价，AI 整理需求</button>
+      <button class="btn" onclick="$('#raw').value='9月中旬，北京出发，20人，埃及8天，四星酒店含签证。希望性价比高'">填入埃及示例</button></div></div>`; return; }
+  if (S.page==='settings') return renderSettings();
+  if (S.page==='res') return renderRes();
+  renderInq();
+}
+async function submitNew(){ const raw=$('#raw').value.trim(); if(!raw) return toast('请先贴入客户询价'); S.page='inq'; ['navNew','navSet','navRes'].forEach(i=>$('#'+i).classList.remove('on')); setInq(await api('/api/inquiries',{raw},'AI 正在整理需求…（约 10–30 秒）')); }
+
+function latest(tier){ const vs=S.inq.versions.filter(v=>v.tier===tier); return vs[vs.length-1]; }
+function curV(tier){ const id=S.sel[tier]; return S.inq.versions.find(v=>v.id===id) || latest(tier); }
+
+function renderInq(){
+  const q=S.inq, ex=q.extract||{}, n=q.needs||{}, hasPlans=q.versions.length>0;
+  $('#title').textContent = `询价 #${q.id}`;
+  const li = xs => '<ul class="k">'+(xs||[]).map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
+  const f = (k,label,type='text') => `<div><label>${label}</label><input data-k="${k}" type="${type}" value="${esc(n[k]??'')}"></div>`;
+  const yn = (k,label) => `<div><label>${label}</label><select data-k="${k}"><option value="">未说明</option><option value="true" ${n[k]===true?'selected':''}>含</option><option value="false" ${n[k]===false?'selected':''}>不含</option></select></div>`;
+  let h = `<div class="card"><h2><span class="n">1</span>客户询价</h2><div class="quote">${esc(q.raw)}</div>
+    ${(q.replies||[]).map(r=>`<div class="muted" style="margin-top:8px">客户回复：</div><div class="quote">${esc(r)}</div>`).join('')}</div>`;
+  h += `<div class="card"><h2><span class="n">2</span>AI 整理需求、写追问 <span class="muted">（${esc(ex.model||'')}）</span></h2>
+    <div class="grid3"><div><b>已明确</b>${li(ex.known)}</div><div><b>要追问（影响价格）</b>${li(ex.ask)||''}${(ex.ask||[]).length?'':'<p class="muted">没有要追问的</p>'}</div><div><b>可留空</b>${li(ex.leave_blank)}${(ex.leave_blank||[]).length?'':'<p class="muted">—</p>'}</div></div>
+    ${ex.wechat?`<div style="margin-top:10px"><b>追问微信</b>（确认后转给客户，不用等回复也能先出方案）<div class="quote" id="wechat">${esc(ex.wechat)}</div>
+      <div class="row" style="margin-top:6px"><button class="btn sm" onclick="navigator.clipboard.writeText($('#wechat').textContent);toast('已复制')">复制追问微信</button></div></div>`:''}
+    <details style="margin-top:12px"><summary class="muted" style="cursor:pointer">核对 / 修改 AI 提取的信息</summary>
+      <div class="fields" id="needs" style="margin-top:8px">${f('destination','目的地')}${f('departure_city','出发地')}${f('date','出发日期（YYYY-MM-DD）')}${f('pax','人数','number')}
+      ${f('days','天数','number')}${f('nights','晚数','number')}${f('hotel_level','酒店等级')}${f('budget_per_head','每人预算（元）','number')}
+      ${yn('flight_included','报价含国际机票')}${yn('budget_includes_flight','预算含国际机票')}${yn('visa_included','含签证')}${f('rooms','房间')}</div>
+      <div class="row" style="margin-top:8px"><button class="btn sm" onclick="saveNeeds()">保存修改</button></div></details>
+    <div style="margin-top:12px"><b>客户回复了？贴进来</b><textarea id="reply" placeholder="例：9月15日出发，机票自己订，都两人一间，预算每人7500左右"></textarea>
+      <div class="row" style="margin-top:6px"><button class="btn sm" onclick="$('#reply').value=DEMO.reply">填入示例客户回复</button></div>
+      <div class="row" style="margin-top:8px"><button class="btn" onclick="sendReply()">提交客户回复，AI 重新整理</button>
+      <button class="btn pri" onclick="makePlans()">${hasPlans?'重新出 A/B/C 方案':'出 A / B / C 三个方案'}</button></div></div></div>`;
+  if (hasPlans) h += renderPlans();
+  $('#view').innerHTML = h;
+}
+async function saveNeeds(){ const o={}; document.querySelectorAll('#needs [data-k]').forEach(e=>{ let v=e.value.trim(); const k=e.dataset.k;
+  if (e.tagName==='SELECT') v = v===''?null:v==='true'; else if (e.type==='number') v = v===''?null:Number(v); else if (v==='') v=null; o[k]=v; });
+  setInq(await api(`/api/inquiries/${S.inq.id}/needs`, o)); toast('已保存'); }
+async function sendReply(){ const r=$('#reply').value.trim(); if(!r) return toast('请先贴入客户回复'); setInq(await api(`/api/inquiries/${S.inq.id}/reply`,{reply:r},'AI 正在合并客户回复…')); }
+async function makePlans(){ setInq(await api(`/api/inquiries/${S.inq.id}/plans`,{},'AI 出方案 + 资源库核价…（约 20–60 秒）')); S.sel={}; S.focus='B'; render(); }
+
+function budgetLine(b){
+  if(!b) return '<span class="muted">客户没给预算，不做预算检查</span>';
+  if(b.result==='无法比较') return `预算 ${tag('无法比较')} <span class="muted">${esc(b.reason)}</span>`;
+  return `预算 ${tag(b.result)} ${b.diff_per_head>0?`每人 +${money(b.diff_per_head)}，全团 +${money(b.diff_total)}`:`每人低 ${money(-b.diff_per_head)}`}`;
+}
+function renderPlans(){
+  const q=S.inq, focus=S.focus||'B';
+  let h = `<div class="card"><h2><span class="n">3</span>三版方案（资源库 MCP 核价）</h2>`;
+  if (q.deal) h += `<div class="banner ok">已成交：${esc(q.deal.label)}，全团 ${money(q.deal.price)}（每人 ${money(q.deal.per_head)}），${esc(q.deal.at)}${q.deal.approver?'，主管 '+esc(q.deal.approver)+' 批准：'+esc(q.deal.reason||''):''}。${esc(q.deal.note)}</div>`;
+  const a = (latest('B')||{}).quote?.assumptions||[]; if (a.length) h += `<div class="banner info">按默认假设：${a.map(esc).join('；')}</div>`;
+  h += `<div class="grid3">`;
+  for (const t of ['A','B','C']) {
+    const v=curV(t); if(!v) continue; const qt=v.quote, all=q.versions.filter(x=>x.tier===t);
+    h += `<div class="plan ${focus===t?'sel':''}"><h3>${esc(v.sel.name)} ${tag(qt.status)}</h3>
+      <div class="vers">${all.map(x=>`<button class="${x.id===v.id?'on':''}" onclick="pickV('${t}',${x.id})">第 ${x.no} 版</button>`).join('')}</div>
+      <div class="price">${qt.per_head?money(qt.per_head)+' <small>/人</small>':'<small>待核价，暂不出总价</small>'}</div>
+      <div class="kv"><span>全团</span><span>${money(qt.price)}${qt.draft?' <span class="tag">草案</span>':''}</span>
+        <span class="sales">成本</span><span class="sales">${money(qt.cost ?? qt.cost_known)}${qt.cost==null?'（已核部分）':''}</span>
+        <span class="sales">毛利</span><span class="sales">${money(qt.profit)}${qt.profit&&qt.price?'（'+Math.round(qt.profit/qt.price*100)+'%）':''}</span>
+        <span>核价</span><span>已核 ${qt.counts['已核价']} · 参考 ${qt.counts['参考价']} · 待核 ${qt.counts['待核价']}</span>
+        <span>有效期</span><span>至 ${esc(qt.valid_until)}</span></div>
+      <div>${budgetLine(v.budget)}</div>
+      <ul class="k">${(v.sel.highlights||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+      <div class="row"><button class="btn sm ${focus===t?'pri':''}" onclick="S.focus='${t}';render()">${focus===t?'正在查看':'查看 / 修改'}</button></div></div>`;
+  }
+  h += `</div></div>`;
+  const v=curV(focus); if (v) h += renderVersion(v);
+  return h;
+}
+function pickV(t,id){ S.sel[t]=id; S.focus=t; render(); }
+function renderVersion(v){
+  const qt=v.quote, parent=S.inq.versions.find(x=>x.id===v.parent_id);
+  let h = `<div class="card"><h2><span class="n">4</span>${esc(v.sel.name)} · 第 ${v.no} 版 ${tag(qt.status)}</h2>`;
+  if (qt.status==='待核价') h += `<div class="banner miss">${esc(qt.message)}。<span class="dist">请联系销售核价。</span><span class="sales">在下面明细里填入向供应商问到的价格。</span></div>`;
+  else if (qt.status==='参考价') h += `<div class="banner ref">含参考价项目：发给客户时整份标「参考价，以最终核价为准」。下单前要把参考价核成正式价。</div>`;
+  else h += `<div class="banner ok">全部已核价，可以作为正式报价发给客户。</div>`;
+  if (v.kind!=='initial') h += `<p><b>这一版怎么来的：</b>${parent?'由第 '+parent.no+' 版':''}「${esc(v.request)}」</p><ul class="k">${(v.changes||[]).map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`;
+  h += `<div class="row" style="margin:10px 0"><b>导出</b>
+    <a class="btn" target="_blank" href="quote.html?v=${v.id}">报价单</a>
+    <a class="btn" target="_blank" href="itinerary.html?v=${v.id}&tpl=sheet">行程单</a>
+    <a class="btn" target="_blank" href="itinerary.html?v=${v.id}&tpl=film">产品册（大片）</a>
+    <a class="btn" target="_blank" href="itinerary.html?v=${v.id}&tpl=classic">手机路书</a></div>`;
+  h += `<div class="grid2"><div><b>改需求（生成新版本，旧版本保留）</b>
+      <textarea id="rev" placeholder="例：第三晚想换一家好一点的酒店 / 去掉热气球 / 用车换成中巴"></textarea>
+      <div class="row" style="margin-top:6px"><button class="btn pri" onclick="doRevise(${v.id})">按要求修改</button>
+      ${v.budget&&v.budget.result==='超预算'?`<button class="btn warn" onclick="doRevise(${v.id},'降低成本，控制在客户预算每人 ${v.budget.budget_per_head} 元以内')">AI 出降成本改法</button>`:''}
+      <button class="btn" onclick="doReprice(${v.id})">重新核价</button></div></div>
+    <div><b>下单</b> <span class="muted">（定制团没有对应产品，用报价快照下单）</span>
+      <div id="chk" class="muted" style="margin:6px 0">先做下单检查：有效期、全部已核价、不低于底价、预算口径一致。</div>
+      <div class="row"><button class="btn" onclick="doCheck(${v.id})">下单检查</button><button class="btn pri" onclick="doOrder(${v.id})" ${S.inq.deal?'disabled':''}>确认成交这一版</button></div>
+      <div class="sales" style="margin-top:10px"><b>销售改价</b> <span class="muted">（让价后要重新过下单检查）</span>
+        <div class="row" style="margin-top:4px"><input id="ph" type="number" style="width:140px" placeholder="每人价格" value="${qt.per_head||''}"><button class="btn" onclick="doAdjust(${v.id})" ${qt.per_head?'':'disabled'}>改价</button></div></div></div></div>`;
+  const need = qt.lines.filter(l=>l.status!=='已核价');
+  h += `<h3 style="font-size:14px;margin:16px 0 6px">费用明细 <span class="muted dist">（分销商视角只看状态，不显示采购单价）</span></h3><table><tr><th>资源</th><th>数量</th><th class="sales">单价</th><th class="sales">小计</th><th>状态</th><th class="sales">补价</th></tr>
+    ${qt.lines.map(l=>`<tr><td>${esc(l.label)}<div class="muted">${esc(l.resource?.name||'')}</div></td><td>${l.count} × ${l.times}</td>
+      <td class="num sales">${money(l.unit_price)}</td><td class="num sales">${money(l.subtotal)}</td><td>${tag(l.status)}<div class="muted">${esc(l.how)}</div></td>
+      <td class="sales">${l.status!=='已核价'?`<input data-fill="${esc(l.label)}" type="number" placeholder="${l.resource?('参考 '+l.resource.baseMin+'–'+l.resource.baseMax):'问供应商'}" style="width:120px">`:''}</td></tr>`).join('')}</table>`;
+  if (need.length) h += `<div class="row sales" style="margin-top:8px"><button class="btn pri" onclick="doFill(${v.id})">补价并存进资源库，重新核价</button><span class="muted">${need.length} 项需要核价</span></div>`;
+  if (v.sel.optional_extras?.length) h += `<p class="muted">可选自费：${v.sel.optional_extras.map(esc).join('、')}</p>`;
+  return h + '</div>';
+}
+async function after(r){ S.inq=r.inquiry; const nv=r.inquiry.versions.find(x=>x.id===r.new_version); if(nv){ S.sel[nv.tier]=nv.id; S.focus=nv.tier; } render(); loadList(); }
+async function doRevise(id,text){ const t=text||$('#rev').value.trim(); if(!t) return toast('请先写修改要求'); await after(await api(`/api/versions/${id}/revise`,{request:t},'AI 修改方案 + 重新核价…')); }
+async function doReprice(id){ await after(await api(`/api/versions/${id}/reprice`,{},'资源库重新核价…')); }
+async function doAdjust(id){ const p=Number($('#ph').value); if(!p) return; await after(await api(`/api/versions/${id}/adjust`,{per_head:p},'改价…')); }
+async function doFill(id){ const fills=[...document.querySelectorAll('[data-fill]')].filter(e=>e.value).map(e=>({label:e.dataset.fill, price:Number(e.value)}));
+  if(!fills.length) return toast('请先在「补价」一栏填入问到的价格'); await after(await api(`/api/versions/${id}/fill`,{fills},'存进资源库并重新核价…')); }
+function chkHtml(c){ return `<ul class="chk">${c.rules.map(r=>`<li>${r.ok?'✅':'❌'} ${esc(r.rule)}：<span class="muted">${esc(r.detail)}</span></li>`).join('')}</ul><b>${c.can_order?'可以下单':'不能直接下单'}</b>${c.can_order?'':'：'+esc(c.next||'报价已过期，请先重新核价')}`; }
+async function doCheck(id){ const c=await api(`/api/versions/${id}/check`,undefined,'检查中…'); $('#chk').innerHTML=chkHtml(c); }
+async function doOrder(id){
+  const c=await api(`/api/versions/${id}/check`,undefined,'检查中…'); $('#chk').innerHTML=chkHtml(c);
+  let body={};
+  if(!c.can_order){ if(S.role!=='sales') return toast('不能下单：请销售处理（补价或主管批准）');
+    const ap=prompt('不满足下单规则。如果主管同意例外，请填写批准人姓名：'); if(!ap) return;
+    const rs=prompt('批准原因：')||''; body={approver:ap, reason:rs}; }
+  const r=await api(`/api/versions/${id}/order`,body,'下单…'); if(!r.ok) return toast(r.msg); S.inq=r.inquiry; render(); loadList(); toast('已成交，已保存报价快照');
+}
+
+async function renderSettings(){ $('#title').textContent='核价设置'; const s=await api('/api/settings');
+  const opt=(v,cur)=>['ratio','per_head'].map(m=>`<option value="${m}" ${cur===m?'selected':''}>${m==='ratio'?'按成本比例':'按每人金额'}</option>`).join('');
+  $('#view').innerHTML=`<div class="card"><h2>核价设置</h2><p class="muted">负责人定的规则：最低利润做成开关加参数，由公司自己填。改了马上对新核价生效。</p>
+  <div class="fields" style="grid-template-columns:repeat(3,1fr)">
+   <div><label>加价方式</label><select id="pm">${opt(0,s.profit.mode)}</select></div><div><label>加价数值（比例填 0.12 = 12%；金额填元）</label><input id="pv" type="number" step="0.01" value="${s.profit.value}"></div><div></div>
+   <div><label>最低利润</label><select id="me"><option value="1" ${s.min_profit.enabled?'selected':''}>开</option><option value="0" ${s.min_profit.enabled?'':'selected'}>关</option></select></div>
+   <div><label>最低利润方式</label><select id="mm">${opt(0,s.min_profit.mode)}</select></div><div><label>最低利润数值</label><input id="mv" type="number" step="0.01" value="${s.min_profit.value}"></div>
+   <div><label>参考价缓冲（%）</label><input id="rb" type="number" value="${s.reference_buffer_pct}"></div><div><label>报价有效期（天）</label><input id="vd" type="number" value="${s.quote_valid_days}"></div></div>
+  <div class="row" style="margin-top:12px"><button class="btn pri" onclick="saveSettings()">保存</button></div></div>`; }
+async function saveSettings(){ await api('/api/settings',{profit:{mode:$('#pm').value,value:Number($('#pv').value)},min_profit:{enabled:$('#me').value==='1',mode:$('#mm').value,value:Number($('#mv').value)},reference_buffer_pct:Number($('#rb').value),quote_valid_days:Number($('#vd').value)},'保存…'); toast('已保存'); }
+async function renderRes(){ $('#title').textContent='资源库（测试数据）'; const rs=await api('/api/resources');
+  $('#view').innerHTML=`<div class="card"><h2>资源库 <span class="muted">共 ${rs.length} 条可用价格（已审核、在有效期内）。名称带「测试」的是 AI 生成的测试数据；销售补的价也在这里。</span></h2>
+  <table><tr><th>类别</th><th>城市</th><th>名称</th><th>等级</th><th>单位</th><th class="num">价格</th><th>类型</th><th>有效期</th></tr>
+  ${rs.map(r=>`<tr><td>${esc(r.category)}</td><td>${esc(r.city)}</td><td>${esc(r.resourceName)}<div class="muted">${esc(r.note||'')}</div></td><td>${esc(r.serviceLevel||'')}</td><td>${esc(r.unit)}</td>
+   <td class="num">${r.baseMin===r.baseMax?money(r.baseMin):money(r.baseMin)+'–'+r.baseMax}</td><td>${tag(r['价格类型']==='正式价'?'已核价':r['价格类型'])}</td><td class="muted">${esc(r.validFrom||'')} ~ ${esc(r.validTo||'长期')}</td></tr>`).join('')}</table></div>`; }
+
+setRole(S.role); go('new');
+</script></body></html>
